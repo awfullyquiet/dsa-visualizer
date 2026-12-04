@@ -6,4 +6,7 @@ function moveArrow(fromIndex, toIndex) {
     arrow.setAttribute("d",`M ${startX} 100 Q ${controlX} 50 ${endX} 100`)
 }
 
-moveArrow(9,2)
+function vanishArrow() {
+    arrow.setAttribute("d", "")
+}
+
