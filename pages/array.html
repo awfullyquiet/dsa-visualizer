@@ -37,11 +37,16 @@
         <h1>Array</h1>
       </section>
       <div class="visualizer-workspace">
-        <div class="control-panel">
+        <div class="control-panel" style="grid-area:box1 ;">
           <section class="array-config card">
             <h2>Array Configuration</h2>
-            <label for="array-size"></label>
-            <input type="number" name="array-size" id="array-size">
+            <label for="array-size">Array size</label>
+            <input
+              type="number"
+              name="array-size"
+              id="array-size"
+              class="form-control"
+            />
             <label for="pre-input">Predefined Array</label>
             <select name="pre-input" class="form-control" id="pre-input">
               <option value="sorted">Sorted array</option>
@@ -88,14 +93,13 @@
             <button class="btn">Execute</button>
           </section>
         </div>
-        <div class="visualization-panel">
+        <div class="visualization-panel" style="grid-area: box2;">
           <section class="display card">
             <h2>Array Display</h2>
             <div class="array-container">
               <div class="array-track">
                 <!--formula for the line:  centerX = 30 + (index × 76) -->
                 <svg class="arrow-layer">
-                
                   <defs>
                     <marker
                       id="arrowhead"
@@ -161,19 +165,20 @@
                 </div>
               </div>
             </div>
+          
           </section>
           <div class="playback card"></div>
         </div>
+        <section class="complexity card" style="grid-area: box3;">
+          <h2>Complexity Analysis</h2>
+          <section>
+            <h3>Time Complexity</h3>
+          </section>
+          <section>
+            <h3>Space Complexity</h3>
+          </section>
+        </section>
       </div>
-      <section class="complexity card">
-        <h2>Complexity Analysis</h2>
-        <section>
-          <h3>Time Complexity</h3>
-        </section>
-        <section>
-          <h3>Space Complexity</h3>
-        </section>
-      </section>
     </main>
     <footer></footer>
   </body>
