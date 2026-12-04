@@ -1,7 +1,11 @@
 :root{
-    --background-color:#f8fafc;
+    --primary-color:white;
+    --secondary-color: #00ABE4;
+    --primary-hover:;
+
     --text-color:#1e293b;
-    --surface:white;
+    --surface:#E9F1FA;
+   
 }
 
 *{
@@ -9,7 +13,7 @@
     box-sizing: border-box;
 }
 body{
-    background-color: var(--background-color);
+    background-color: var(--primary-color);
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text-color);
     
@@ -80,4 +84,22 @@ main{
     min-height: 300px;
 }
 
+.btn{
+    width:100%;
+    border:1px #cbd5e1 solid;
+    border-radius: 28px;
+    background-color: var(--secondary-color);
+    padding:12px;
+    text-align: center;
+    color: white;
+    margin: 12px auto;
+    cursor: pointer;
+}
 
+.array-config input{
+     width:100%;
+    border:1px #cbd5e1 solid;
+    border-radius: 28px;
+    padding:12px;
+    margin: 12px auto;
+}
