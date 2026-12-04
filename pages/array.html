@@ -33,25 +33,38 @@
             <div class="control-panel ">
                 <section class="array-config card">
                     <h2>Array Configuration</h2>
-                    <h4>Predefined Array</h4>
-                    <select name="pre-array" class="btn" id="pre-array">
+                    <label for="pre-input">Predefined Array</label>
+                    <select name="pre-input" class="form-control" id="pre-input">
                         <option value="sorted">Sorted array</option>
                         <option value="rev-sorted">Reverse Sorted array</option>
                         <option value="unsorted">Unsorted array</option>
                     </select>
                     <hr>
-                    <h4>Custom Array</h4>
+                    <label for="input-values">Custom Array</label>
                     
-                    <input type="text" id="input-values" value="10,20,30,40,50">
+                    <input type="text" class="form-control" id="input-values" value="10,20,30,40,50">
                     <button class="apply-array btn">Apply array</button>
+
                     <hr>
+                    
                     <button class="btn">Random Array 🔀</button>
                 </section>
                 <section class="operation-control card">
                     <h2>Operation Controls</h2>
+                    <label for="operation-menu">Select Operation</label>
+                    <select name="operation" class="form-control" id="operation-menu">
+                        <option value="insertion">Insertion</option>
+                        <option value="deletion">Deletion</option>
+                    </select>
+                    <label for="index-input">Enter index number</label>
+                <input type="number" name="index" id="index-input" class="form-control">
+                    <label for="index-input">Enter value</label>
+                <input type="number" name="index" id="index-input" class="form-control">
                     
-                </section>
+                    <button class="btn">Execute</button>
             </div>
+                </section>
+                
             <div class="visualization-panel ">
                 <section class="display card">
                     <h2>Array Display</h2>
@@ -73,12 +86,5 @@
     </main>
     <footer></footer>
 </body>
-<script>
-  const input = document.getElementById('input-values');
 
-  input.addEventListener('input', function () {
-    // Replace anything that is NOT a digit (0-9) or a comma (,) with an empty string
-    this.value = this.value.replace(/[^0-9,]/g, '');
-  });
-</script>
 </html>

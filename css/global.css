@@ -1,7 +1,7 @@
 :root{
     --primary-color:white;
     --secondary-color: #00ABE4;
-    --primary-hover:;
+    --primary-hover:cyan;
 
     --text-color:#1e293b;
     --surface:#E9F1FA;
@@ -95,11 +95,13 @@ main{
     margin: 12px auto;
     cursor: pointer;
 }
-
-.array-config input{
-     width:100%;
+.form-control{
+    width:100%;
     border:1px #cbd5e1 solid;
     border-radius: 28px;
     padding:12px;
     margin: 12px auto;
+    
 }
+
+
