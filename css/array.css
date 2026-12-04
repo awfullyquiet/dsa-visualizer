@@ -1,0 +1,39 @@
+.display{
+    display: flex;
+    flex-direction: column;
+    
+}
+.array-container{
+    display: flex;
+    justify-content:safe center;
+    gap: 16px;
+    align-self:center;
+    flex:1;
+    align-items:center;
+    overflow-x:auto;
+    width: 100%;
+}
+
+.array-item{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+   
+}
+
+.array-value{
+    width:60px;
+    height: 60px;
+    border-radius: 12px;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--secondary-color);
+
+}
+
+.array-index{
+    text-align: center;
+}
