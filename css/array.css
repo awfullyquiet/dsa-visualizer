@@ -1,9 +1,18 @@
+:root{
+    --active-color:#FCD34D;
+    --success-color:#86EFAC;
+    --delete-color:#FCA5A5;
+    --arrow-color:#D97706;
+}
 .display{
     display: flex;
     flex-direction: column;
     
 }
 .array-container{
+    
+}
+.array-track{
     display: flex;
     justify-content:safe center;
     gap: 16px;
@@ -13,7 +22,6 @@
     overflow-x:auto;
     width: 100%;
 }
-
 .array-item{
     display: flex;
     flex-direction: column;
@@ -36,4 +44,17 @@
 
 .array-index{
     text-align: center;
+}
+
+.active {
+    background-color: var(--active-color);
+
+}
+.success{
+    background-color: var(--success-color);
+
+}
+
+.delete{
+    background-color: var(--delete-color);
 }

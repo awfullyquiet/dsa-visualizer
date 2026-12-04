@@ -1,153 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer</title>
-    <link rel="stylesheet" href="../css/global.css">
-    <link rel="stylesheet" href="../css/array.css">
-    <link rel="shortcut icon" href="../assets/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/array.css" />
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
     <script src="../js/global.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <nav>
-            <div class="brand">
-                <a href="../index.html"><img src="../assets/icons/icon.svg" alt="logo" class="logo">
-                </a>
-            </div>
-            <div class="nav-right"><ul class="nav-links">
-                <li> <a href="../index.html">Home</a></li>
-                <li> <a href="#visualizers">Visualizers</a></li>
-                <li> <a href="#about">About</a></li>
-            </ul>
-            <button class="theme-toggle">☀️ 🌙</button></div>
-            
-        </nav>
+      <nav>
+        <div class="brand">
+          <a href="../index.html"
+            ><img src="../assets/icons/icon.svg" alt="logo" class="logo" />
+          </a>
+        </div>
+        <div class="nav-right">
+          <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#visualizers">Visualizers</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+          <button class="theme-toggle">☀️ 🌙</button>
+        </div>
+      </nav>
     </header>
 
     <main>
-        <section class="page-intro">
-            <h1>Array</h1>
-        </section>
-        <div class="visualizer-workspace">
-            <div class="control-panel ">
-                <section class="array-config card">
-                    <h2>Array Configuration</h2>
-                    <label for="pre-input">Predefined Array</label>
-                    <select name="pre-input" class="form-control" id="pre-input">
-                        <option value="sorted">Sorted array</option>
-                        <option value="rev-sorted">Reverse Sorted array</option>
-                        <option value="unsorted">Unsorted array</option>
-                    </select>
-                    <hr>
-                    <label for="input-values">Custom Array</label>
-                    
-                    <input type="text" class="form-control" id="input-values" value="10,20,30,40,50">
-                    <button class="apply-array btn">Apply array</button>
+      <section class="page-intro">
+        <h1>Array</h1>
+      </section>
+      <div class="visualizer-workspace">
+        <div class="control-panel">
+          <section class="array-config card">
+            <h2>Array Configuration</h2>
+            <label for="pre-input">Predefined Array</label>
+            <select name="pre-input" class="form-control" id="pre-input">
+              <option value="sorted">Sorted array</option>
+              <option value="rev-sorted">Reverse Sorted array</option>
+              <option value="unsorted">Unsorted array</option>
+            </select>
+            <hr />
+            <label for="input-values">Custom Array</label>
 
-                    <hr>
-                    
-                    <button class="btn">Random Array 🔀</button>
-                </section>
-                <section class="operation-control card">
-                    <h2>Operation Controls</h2>
-                    <label for="operation-menu">Select Operation</label>
-                    <select name="operation" class="form-control" id="operation-menu">
-                        <option value="insertion">Insertion</option>
-                        <option value="deletion">Deletion</option>
-                    </select>
-                    <label for="index-input">Enter index number</label>
-                <input type="number" name="index" id="index-input" class="form-control">
-                    <label for="value-input">Enter value</label>
-                <input type="number" name="value" id="value-input" class="form-control">
-                    
-                    <button class="btn">Execute</button>
-                </section>
-            </div>    
-            <div class="visualization-panel ">
-                <section class="display card">
-                    <h2>Array Display</h2>
-                    <div class="array-container">
-                        <div class="array-item">
-                            <div class="array-value">40</div>
-                            <div class="array-index">0</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">30</div>
-                            <div class="array-index">1</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">10</div>
-                            <div class="array-index">2</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">40</div>
-                            <div class="array-index">0</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">30</div>
-                            <div class="array-index">1</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">10</div>
-                            <div class="array-index">2</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">40</div>
-                            <div class="array-index">0</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">30</div>
-                            <div class="array-index">1</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">10</div>
-                            <div class="array-index">2</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">40</div>
-                            <div class="array-index">0</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">30</div>
-                            <div class="array-index">1</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">10</div>
-                            <div class="array-index">2</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">40</div>
-                            <div class="array-index">0</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">30</div>
-                            <div class="array-index">1</div>
-                        </div>
-                        <div class="array-item">
-                            <div class="array-value">10</div>
-                            <div class="array-index">2</div>
-                        </div>
-                        
-                    </div>
-                </section>
-                <div class="playback card"></div>
-            </div>
+            <input
+              type="text"
+              class="form-control"
+              id="input-values"
+              value="10,20,30,40,50"
+            />
+            <button class="apply-array btn">Apply array</button>
 
+            <hr />
+
+            <button class="btn">Random Array 🔀</button>
+          </section>
+          <section class="operation-control card">
+            <h2>Operation Controls</h2>
+            <label for="operation-menu">Select Operation</label>
+            <select name="operation" class="form-control" id="operation-menu">
+              <option value="insertion">Insertion</option>
+              <option value="deletion">Deletion</option>
+            </select>
+            <label for="index-input">Enter index number</label>
+            <input
+              type="number"
+              name="index"
+              id="index-input"
+              class="form-control"
+            />
+            <label for="value-input">Enter value</label>
+            <input
+              type="number"
+              name="value"
+              id="value-input"
+              class="form-control"
+            />
+
+            <button class="btn">Execute</button>
+          </section>
         </div>
-        <section class="complexity card">
-            <h2>Complexity Analysis</h2>
-            <section>
-                <h3>Time Complexity</h3>
-            </section>
-            <section>
-                <h3>Space Complexity</h3>
-            </section>
-        </section>
+        <div class="visualization-panel">
+          <section class="display card">
+            <h2>Array Display</h2>
+            <div class="array-container">
+              <div class="array-track">
+                <svg></svg>
+                <div class="array-item">
+                  <div class="array-value success">40</div>
+                  <div class="array-index">0</div>
+                </div>
+                <div class="array-item">
+                  <div class="array-value delete">30</div>
+                  <div class="array-index">1</div>
+                </div>
+                <div class="array-item">
+                  <div class="array-value active">10</div>
+                  <div class="array-index">2</div>
+                </div>
 
+                <div class="array-item">
+                  <div class="array-value">30</div>
+                  <div class="array-index">1</div>
+                </div>
+                <div class="array-item">
+                  <div class="array-value">10</div>
+                  <div class="array-index">2</div>
+                </div>
+                <div class="array-item">
+                  <div class="array-value success">40</div>
+                  <div class="array-index">0</div>
+                </div>
+                <div class="array-item">
+                  <div class="array-value delete">30</div>
+                  <div class="array-index">1</div>
+                </div>
+                <div class="array-item">
+                  <div class="array-value active">10</div>
+                  <div class="array-index">2</div>
+                </div>
+
+                <div class="array-item">
+                  <div class="array-value">30</div>
+                  <div class="array-index">1</div>
+                </div>
+                <div class="array-item">
+                  <div class="array-value">10</div>
+                  <div class="array-index">2</div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="playback card"></div>
+        </div>
+      </div>
+      <section class="complexity card">
+        <h2>Complexity Analysis</h2>
+        <section>
+          <h3>Time Complexity</h3>
+        </section>
+        <section>
+          <h3>Space Complexity</h3>
+        </section>
+      </section>
     </main>
     <footer></footer>
-</body>
-
+  </body>
 </html>
