@@ -10,17 +10,27 @@
     
 }
 .array-container{
-    
+    display: flex;
+    overflow-x:auto;
+    width: 100%;
+    justify-content:safe center;
+    align-self:center;
+flex:1;
 }
 .array-track{
     display: flex;
-    justify-content:safe center;
+    position:relative;
+    width: max-content;
     gap: 16px;
-    align-self:center;
-    flex:1;
+    
+    
     align-items:center;
-    overflow-x:auto;
-    width: 100%;
+    
+    
+}
+.arrow-layer{
+    position:absolute;
+    top:-30px;
 }
 .array-item{
     display: flex;
@@ -46,15 +56,15 @@
     text-align: center;
 }
 
-.active {
+.array-value.active {
     background-color: var(--active-color);
 
 }
-.success{
+.array-value.success{
     background-color: var(--success-color);
 
 }
 
-.delete{
+.array-value.delete{
     background-color: var(--delete-color);
 }

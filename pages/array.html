@@ -91,7 +91,34 @@
             <h2>Array Display</h2>
             <div class="array-container">
               <div class="array-track">
-                <svg></svg>
+                <!--formula for the line:  centerX = 30 + (index × 76) -->
+                <svg class="arrow-layer">
+                  <path
+                    d="M 30 100 Q 68 50 106 100"
+                    stroke="orange"
+                    stroke-width="3"
+                    fill="none"
+                  />
+                  <defs>
+                    <marker
+                      id="arrowhead"
+                      markerWidth="6"
+                      markerHeight="6"
+                      refX="5"
+                      refY="3"
+                      orient="auto"
+                    >
+                      <path d="M 0 0 L 6 3 L 0 6 Z" fill="orange" />
+                    </marker>
+                  </defs>
+                  <path
+                    d="M 30 100 Q 68 50 106 100"
+                    stroke="orange"
+                    stroke-width="3"
+                    fill="none"
+                    marker-end="url(#arrowhead)"
+                  />
+                </svg>
                 <div class="array-item">
                   <div class="array-value success">40</div>
                   <div class="array-index">0</div>
