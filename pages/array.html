@@ -40,11 +40,11 @@
         <div class="control-panel" style="grid-area:box1 ;">
           <section class="array-config card">
             <h2>Array Configuration</h2>
-            <label for="array-size">Array size</label>
+            <label for="data-size">Array size</label>
             <input
               type="number"
-              name="array-size"
-              id="array-size"
+              name="data-size"
+              id="data-size"
               class="form-control"
             />
             <label for="pre-input">Predefined Array</label>
@@ -62,6 +62,7 @@
               id="input-values"
               value="10,20,30,40,50"
             />
+            <span id="errorMsg" style="color: red; font-size: 0.9em;"></span>
             <button class="apply-array btn">Apply array</button>
 
             <hr />
@@ -167,7 +168,11 @@
             </div>
           
           </section>
-          <div class="playback card"></div>
+          <div class="playback card">
+            <button class="play-btn" id="play-button">
+            ▶
+            </button>
+          </div>
         </div>
         <section class="complexity card" style="grid-area: box3;">
           <h2>Complexity Analysis</h2>
