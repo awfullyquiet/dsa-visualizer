@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" role="img" aria-labelledby="title">
+  <title id="title">DSA Visualizer icon</title>
+  <rect x="4" y="4" width="80" height="80" rx="22" fill="#4F46E5"/>
+  <path d="M24 54V36L44 22L64 36V54M24 54L44 66L64 54" fill="none" stroke="#A5B4FC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="17" y="45" width="14" height="18" rx="4" fill="#FFFFFF"/>
+  <rect x="37" y="32" width="14" height="31" rx="4" fill="#FFFFFF"/>
+  <rect x="57" y="22" width="14" height="41" rx="4" fill="#5EEAD4"/>
+</svg>

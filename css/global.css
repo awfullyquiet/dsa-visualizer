@@ -1,0 +1,125 @@
+:root{
+    --primary-color:white;
+    --secondary-color: #00ABE4;
+    --primary-hover:cyan;
+
+    --text-color:#1e293b;
+    --surface:#E9F1FA;
+   
+}
+
+*{
+    margin:0;
+    box-sizing: border-box;
+}
+body{
+    background-color: var(--primary-color);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-color);
+    
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: var(--surface);
+}
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    
+}
+nav ul li a{
+    text-decoration: none;
+    color: var(--text-color);
+}
+.nav-right{
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+.logo{
+    width: 40px;
+    height: auto;
+
+}
+.theme-toggle{
+    border-radius: 48px;
+    border:none;
+    background-color: antiquewhite;
+    padding: 5px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+main{
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap:16px;
+}
+.visualizer-workspace{
+    display:grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap:16px;
+    grid-template-areas: 
+                "box1 box2"
+                "box1 box3"
+                "box1 box3";
+}
+
+.card {
+    border-radius: 18px;
+    padding:16px;
+    background-color:var(--surface);
+}
+
+.control-panel, .visualization-panel{
+  
+    display: flex;
+    flex-direction: column;
+    gap :16px;
+}
+
+.display{
+    min-height: 300px;
+}
+
+.btn{
+    width:100%;
+    border:1px #cbd5e1 solid;
+    border-radius: 28px;
+    background-color: var(--secondary-color);
+    padding:12px;
+    text-align: center;
+    color: white;
+    margin: 12px auto;
+    cursor: pointer;
+}
+.form-control{
+    width:100%;
+    border:1px #cbd5e1 solid;
+    border-radius: 28px;
+    padding:12px;
+    margin: 12px auto;
+    
+}
+.play-btn{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background-color: var(--secondary-color);
+    cursor: pointer;
+    font-size: 24px;
+    border:none;
+}
+.playback {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
