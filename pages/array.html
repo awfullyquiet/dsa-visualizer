@@ -6,12 +6,14 @@
     <title>DSA Visualizer</title>
     <link rel="stylesheet" href="../css/global.css" />
     <link rel="stylesheet" href="../css/array.css" />
+
     <link
       rel="shortcut icon"
       href="../assets/icons/favicon.ico"
       type="image/x-icon"
     />
     <script src="../js/global.js" defer></script>
+    <script src="../js/visualizers/array.js" defer></script>
   </head>
   <body>
     <header>
@@ -37,7 +39,7 @@
         <h1>Array</h1>
       </section>
       <div class="visualizer-workspace">
-        <div class="control-panel" style="grid-area:box1 ;">
+        <div class="control-panel" style="grid-area: box1">
           <section class="array-config card">
             <h2>Array Configuration</h2>
             <label for="data-size">Array size</label>
@@ -62,7 +64,7 @@
               id="input-values"
               value="10,20,30,40,50"
             />
-            <span id="errorMsg" style="color: red; font-size: 0.9em;"></span>
+            <span id="errorMsg" style="color: red; font-size: 0.9em"></span>
             <button class="apply-array btn">Apply array</button>
 
             <hr />
@@ -94,7 +96,7 @@
             <button class="btn">Execute</button>
           </section>
         </div>
-        <div class="visualization-panel" style="grid-area: box2;">
+        <div class="visualization-panel" style="grid-area: box2">
           <section class="display card">
             <h2>Array Display</h2>
             <div class="array-container">
@@ -115,6 +117,7 @@
                   </defs>
                   <!--formula for the line:  centerX = 30 + (index × 76) -->
                   <path
+                    id="movement-pointer"
                     d="M 30 100 Q 68 50 106 100"
                     stroke="orange"
                     stroke-width="3"
@@ -166,15 +169,12 @@
                 </div>
               </div>
             </div>
-          
           </section>
           <div class="playback card">
-            <button class="play-btn" id="play-button">
-            ▶
-            </button>
+            <button class="play-btn" id="play-button">▶</button>
           </div>
         </div>
-        <section class="complexity card" style="grid-area: box3;">
+        <section class="complexity card" style="grid-area: box3">
           <h2>Complexity Analysis</h2>
           <section>
             <h3>Time Complexity</h3>
