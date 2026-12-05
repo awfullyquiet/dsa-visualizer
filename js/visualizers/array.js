@@ -24,6 +24,12 @@ function displayArray()
    }
    //taking array inputs
    const arrayInputs=document.getElementById('input-values').value.trim();
+   //checking if user had inserted the elements
+   if(!arrayInputs)
+   {
+    alert("please enter the elements.")
+    return;
+   }
    const array_track=document.querySelector('.array-track');
    array_track.querySelectorAll('.array-item').forEach(item=>item.remove());
    for(let i =0;i<arraySize;i++)
