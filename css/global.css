@@ -42,6 +42,13 @@ nav ul li a{
     gap: 9px;
     align-items: center;
 }
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
 .logo{
     width: 40px;
     height: auto;
@@ -54,6 +61,8 @@ nav ul li a{
     padding: 5px;
     display: flex;
     flex-wrap: nowrap;
+    white-space: nowrap;
+flex-shrink: 0;
 }
 main{
     padding: 24px;
@@ -122,4 +131,69 @@ main{
     align-items: center;
 }
 
+.complexity-container{
+    display: flex;
+    justify-content: space-between;
+    gap:16px;
+}
+.small-card {
+    background-color: var(--primary-color);
+    width: 100%;
 
+    padding: 18px;
+    border-radius: 28px;
+}
+
+.time-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+}
+.time-container span{
+    text-align: right;
+}
+
+
+@media (max-width: 768px){
+    .visualizer-workspace{
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "box1"
+        "box2"
+        "box3";
+    }
+    .control-panel, .visualization-panel,.complexity{
+        min-width: 0;
+    }
+    .complexity-container{
+        display: flex;
+        flex-direction: column;
+
+    }
+    .control-panel{
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        padding: 12px;
+    }
+    .control-panel {
+    flex-direction: column;
+}
+.control-panel > .card {
+    flex: 1;
+    min-width: 0;
+}
+
+    nav .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+    nav ul {
+    padding: 0;
+}
+}
