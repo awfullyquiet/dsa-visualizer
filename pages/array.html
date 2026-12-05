@@ -51,9 +51,15 @@
             />
             <label for="pre-input">Predefined Array</label>
             <select name="pre-input" class="form-control" id="pre-input">
-              <option value="sorted" onclick="loadSorted()">Sorted array</option>
-              <option value="rev-sorted " onclick="loadRevSorted)">Reverse Sorted array</option>
-              <option value="unsorted" onclick="loadUnsorted)">Unsorted array</option>
+              <option value="sorted" onclick="loadSorted()">
+                Sorted array
+              </option>
+              <option value="rev-sorted " onclick="loadRevSorted()">
+                Reverse Sorted array
+              </option>
+              <option value="unsorted" onclick="loadUnsorted()">
+                Unsorted array
+              </option>
             </select>
             <hr />
             <label for="input-values">Custom Array</label>
@@ -126,15 +132,15 @@
                   />
                 </svg>
                 <div class="array-item">
-                  <div class="array-value ">40</div>
+                  <div class="array-value (">40</div>
                   <div class="array-index">0</div>
                 </div>
                 <div class="array-item">
-                  <div class="array-value ">30</div>
+                  <div class="array-value (">30</div>
                   <div class="array-index">1</div>
                 </div>
                 <div class="array-item">
-                  <div class="array-value ">10</div>
+                  <div class="array-value (">10</div>
                   <div class="array-index">2</div>
                 </div>
 
@@ -147,7 +153,7 @@
                   <div class="array-index">2</div>
                 </div>
                 <div class="array-item">
-                  <div class="array-value ">40</div>
+                  <div class="array-value (">40</div>
                   <div class="array-index">0</div>
                 </div>
                 <div class="array-item">
@@ -176,12 +182,35 @@
         </div>
         <section class="complexity card" style="grid-area: box3">
           <h2>Complexity Analysis</h2>
-          <section>
-            <h3>Time Complexity</h3>
-          </section>
-          <section>
-            <h3>Space Complexity</h3>
-          </section>
+          <div class="complexity-container">
+            <section class="time-complexity small-card">
+              <h3>Time Complexity</h3>
+              <h4>Accessing an Element by Index:</h4>
+              <div class="time-container">
+                <p>Best case</p> <span>O(1)</span>
+                <p>Average case</p> <span>O(n)</span>
+                <p>Worst case</p> <span>O(n)</span>
+              </div>
+              <h4>Inserting an Element</h4>
+              <div class="time-container">
+                <p>Best case</p> <span>O(1)</span>
+                <p>Average case</p> <span>O(n)</span>
+                <p>Worst case</p> <span>O(n)</span>
+              </div>
+              <h4>Deleting an Element</h4>
+              <div class="time-container">
+                <p>Best case</p> <span>O(1)</span>
+                <p>Average case</p> <span>O(n)</span>
+                <p>Worst case</p> <span>O(n)</span>
+              </div>
+              
+            </section>
+            <section class="space-complexity small-card">
+              <h3>Space Complexity</h3>
+              <p>Auxiliary space</p>
+              <span>O(n)</span>
+            </section>
+          </div>
         </section>
       </div>
     </main>

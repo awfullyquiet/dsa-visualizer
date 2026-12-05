@@ -122,4 +122,25 @@ main{
     align-items: center;
 }
 
+.complexity-container{
+    display: flex;
+    justify-content: space-between;
+    gap:16px;
+}
+.small-card {
+    background-color: var(--primary-color);
+    width: 100%;
 
+    padding: 18px;
+    border-radius: 28px;
+}
+
+.time-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: space-between;
+    padding: 10px;
+}
+.time-container span{
+    text-align: right;
+}
