@@ -114,6 +114,8 @@ function insertion()
     
     
 }
+
+
 function highlightElement(index, state) {
     const elements = document.querySelectorAll(".array-value");
 
