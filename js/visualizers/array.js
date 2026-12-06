@@ -34,6 +34,8 @@ function moveArrow(fromIndex, toIndex) {
 function vanishArrow() {
     dom.arrow.setAttribute("d", "")
 }
+
+
 function highlightElement(index, state) {
     const elements = document.querySelectorAll(".array-value");
 
