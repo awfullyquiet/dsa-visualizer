@@ -1,118 +1,38 @@
-const arrow = document.getElementById("movement-pointer")
+//state
+const state={
+    array:[],
+    targetIndex:0,
+    targetValue:0
+};
+// object to store all the dom references ,inputs and buttons
+const dom={
+   displayCard:document.querySelector('.display.card'),
+   arrayContainer:document.querySelector('.array-container'),
+   arrayTrack:document.querySelector('.array-track'),
+   playBackDiv:document.querySelector('.playback'),
+   //inputs
+   sizeInput:document.getElementById('data-size'),
+   valuesInput:document.getElementById('input-values'),
+   indexInput:document.getElementById('index-input'),
+   valueInput:document.getElementById('value-input'),
+   selectOperation:document.getElementById('operation-menu'),
+   arrow:document.getElementById("movement-pointer"),
+   //buttons
+   applyBtn:document.querySelector('.apply-array'),
+   randomBtn:document.querySelectorAll('.btn:not(.apply-array)')[0],
+   executeBtn:document.querySelectorAll('.btn:not(.apply-array)')[1]
+};
 
+//visual effects(arrows)
 function moveArrow(fromIndex, toIndex) {
     const startX = 30 + fromIndex * 76;
     const endX = 30 + toIndex * 76;
     const controlX = (startX + endX) / 2;
-    arrow.setAttribute("d",`M ${startX} 100 Q ${controlX} 50 ${endX} 100`)
+    dom.arrow.setAttribute("d",`M ${startX} 100 Q ${controlX} 50 ${endX} 100`);
 }
 
 function vanishArrow() {
-    arrow.setAttribute("d", "")
-}
-//objects to store index and value
-const array_info={
-    index:0,
-    value:0
-};
-const display_card=document.querySelector('.display.card')
-const array_container = document.querySelector('.array-container');
-const array_track=document.querySelector('.array-track');
-const array_apply_button=document.querySelector('.apply-array');
-const [random_button, execute_button]=document.querySelectorAll('.btn:not(.apply-array)')
-array_apply_button.addEventListener("click",displayArray);
-//a fucntion to display array
-function displayArray()
-{  
-   //taking array size
-   const arraySize = parseInt(document.getElementById('data-size').value,10);
-   if(arraySize>10)
-   {
-    alert("Maximun size allowed is 10");
-    return;
-   }
-   //taking array inputs
-   const arrayInputs=document.getElementById('input-values').value;
-   //split the string when , appers
-   const elementStr=arrayInputs.split(',');
-   //type conversion from str to int and store in elementInt
-   const elementInt=elementStr.map((element)=>
-   {
-        return parseInt(element,10);
-   })
-   //checking if user had inserted the elements
-   if(!arrayInputs)
-   {
-    alert("please enter the elements.")
-    return;
-   }
-   array_track.querySelectorAll('.array-item').forEach(item=>item.remove());
-   //loop to create array blocks with value inside
-   for(let i =0;i<arraySize;i++)
-   {
-     const array_item=document.createElement('div');
-     array_item.classList.add('array-item');
-     const array_value=document.createElement('div');
-     array_value.classList.add('array-value');
-     const array_index=document.createElement('div');
-     array_index.classList.add('array-index');
-     array_value.textContent=elementInt[i];
-     array_item.appendChild(array_value);
-     array_index.textContent=i;
-     array_item.appendChild(array_index);
-     array_track.appendChild(array_item);
-    
-   }
-   
-}
-execute_button.addEventListener('click',execute);
-
-function execute()
-{   
-    const selection_operation=document.getElementById('operation-menu').value;
-    const index_number =parseInt(document.getElementById('index-input').value,10) ;
-    array_info.index=index_number;
-    const value_input =parseInt(document.getElementById('value-input').value,10) ;
-    array_info.value=value_input;
-    const play_black_div = document.querySelector('.playback')
-    if(!play_black_div.querySelector('.ready-msg'))
-    {
-        const ready_to_execute = document.createElement('div');
-        ready_to_execute.classList.add('ready-msg')
-        const span = document.createElement('span');
-        span.textContent='You can now play the button.'
-        play_black_div.appendChild(ready_to_execute);
-        ready_to_execute.appendChild(span);
-    }
-  
-    if(selection_operation==='insertion')
-    {
-        insertion();
-    }
-    else if(selection_operation==='deletion')
-    {
-        deletion();
-    }
-}
-function insertion()
-{
-    const existing_info =display_card.querySelector('.info-div');
-    if(existing_info)
-    {
-        existing_info.remove();
-    }
-    const arrayIndexValue_info=document.createElement('div');
-    arrayIndexValue_info.classList.add('info-div');
-    const span_index=document.createElement('span');
-    const span_value=document.createElement('span');
-    span_index.textContent=`The target index is: ${array_info.index}`;
-    span_value.textContent=`The value is: ${array_info.value}`;
-    arrayIndexValue_info.appendChild(span_index);
-    arrayIndexValue_info.appendChild(span_value);
-    display_card.appendChild(arrayIndexValue_info);
-   
-    
-    
+    dom.arrow.setAttribute("d", "")
 }
 function highlightElement(index, state) {
     const elements = document.querySelectorAll(".array-value");
@@ -125,6 +45,72 @@ function highlightElement(index, state) {
 
     element.classList.add(state);
 }
+//function to validate input and parsing the value
+function parseArrayInputs()
+{
+    const size=parseInt(dom.sizeInput.value,10);
+    const rawValues=dom.valuesInput.value;
+    if(!rawValues)
+    {
+        alert("Please enter the elements.");
+        return null;
+    }
+    if(isNaN(size)||size>10||size<1)
+    {
+        alert("size must be between 1 to 10.")
+    }
+    //parsing 
+    const parsedInputs=rawValues.split(',').map(values=>parseInt(values,10));
+    return parsedInputs;
+}
+
+//dom manipulation
+function renderArray(arr){
+
+   dom.arrayTrack.querySelectorAll('.array-item').forEach(item=>item.remove());
+   const size=parseInt(dom.sizeInput.value,10);
+   for(let i = 0; i<size;i++){
+        const item=document.createElement('div');
+        item.classList.add('array-item');
+
+        const valueDiv=document.createElement('div');
+        valueDiv.classList.add('array-value');
+        valueDiv.textContent=arr[i];
+
+        const indexDiv=document.createElement('div');
+        indexDiv.classList.add('array-index');
+        indexDiv.textContent=i;
+
+        item.append(valueDiv,indexDiv);
+        dom.arrayTrack.appendChild(item);
+   }
+}
+
+function renderOperationInfo(index,value)
+{   
+    console.log("hello")
+    const existing_info =dom.displayCard.querySelector('.info-div');
+    if(existing_info) existing_info.remove();
+    const arrayIndexValueInfo=document.createElement('div');
+    arrayIndexValueInfo.classList.add('info-div');
+    const spanIndex=document.createElement('span');
+    const spanValue=document.createElement('span');
+    spanIndex.textContent=`The target index is: ${index}`;
+    spanValue.textContent=`The value is: ${value}`;
+    
+    arrayIndexValueInfo.append(spanIndex,spanValue);
+    dom.displayCard.appendChild(arrayIndexValueInfo);
+}
+
+function showReadyMessage()
+{   
+    if(dom.playBackDiv.querySelector('.ready-msg')) return;
+
+    const readyDiv=document.createElement('div');
+    readyDiv.classList.add('ready-msg')
+    readyDiv.innerHTML=`<span> You can now play the button.</span>`;
+    dom.playBackDiv.appendChild(readyDiv);
+}
 
 function highlightRemove(index) {
     const elements = document.querySelectorAll(".array-value");
@@ -132,3 +118,31 @@ function highlightRemove(index) {
     element.classList.remove("active", "success", "delete");
 } 
 
+//event handlers
+function handleApplyArray()
+{
+    const validArray=parseArrayInputs();
+    if(!validArray) return;
+    state.array=validArray;
+    renderArray(state.array);
+}
+function handleMessages()
+{
+    const operation=dom.selectOperation.value;
+    console.log(operation)
+    state.targetIndex=parseInt(dom.indexInput.value,10);
+    state.targetValue=parseInt(dom.valueInput.value,10);
+    
+    showReadyMessage();
+    if(operation==='insertion')
+    {
+        renderOperationInfo(state.targetIndex,state.targetValue);
+    }
+     else if(operation==='deletion')
+     {
+        renderOperationInfo(state.targetIndex,state.targetValue);
+     }
+}
+//event listerner
+dom.applyBtn.addEventListener('click',handleApplyArray);
+dom.executeBtn.addEventListener('click',handleMessages);
