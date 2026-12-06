@@ -1,14 +1,41 @@
-const arrow = document.getElementById("movement-pointer")
+//state
+const state={
+    array:[],
+    targetIndex:0,
+    targetValue:0,
+    size:0,
+    operation:''
+};
+// object to store all the dom references ,inputs and buttons
+const dom={
+   displayCard:document.querySelector('.display.card'),
+   arrayContainer:document.querySelector('.array-container'),
+   arrayTrack:document.querySelector('.array-track'),
+   playBackDiv:document.querySelector('.playback'),
+   //inputs
+   sizeInput:document.getElementById('data-size'),
+   valuesInput:document.getElementById('input-values'),
+   indexInput:document.getElementById('index-input'),
+   valueInput:document.getElementById('value-input'),
+   selectOperation:document.getElementById('operation-menu'),
+   arrow:document.getElementById("movement-pointer"),
+   //buttons
+   applyBtn:document.querySelector('.apply-array'),
+   randomBtn:document.querySelectorAll('.btn:not(.apply-array)')[0],
+   executeBtn:document.querySelectorAll('.btn:not(.apply-array)')[1],
+   playBtn:document.querySelector('.play-btn')
+};
 
+//visual effects(arrows)
 function moveArrow(fromIndex, toIndex) {
     const startX = 30 + fromIndex * 76;
     const endX = 30 + toIndex * 76;
     const controlX = (startX + endX) / 2;
-    arrow.setAttribute("d",`M ${startX} 100 Q ${controlX} 50 ${endX} 100`)
+    dom.arrow.setAttribute("d",`M ${startX} 100 Q ${controlX} 50 ${endX} 100`);
 }
 
 function vanishArrow() {
-    arrow.setAttribute("d", "")
+    dom.arrow.setAttribute("d", "")
 }
 
 
@@ -23,6 +50,75 @@ function highlightElement(index, state) {
 
     element.classList.add(state);
 }
+//function to validate input and parsing the value
+function parseArrayInputs()
+{   
+    const size=parseInt(dom.sizeInput.value,10);
+    const rawValues=dom.valuesInput.value;
+    if(!rawValues)
+    {
+        alert("Please enter the elements.");
+        return null;
+    }
+    if(isNaN(size)||size>10||size<1)
+    {
+        alert("size must be between 1 to 10.");
+        return null;
+    }
+    state.size=size;
+    //parsing 
+    const parsedInputs=rawValues.split(',').map(values=>parseInt(values,10));
+    return parsedInputs;
+}
+
+//dom manipulation
+function renderArray(arr){
+
+   dom.arrayTrack.querySelectorAll('.array-item').forEach(item=>item.remove());
+   for(let i = 0; i<state.size;i++){
+        const item=document.createElement('div');
+        item.classList.add('array-item');
+
+        const valueDiv=document.createElement('div');
+        const valueSpan=document.createElement('span');
+        valueSpan.classList.add('value-span');
+        valueDiv.classList.add('array-value');
+        valueDiv.appendChild(valueSpan);
+        valueSpan.textContent=arr[i];
+
+        const indexDiv=document.createElement('div');
+        indexDiv.classList.add('array-index');
+        indexDiv.textContent=i;
+
+        item.append(valueDiv,indexDiv);
+        dom.arrayTrack.appendChild(item);
+   }
+}
+
+function renderOperationInfo(index,value)
+{   
+    const existing_info =dom.displayCard.querySelector('.info-div');
+    if(existing_info) existing_info.remove();
+    const arrayIndexValueInfo=document.createElement('div');
+    arrayIndexValueInfo.classList.add('info-div');
+    const spanIndex=document.createElement('span');
+    const spanValue=document.createElement('span');
+    spanIndex.textContent=`The target index is: ${index}`;
+    spanValue.textContent=`The value is: ${value}`;
+    
+    arrayIndexValueInfo.append(spanIndex,spanValue);
+    dom.displayCard.appendChild(arrayIndexValueInfo);
+}
+
+function showReadyMessage()
+{   
+    if(dom.playBackDiv.querySelector('.ready-msg')) return;
+
+    const readyDiv=document.createElement('div');
+    readyDiv.classList.add('ready-msg')
+    readyDiv.innerHTML=`<span> You can now play the button.</span>`;
+    dom.playBackDiv.appendChild(readyDiv);
+}
 
 function highlightRemove(index) {
     const elements = document.querySelectorAll(".array-value");
@@ -30,3 +126,115 @@ function highlightRemove(index) {
     element.classList.remove("active", "success", "delete");
 } 
 
+//event handlers
+function handleApplyArray()
+{
+    const validArray=parseArrayInputs();
+    if(!validArray) return;
+    vanishArrow();
+    state.array=validArray;
+    renderArray(state.array);
+}
+function handleMessages()
+{
+    state.operation=dom.selectOperation.value;
+    state.targetIndex=parseInt(dom.indexInput.value,10);
+    state.targetValue=parseInt(dom.valueInput.value,10);
+    
+    showReadyMessage();
+    if(state.operation==='insertion')
+    {
+        renderOperationInfo(state.targetIndex,state.targetValue);
+    }
+     else if(state.operation==='deletion')
+     {
+        renderOperationInfo(state.targetIndex,state.targetValue);
+     }
+}
+function handleAndselectOperation()
+{    
+     if(state.operation==='insertion')
+    {
+        renderOperationInfo(state.targetIndex,state.targetValue);
+        insertionAnimation();
+    }
+     else if(state.operation==='deletion')
+     {
+        renderOperationInfo(state.targetIndex,state.targetValue);
+     }
+}
+//get last and second last span to animate
+function lastAndSecondlastSpan(currentIndex)
+{
+  const animationSpan = document.querySelectorAll('.array-value span:not(.clone-span)');
+  return{
+    last:animationSpan[currentIndex],
+    secondLast:animationSpan[currentIndex-1]
+  }
+}
+//function to clone span for animating purposes
+function cloneSpan(sourceSpan)
+{
+    const cloneSpan=sourceSpan.cloneNode(true);
+    cloneSpan.classList.add('clone-span');
+    return cloneSpan;
+
+}
+//insertion animation
+async function insertionAnimation()
+{   
+    const spans=document.querySelectorAll('.array-value span:not(.clone-span)');
+    if(spans[state.size-1]&& spans[state.size-1].textContent !=="")
+    {
+        alert("Array is full! cannot insert more elements");
+        return;
+    }
+    for(let i=state.size-1;i>state.targetIndex;i--){
+    const{last,secondLast}=lastAndSecondlastSpan(i)
+    moveArrow(i-1,i);
+    highlightElement(i-1,'active');
+    const clone=cloneSpan(secondLast);
+    secondLast.parentElement.appendChild(clone);
+    const record_last=last.getBoundingClientRect();
+    const record_second=secondLast.parentElement.getBoundingClientRect();
+    const last_centerX=record_last.left+(record_last.width/2);
+    const last_centerY=record_last.top+(record_last.height/2);
+    const secondLast_centerX=record_second.left+(record_second.width/2);
+    const secondLast_centerY=record_second.top+(record_second.height/2);
+    const deltaX=last_centerX-secondLast_centerX;
+    const deltaY=last_centerY-secondLast_centerY;
+    clone.style.setProperty('--dx',`${deltaX}px`);
+    clone.style.setProperty('--dy',`${deltaY}px`);
+    clone.classList.add('number-animations');
+    last.classList.add('disappearing-animation');
+    await new Promise((resolve)=>
+    {
+      clone.addEventListener('animationend',()=>{
+      last.textContent=secondLast.textContent;
+      clone.classList.remove('number-animations');
+      clone.style.removeProperty('--dx');
+      clone.style.removeProperty('--dy');
+      last.classList.remove('disappearing-animation')
+      highlightRemove(i-1);
+      highlightElement(i,'success');
+      clone.remove();
+      resolve();
+
+    },{once:true});
+    });
+}  
+   const targetSpan=spans[state.targetIndex];
+   if(targetSpan)
+   {   
+
+       targetSpan.textContent=state.targetValue;
+       targetSpan.classList.add('appearing-animation');
+       state.array[state.targetIndex]=state.targetValue;
+       highlightElement(state.targetIndex,'success');
+   }
+   
+}
+//event listerner
+dom.applyBtn.addEventListener('click',handleApplyArray);
+dom.executeBtn.addEventListener('click',handleMessages);
+dom.playBtn.addEventListener('click',handleAndselectOperation);
