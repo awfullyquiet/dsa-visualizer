@@ -4,7 +4,8 @@ const state={
     targetIndex:0,
     targetValue:0,
     size:0,
-    operation:''
+    operation:'',
+    applyButton:false
 };
 // object to store all the dom references ,inputs and buttons
 const dom={
@@ -73,7 +74,7 @@ function parseArrayInputs()
 
 //dom manipulation
 function renderArray(arr){
-
+   
    dom.arrayTrack.querySelectorAll('.array-item').forEach(item=>item.remove());
    for(let i = 0; i<state.size;i++){
         const item=document.createElement('div');
@@ -93,9 +94,10 @@ function renderArray(arr){
         item.append(valueDiv,indexDiv);
         dom.arrayTrack.appendChild(item);
    }
+   state.applyButton=true;
 }
 
-function renderOperationInfo(index,value)
+function renderOperationInfo(index,value,operation)
 {   
     const existing_info =dom.displayCard.querySelector('.info-div');
     if(existing_info) existing_info.remove();
@@ -103,10 +105,13 @@ function renderOperationInfo(index,value)
     arrayIndexValueInfo.classList.add('info-div');
     const spanIndex=document.createElement('span');
     const spanValue=document.createElement('span');
+    const spanOperation=document.createElement('span');
     spanIndex.textContent=`The target index is: ${index}`;
     spanValue.textContent=`The value is: ${value}`;
+    spanOperation.textContent=`The operation is: ${operation}`;
+
     
-    arrayIndexValueInfo.append(spanIndex,spanValue);
+    arrayIndexValueInfo.append(spanIndex,spanValue,spanOperation);
     dom.displayCard.appendChild(arrayIndexValueInfo);
 }
 
@@ -136,7 +141,12 @@ function handleApplyArray()
     renderArray(state.array);
 }
 function handleMessages()
-{
+{   
+    if(state.applyButton===false)
+    {
+        alert("Click apply array first.");
+        return;
+    }
     state.operation=dom.selectOperation.value;
     state.targetIndex=parseInt(dom.indexInput.value,10);
     state.targetValue=parseInt(dom.valueInput.value,10);
@@ -144,11 +154,11 @@ function handleMessages()
     showReadyMessage();
     if(state.operation==='insertion')
     {
-        renderOperationInfo(state.targetIndex,state.targetValue);
+        renderOperationInfo(state.targetIndex,state.targetValue,state.operation);
     }
      else if(state.operation==='deletion')
      {
-        renderOperationInfo(state.targetIndex,state.targetValue);
+        renderOperationInfo(state.targetIndex,state.targetValue,state.operation);
      }
 }
 function handleAndselectOperation()
