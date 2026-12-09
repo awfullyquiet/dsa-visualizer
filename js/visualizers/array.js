@@ -165,21 +165,29 @@ function handleAndselectOperation()
 {    
      if(state.operation==='insertion')
     {
-        renderOperationInfo(state.targetIndex,state.targetValue);
         insertionAnimation();
     }
      else if(state.operation==='deletion')
      {
-        renderOperationInfo(state.targetIndex,state.targetValue);
+        deletionAnimation();
      }
 }
 //get last and second last span to animate
-function lastAndSecondlastSpan(currentIndex)
+function lastAndSecondlastSpanInsertion(currentIndex)
 {
   const animationSpan = document.querySelectorAll('.array-value span:not(.clone-span)');
   return{
     last:animationSpan[currentIndex],
     secondLast:animationSpan[currentIndex-1]
+  }
+}
+//get the curent and +1 index for deletion
+function lastAndSecondlastSpanDeletion(currentIndex)
+{
+  const animationSpan = document.querySelectorAll('.array-value span:not(.clone-span)');
+  return{
+    last:animationSpan[currentIndex+1],
+    secondLast:animationSpan[currentIndex]
   }
 }
 //function to clone span for animating purposes
@@ -200,7 +208,7 @@ async function insertionAnimation()
         return;
     }
     for(let i=state.size-1;i>state.targetIndex;i--){
-    const{last,secondLast}=lastAndSecondlastSpan(i)
+    const{last,secondLast}=lastAndSecondlastSpanInsertion(i)
     moveArrow(i-1,i);
     highlightElement(i-1,'active');
     const clone=cloneSpan(secondLast);
@@ -242,6 +250,47 @@ async function insertionAnimation()
        state.array[state.targetIndex]=state.targetValue;
        highlightElement(state.targetIndex,'success');
    }
+   
+}
+//deletion animation
+async function deletionAnimation()
+{   
+    const spans=document.querySelectorAll('.array-value span:not(.clone-span)');
+    for(let i=state.targetIndex;i<state.size-2;i++){
+    const{last,secondLast}=lastAndSecondlastSpanDeletion(i)
+    moveArrow(i+1,i);
+    highlightElement(i+1,'active');
+    const clone=cloneSpan(last);
+    last.parentElement.appendChild(clone);
+    const record_last=last.getBoundingClientRect();
+    const record_second=secondLast.parentElement.getBoundingClientRect();
+    const last_centerX=record_last.left+(record_last.width/2);
+    const last_centerY=record_last.top+(record_last.height/2);
+    const secondLast_centerX=record_second.left+(record_second.width/2);
+    const secondLast_centerY=record_second.top+(record_second.height/2);
+    const deltaX=secondLast_centerX-last_centerX;
+    const deltaY=secondLast_centerY-last_centerY;
+    clone.style.setProperty('--dx',`${deltaX}px`);
+    clone.style.setProperty('--dy',`${deltaY}px`);
+    clone.classList.add('number-animations');
+    secondLast.classList.add('disappearing-animation');
+    highlightElement(i,'delete')
+    await new Promise((resolve)=>
+    {
+      clone.addEventListener('animationend',()=>{
+      secondLast.textContent=last.textContent;
+      clone.classList.remove('number-animations');
+      clone.style.removeProperty('--dx');
+      clone.style.removeProperty('--dy');
+      secondLast.classList.remove('disappearing-animation')
+      highlightRemove(i)
+      highlightElement(i,'success');
+      clone.remove();
+      resolve();
+
+    },{once:true});
+    });
+}  
    
 }
 //event listerner
