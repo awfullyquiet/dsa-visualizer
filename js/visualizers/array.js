@@ -244,8 +244,9 @@ async function insertionAnimation()
     moveArrow(i-1,i);
     highlightElement(i-1,'active');
     const clone=cloneSpan(secondLast);
+    clone.classList.remove('appearing-animation','disappearing-animation');
     secondLast.parentElement.appendChild(clone);
-    const record_last=last.getBoundingClientRect();
+    const record_last=last.parentElement.getBoundingClientRect();
     const record_second=secondLast.parentElement.getBoundingClientRect();
     const last_centerX=record_last.left+(record_last.width/2);
     const last_centerY=record_last.top+(record_last.height/2);
@@ -284,6 +285,11 @@ async function insertionAnimation()
        targetSpan.classList.add('appearing-animation');
        state.array[state.targetIndex]=state.targetValue;
        highlightElement(state.targetIndex,'success');
+       targetSpan.addEventListener('animationend',()=>
+    {
+        targetSpan.classList.remove('appearing-animation');
+    },{once:true});
+      
    }
    
 }
