@@ -239,7 +239,7 @@ async function insertionAnimation()
         alert("Array is full! cannot insert more elements");
         return null;
     }
-    for(let i=state.currentSize-1;i>state.targetIndex;i--){
+    for(let i=state.currentSize;i>state.targetIndex;i--){
     const{last,secondLast}=lastAndSecondlastSpanInsertion(i)
     moveArrow(i-1,i);
     highlightElement(i-1,'active');
