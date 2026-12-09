@@ -5,7 +5,8 @@ const state={
     targetValue:0,
     size:0,
     operation:'',
-    applyButton:false
+    applyButton:false,
+    currentSize:0
 };
 // object to store all the dom references ,inputs and buttons
 const dom={
@@ -69,9 +70,20 @@ function parseArrayInputs()
     state.size=size;
     //parsing 
     const parsedInputs=rawValues.split(',').map(values=>parseInt(values,10));
+    trackCurrentElement(parsedInputs);
     return parsedInputs;
 }
 
+//function to track the current number of elements
+function trackCurrentElement(noOfElement)
+{
+  let count=0;
+  for(let i=0;i<noOfElement.length;i++)
+  {
+    count++;
+  }
+  state.currentSize=count;
+}
 //dom manipulation
 function renderArray(arr){
    
@@ -107,11 +119,14 @@ function renderOperationInfo(index,value,operation)
     const spanValue=document.createElement('span');
     const spanOperation=document.createElement('span');
     spanIndex.textContent=`The target index is: ${index}`;
-    spanValue.textContent=`The value is: ${value}`;
+    if(operation!='deletion')
+    {
+       spanValue.textContent=`The value is: ${value}`;
+    }
     spanOperation.textContent=`The operation is: ${operation}`;
-
-    
-    arrayIndexValueInfo.append(spanIndex,spanValue,spanOperation);
+    const spanActiveSize=document.createElement('span');
+    spanActiveSize.textContent=`The current active size: ${state.currentSize}`;
+    arrayIndexValueInfo.append(spanIndex,spanValue,spanOperation,spanActiveSize);
     dom.displayCard.appendChild(arrayIndexValueInfo);
 }
 
@@ -150,7 +165,7 @@ function handleMessages()
     state.operation=dom.selectOperation.value;
     state.targetIndex=parseInt(dom.indexInput.value,10);
     state.targetValue=parseInt(dom.valueInput.value,10);
-    
+    if(validation(state.targetIndex,state.targetValue )) return;
     showReadyMessage();
     if(state.operation==='insertion')
     {
@@ -198,6 +213,23 @@ function cloneSpan(sourceSpan)
     return cloneSpan;
 
 }
+// to check the value for insertion
+function validation(index,value)
+{
+    if(index===null||index===undefined||Number.isNaN(index))
+    {   
+        alert("Please enter the missing index.")
+        return true;
+    }
+    if(state.operation==='insertion')
+    {
+        if(value===null||value===undefined||Number.isNaN(value))
+    {   
+        alert("Please enter the missing value.")
+        return true;
+    }
+    }
+}
 //insertion animation
 async function insertionAnimation()
 {   
@@ -205,9 +237,9 @@ async function insertionAnimation()
     if(spans[state.size-1]&& spans[state.size-1].textContent !=="")
     {
         alert("Array is full! cannot insert more elements");
-        return;
+        return null;
     }
-    for(let i=state.size-1;i>state.targetIndex;i--){
+    for(let i=state.currentSize-1;i>state.targetIndex;i--){
     const{last,secondLast}=lastAndSecondlastSpanInsertion(i)
     moveArrow(i-1,i);
     highlightElement(i-1,'active');
@@ -241,6 +273,9 @@ async function insertionAnimation()
     },{once:true});
     });
 }  
+   const updateSpanSize=dom.displayCard.querySelectorAll('.info-div span')
+   updateSpanSize[3].textContent=`The current active size: ${++state.currentSize}`;
+   vanishArrow();
    const targetSpan=spans[state.targetIndex];
    if(targetSpan)
    {   
@@ -256,7 +291,7 @@ async function insertionAnimation()
 async function deletionAnimation()
 {   
     const spans=document.querySelectorAll('.array-value span:not(.clone-span)');
-    for(let i=state.targetIndex;i<state.size-2;i++){
+    for(let i=state.targetIndex;i<state.currentSize-1;i++){
     const{last,secondLast}=lastAndSecondlastSpanDeletion(i)
     moveArrow(i+1,i);
     highlightElement(i+1,'active');
@@ -291,8 +326,18 @@ async function deletionAnimation()
     },{once:true});
     });
 }  
+    vanishArrow();
+    const updateSpanSize=dom.displayCard.querySelectorAll('.info-div span')
+    updateSpanSize[3].textContent=`The current active size: ${--state.currentSize}`;
+    const lastSpan=spans[state.currentSize];
+    const afterLast=state.currentSize;
+    highlightElement(afterLast,'delete');
+    //note in the fixed array cannot shrink or grow so the last value is ignored 
+    //even though the value exist in the array
+    }
    
-}
+    
+    
 //event listerner
 dom.applyBtn.addEventListener('click',handleApplyArray);
 dom.executeBtn.addEventListener('click',handleMessages);
