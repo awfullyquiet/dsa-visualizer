@@ -1,0 +1,54 @@
+.node-data{
+    width:60px;
+   
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+.node-next{
+    width: 30px;
+    background-color: var(--secondary-com);
+        display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.list-node{
+    height: 45px;
+    border-radius: 8px;
+    color: var(--text-color);
+    display: flex;
+
+}
+.node-index{
+    text-align: center;
+}
+.node-wrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+}
+
+.linkedlist-container{
+    display: flex;
+    overflow-x:auto;
+    width: 100%;
+    justify-content:safe center;
+    align-self:center;
+flex:1;
+}
+
+.linkedlist-track{
+    display: flex;
+    position:relative;
+    width: max-content;
+    gap: 16px;
+    padding-top:60px;
+    flex-shrink:0;
+    align-items:center;
+}
+
