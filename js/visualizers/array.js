@@ -181,7 +181,9 @@ function highlightRemove(index) {
 
 //event handlers
 function handleApplyArray()
-{
+{   
+    const existing_info =dom.displayCard.querySelector('.info-div');
+    if(existing_info) existing_info.remove();
     const validArray=parseArrayInputs();
     if(!validArray) return;
     vanishArrow();
