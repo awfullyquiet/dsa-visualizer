@@ -33,6 +33,11 @@
     gap: 6px;
 }
 
+.node-arrow {
+    width: 30px;
+    flex-shrink: 0;
+}
+
 .linkedlist-container{
     display: flex;
     overflow-x:auto;

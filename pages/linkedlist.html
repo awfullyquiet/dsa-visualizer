@@ -114,14 +114,15 @@
             <h2>Linked List Display</h2>
             <div class="linkedlist-container">
               <div class="linkedlist-track">
-                <div class="node-wrapper">
-                  <div class="list-node">
-                    <div class="node-data">10</div>
-                    <div class="node-next">●</div>
-                  </div>
-                  <div class="node-index">node 0</div>
-                </div>
                 <svg class="pointer-layer">
+                  <path
+                    id="pointer-0"
+                    d="M 90 140.5 H 150"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    marker-end="url(#list-arrowhead)"
+                  />
                   <defs>
                     <marker
                       id="list-arrowhead"
@@ -134,7 +135,6 @@
                       <path d="M 0 0 L 6 3 L 0 6 Z" fill="currentColor" />
                     </marker>
                   </defs>
-
                   <path
                     id="pointer-0"
                     stroke="currentColor"
@@ -143,6 +143,14 @@
                     marker-end="url(#list-arrowhead)"
                   />
                 </svg>
+                <div class="node-wrapper">
+                  <div class="list-node">
+                    <div class="node-data">10</div>
+                    <div class="node-next">●</div>
+                  </div>
+                  <div class="node-index">node 0</div>
+                </div>
+                <div class="node-arrow"></div>
 
                 <div class="node-wrapper">
                   <div class="list-node">

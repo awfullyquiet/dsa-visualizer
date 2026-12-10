@@ -4,11 +4,7 @@
     --delete-color:#FCA5A5;
     --arrow-color:#D97706;
 }
-.display{
-    display: flex;
-    flex-direction: column;
-    
-}
+
 .array-container{
     display: flex;
     overflow-x:auto;
