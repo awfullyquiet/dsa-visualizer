@@ -73,7 +73,24 @@ function parseArrayInputs()
     trackCurrentElement(parsedInputs);
     return parsedInputs;
 }
-
+//function to handle invalid array position for inserion
+function invalidArrayPositionI()
+{
+    if(state.targetIndex>=state.currentSize+1)
+    {
+        alert(`Invalid position!. Insertion not possible at index: ${state.targetIndex}`)
+        return null;
+    }
+}
+//function to handle invalid array position for deletion
+function invalidArrayPositionD()
+{
+    if(state.targetIndex>state.currentSize-1)
+    {
+        alert(`Invalid position!. Deletion not possible at index: ${state.targetIndex}`)
+            return null;
+    }
+}
 //function to track the current number of elements
 function trackCurrentElement(noOfElement)
 {
@@ -168,11 +185,13 @@ function handleMessages()
     if(validation(state.targetIndex,state.targetValue )) return;
     showReadyMessage();
     if(state.operation==='insertion')
-    {
+    {   
+        invalidArrayPositionI();
         renderOperationInfo(state.targetIndex,state.targetValue,state.operation);
     }
      else if(state.operation==='deletion')
-     {
+     {  
+        invalidArrayPositionD();
         renderOperationInfo(state.targetIndex,state.targetValue,state.operation);
      }
 }
@@ -296,6 +315,11 @@ async function insertionAnimation()
 //deletion animation
 async function deletionAnimation()
 {   
+    if(state.currentSize<=0)
+    {
+        alert("The array is empty.")
+        return null;
+    }
     const spans=document.querySelectorAll('.array-value span:not(.clone-span)');
     for(let i=state.targetIndex;i<state.currentSize-1;i++){
     const{last,secondLast}=lastAndSecondlastSpanDeletion(i)
@@ -335,7 +359,6 @@ async function deletionAnimation()
     vanishArrow();
     const updateSpanSize=dom.displayCard.querySelectorAll('.info-div span')
     updateSpanSize[3].textContent=`The current active size: ${--state.currentSize}`;
-    const lastSpan=spans[state.currentSize];
     const afterLast=state.currentSize;
     highlightElement(afterLast,'delete');
     //note in the fixed array cannot shrink or grow so the last value is ignored 
