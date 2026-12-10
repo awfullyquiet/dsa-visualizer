@@ -8,6 +8,16 @@
    
 }
 
+[data-theme="dark"] {
+    --primary-color:#0f172a;
+    --secondary-color: #00ABE4;
+    
+    --primary-hover:#38bdf8;
+
+    --text-color:#f1f5f9;
+    --surface:#1e293b;
+}
+
 *{
     margin:0;
     box-sizing: border-box;
