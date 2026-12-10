@@ -224,4 +224,13 @@ color: var(--text-color);
 nav .nav-links.open {
     display: flex;
 }
+    .nav-links a {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.nav-links a:hover {
+    background-color: var(--primary-color);
+}
 }
