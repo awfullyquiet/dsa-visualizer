@@ -1,21 +1,48 @@
-const node = document.querySelector(".list-node");
-const rect = node.getBoundingClientRect();
-const nodes = document.querySelectorAll(".list-node");
 const pointerLayer = document.querySelector(".pointer-layer");
 const pointer = document.getElementById("pointer-0");
 
-//nodes connect garney laaaaaaaaa
+//nodes connect garney function
 function connectNodes(fromIndex, toIndex) {
+
+    const nodes = document.querySelectorAll(".list-node, .null-node");
+    const pointerLayer = document.querySelector(".pointer-layer");
+
+    // Calculate coords of node index
     const firstNode = nodes[fromIndex].getBoundingClientRect();
     const secondNode = nodes[toIndex].getBoundingClientRect();
     const svgRect = pointerLayer.getBoundingClientRect();
 
     const startX = firstNode.right - svgRect.left;
-
     const endX = secondNode.left - svgRect.left;
-
     const y = firstNode.top + firstNode.height / 2 - svgRect.top;
 
+    
+    const id = `pointer-${fromIndex}`;
+
+    let pointer = document.getElementById(id);
+// create svg if not created already
+    if (!pointer) {
+        pointer = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path"
+        );
+
+        pointer.setAttribute("id", id);
+        pointer.setAttribute("stroke", "currentColor");
+        pointer.setAttribute("stroke-width", "2");
+        pointer.setAttribute("fill", "none");
+        pointer.setAttribute("marker-end", "url(#list-arrowhead)");
+
+        pointerLayer.appendChild(pointer);
+    }
+
+    // connect
     pointer.setAttribute("d", `M ${startX} ${y} H ${endX}`);
+
+    return pointer;
 }
-connectNodes(0, 1); //exampleeee only delete this
+connectNodes(0, 1); //exampleeee only delete this la
+
+connectNodes(1, 2);
+
+connectNodes(2, 3);
