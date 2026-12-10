@@ -8,11 +8,37 @@
     gap: 24px;
     
 }
-.hero h1{
-    font-size: 48px;
-    max-height: 480px;
+.hero h1 {
+     font-size: clamp(28px, 5vw, 48px);
+    max-width: 800px;
 }
-.hero p{
+
+.hero p {
     font-size: 18px;
-    max-height: 600px;
+    max-width: 600px;
+}
+.visualizer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    background-color: var(--surface);
+    padding: 28px;
+    border-radius: 28px;
+}
+.lucide {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+    color: var(--secondary-color);
+}
+
+.visualizer-card{
+    background-color: var(--primary-color);
+    padding: 20px;
+    border-radius: 28px;
+}
+
+.visualizer-card a{
+    text-decoration: none;
+    color: var(--text-color);
 }
