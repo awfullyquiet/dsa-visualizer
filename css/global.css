@@ -211,4 +211,7 @@ color: var(--text-color);
     nav ul {
     padding: 0;
 }
+nav .nav-links.open {
+    display: flex;
+}
 }
