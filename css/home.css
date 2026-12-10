@@ -36,15 +36,15 @@
     background-color: var(--primary-color);
     padding: 20px;
     border-radius: 28px;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease;
 }
 
 .visualizer-card a{
     text-decoration: none;
     color: var(--text-color);
     display: flex;
-flex-direction: column;
-gap: 12px;
-transition: transform 0.2s ease;
 }
 .visualizer-card:hover {
     transform: translateY(-4px);
