@@ -113,26 +113,46 @@
           <section class="display card">
             <h2>Linked List Display</h2>
             <div class="linkedlist-container">
-                <div class="linkedlist-track">
-                    <div class="node-wrapper">
-                        <div class="list-node">
-                            <div class="node-data">10</div>
-                            <div class="node-next">●</div>
-                        </div>
-                        <div class="node-index">node 0</div>
-                    </div>
-                    <div class="node-arrow"></div>
-                    
-                    <div class="node-wrapper">
-                        <div class="list-node">
-                            <div class="node-data">20</div>
-                            <div class="node-next">●</div>
-                        </div>
-                        <div class="node-index">node 1</div>
-                    </div>
-                    <div class="node-arrow"></div>
-                    
+              <div class="linkedlist-track">
+                <div class="node-wrapper">
+                  <div class="list-node">
+                    <div class="node-data">10</div>
+                    <div class="node-next">●</div>
+                  </div>
+                  <div class="node-index">node 0</div>
                 </div>
+                <svg class="pointer-layer">
+                  <defs>
+                    <marker
+                      id="list-arrowhead"
+                      markerWidth="6"
+                      markerHeight="6"
+                      refX="5"
+                      refY="3"
+                      orient="auto"
+                    >
+                      <path d="M 0 0 L 6 3 L 0 6 Z" fill="currentColor" />
+                    </marker>
+                  </defs>
+
+                  <path
+                    id="pointer-0"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    marker-end="url(#list-arrowhead)"
+                  />
+                </svg>
+
+                <div class="node-wrapper">
+                  <div class="list-node">
+                    <div class="node-data">20</div>
+                    <div class="node-next">●</div>
+                  </div>
+                  <div class="node-index">node 1</div>
+                </div>
+                <div class="node-arrow"></div>
+              </div>
             </div>
           </section>
           <div class="playback card">
