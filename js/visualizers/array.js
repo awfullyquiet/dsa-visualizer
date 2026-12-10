@@ -125,6 +125,22 @@ function renderArray(arr){
    }
    state.applyButton=true;
 }
+//function to generate random inputs for array and size
+function randomInput()
+{   
+    let randomArray=[];
+    const randomSize=Math.floor(Math.random()*5)+5;
+    state.size=randomSize;
+    const randomSpaces=Math.floor(Math.random()*3)+2;
+    for(let i = 0;i<randomSize-randomSpaces;i++)
+    {
+                    
+      randomArray[i]= Math.floor(Math.random()*100)+1;
+     
+    }
+    trackCurrentElement(randomArray);
+    return randomArray;
+}
 
 function renderOperationInfo(index,value,operation)
 {   
@@ -206,6 +222,13 @@ function handleAndselectOperation()
         deletionAnimation();
      }
 }
+
+function handleRandomBtn()
+{
+    const randomArrayInputs=randomInput();
+    renderArray(randomArrayInputs);
+}
+
 //get last and second last span to animate
 function lastAndSecondlastSpanInsertion(currentIndex)
 {
@@ -364,10 +387,10 @@ async function deletionAnimation()
     //note in the fixed array cannot shrink or grow so the last value is ignored 
     //even though the value exist in the array
     }
-   
-    
-    
+
 //event listerner
 dom.applyBtn.addEventListener('click',handleApplyArray);
 dom.executeBtn.addEventListener('click',handleMessages);
 dom.playBtn.addEventListener('click',handleAndselectOperation);
+dom.randomBtn.addEventListener('click',handleRandomBtn)
+
