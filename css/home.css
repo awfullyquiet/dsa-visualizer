@@ -49,3 +49,6 @@ transition: transform 0.2s ease;
 .visualizer-card:hover {
     transform: translateY(-4px);
 }
+.visualizer-card *{
+    margin-bottom: 20px;
+}
