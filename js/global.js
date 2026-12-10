@@ -1,6 +1,8 @@
 const themeToggle = document.querySelector(".theme-toggle");
 const root = document.documentElement;
 const savedTheme = localStorage.getItem("theme") || "light";
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
 root.setAttribute("data-theme", savedTheme);
 themeToggle.addEventListener("click", function () {
 
@@ -16,3 +18,7 @@ themeToggle.addEventListener("click", function () {
     }
 
 });
+  
+
+    lucide.createIcons();
+
