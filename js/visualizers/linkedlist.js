@@ -76,3 +76,10 @@ function highlightPointer(index, state) {
 }
 
 highlightPointer(0, "success"); ////exampleeee
+
+function highlightRemovePointer(index) {
+    const pointer = document.getElementById(`pointer-${index}`);
+     if (!pointer) return;
+
+    pointer.classList.remove("active", "success", "delete");
+}
