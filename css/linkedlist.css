@@ -1,5 +1,4 @@
 :root{
- 
     --active: #FBBF24;
     --success: #4ADE80;
     --delete: #F87171;
@@ -113,4 +112,19 @@ flex:1;
 
 .list-node.delete .node-next {
     background-color: var(--delete-light);
+}
+
+.pointer-layer path.active {
+    stroke: #D97706;
+    stroke-width: 3;
+}
+
+.pointer-layer path.success {
+    stroke: #16A34A;
+    stroke-width: 3;
+}
+
+.pointer-layer path.delete {
+    stroke: #DC2626;
+    stroke-width: 3;
 }

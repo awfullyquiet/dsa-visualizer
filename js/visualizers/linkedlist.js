@@ -66,4 +66,13 @@ function highlightRemove(index) {
     node.classList.remove("active", "success", "delete");
 }
 
-highlightNode(0, "success");
+highlightNode(0, "success"); ////exampleeee
+
+function highlightPointer(index, state) {
+    const pointer = document.getElementById(`pointer-${index}`);
+    if (!pointer) return;
+    pointer.classList.remove("active", "success", "delete");
+    pointer.classList.add(state);
+}
+
+highlightPointer(0, "success"); ////exampleeee
