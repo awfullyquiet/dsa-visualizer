@@ -1,3 +1,32 @@
+//state
+const state={
+    array:[],
+    targetPostion:0,
+    targetValue:0,
+    size:0,
+    operation:'',
+    applyButton:false,
+};
+// object to store all the dom references ,inputs and buttons
+const dom={
+   displayCard:document.querySelector('.display.card'),
+   LinkedListContainer:document.querySelector('.linkedlist-container'),
+   LinkedListTrack:document.querySelector('.linkedlist-track'),
+   playBackDiv:document.querySelector('.playback'),
+   //inputs
+   sizeInput:document.getElementById('data-size'),
+   valuesInput:document.getElementById('input-values'),
+   positionInput:document.getElementById('index-input'),
+   valueInput:document.getElementById('value-input'),
+   selectOperation:document.getElementById('operation-menu'),
+   //buttons
+   applyBtn:document.querySelector('.apply-array'),
+   randomBtn:document.querySelectorAll('.btn:not(.apply-array)')[0],
+   executeBtn:document.querySelectorAll('.btn:not(.apply-array)')[1],
+   playBtn:document.querySelector('.play-btn')
+};
+//parsed input
+
 //nodes connect garney function
 function connectNodes(fromIndex, toIndex) {
 
