@@ -6,6 +6,7 @@ const state={
     size:0,
     operation:'',
     applyButton:false,
+    headExist:false
 };
 // object to store all the dom references ,inputs and buttons
 const dom={
@@ -20,17 +21,82 @@ const dom={
    valueInput:document.getElementById('value-input'),
    selectOperation:document.getElementById('operation-menu'),
    //buttons
-   applyBtn:document.querySelector('.apply-array'),
+   applyBtn:document.querySelector('.apply-linkedlist'),
    randomBtn:document.querySelectorAll('.btn:not(.apply-array)')[0],
    executeBtn:document.querySelectorAll('.btn:not(.apply-array)')[1],
    playBtn:document.querySelector('.play-btn')
 };
-//parsed input
-
+//validating and parsing the input
+function parsedLinkedListInputs()
+{   
+    const size=parseInt(dom.sizeInput.value,10);
+    const rawValues=dom.valuesInput.value;
+    if(!rawValues)
+    {
+        alert("Please enter the elements.");
+        return null;
+    }
+    if(isNaN(size)||size>10||size<1)
+    {
+        alert("size must be between 1 to 10.");
+        return null;
+    }
+    state.size=size;
+    //parsing 
+    const parsedInputs=rawValues.split(',').map(values=>parseInt(values,10));
+    return parsedInputs;
+}
+//dom manipulatioin functions
+function renderLinkedList(arr)
+{   
+    const existingNodes=document.querySelectorAll('.node-wrapper');
+    existingNodes.forEach(node=>node.remove());
+    for(let i=0;i<state.size;i++)
+    {
+        const nodeWrapper=document.createElement('div');
+        nodeWrapper.classList.add('node-wrapper');
+        const headLabel=document.createElement('div');
+        if(state.headExist===false)
+        {
+            headLabel.classList.add('head-label');
+            headLabel.textContent='HEAD';
+            state.headExist=true;
+        }
+        const listNode=document.createElement('div')
+        listNode.classList.add('list-node');
+        const nodeData=document.createElement('div');
+        nodeData.classList.add('node-data')
+        nodeData.textContent=arr[i];
+        const nodeNext=document.createElement('div');
+        nodeNext.classList.add('node-next')
+        nodeNext.textContent='-->'
+        const nodeIndex=document.createElement('div');
+        nodeIndex.classList.add('nodeIndex');
+        nodeIndex.textContent=`Node ${i+1}`;
+        dom.LinkedListTrack.appendChild(nodeWrapper);
+        nodeWrapper.append(headLabel,listNode,nodeIndex);
+        listNode.append(nodeData,nodeNext);
+    }
+    const nullNode = document.createElement('div');
+    nullNode.classList.add('null-node');
+    nullNode.textContent='NULL'
+    dom.LinkedListTrack.appendChild(nullNode);
+    for(let i=0;i<=state.size-1;i++)
+    {
+        connectNodes(i,i+1);
+    }
+}
+//event handler
+function handleApply()
+{
+    const validLinkedList=parsedLinkedListInputs()
+    state.array=validLinkedList;
+    renderLinkedList(state.array);
+}
 //nodes connect garney function
 function connectNodes(fromIndex, toIndex) {
-
-    const nodes = document.querySelectorAll(".list-node, .null-node");
+    const nodes = document.querySelectorAll(".list-node,.null-node");
+    console.log(nodes);
     const pointerLayer = document.querySelector(".pointer-layer");
 
     // Calculate coords of node index
@@ -67,12 +133,6 @@ function connectNodes(fromIndex, toIndex) {
 
     return pointer;
 }
-connectNodes(0, 1); //exampleeee only delete this la
-
-connectNodes(1, 2);
-
-connectNodes(2, 3);
-
 
 function highlightNode(index, state) {
     const nodes = document.querySelectorAll(".list-node");
@@ -118,3 +178,6 @@ function removePointer(index) {
     if (!pointer) return;
     pointer.remove();
 }
+
+//event listener
+dom.applyBtn.addEventListener('click',handleApply);
