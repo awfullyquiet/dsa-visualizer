@@ -1,3 +1,16 @@
+:root{
+ 
+    --active: #FBBF24;
+    --success: #4ADE80;
+    --delete: #F87171;
+
+    --active-light:#FDE68A;
+    --success-light:#BBF7D0;
+    --delete-light:#FECACA;
+
+    --arrow-color:#D97706;
+}
+
 .node-data{
     width:60px;
    
@@ -35,11 +48,6 @@
     justify-content: center;
     flex-shrink: 0;
     gap: 6px;
-}
-
-.node-arrow {
-    width: 30px;
-    flex-shrink: 0;
 }
 
 .linkedlist-container{
@@ -81,4 +89,28 @@ flex:1;
     top: -30px;
     left: 50%;
     transform: translateX(-50%);
+}
+
+.list-node.active .node-data {
+    background-color: var(--active);
+}
+
+.list-node.active .node-next {
+    background-color: var(--active-light);
+}
+
+.list-node.success .node-data {
+    background-color: var(--success);
+}
+
+.list-node.success .node-next {
+    background-color: var(--success-light);
+}
+
+.list-node.delete .node-data {
+    background-color: var(--delete);
+}
+
+.list-node.delete .node-next {
+    background-color: var(--delete-light);
 }

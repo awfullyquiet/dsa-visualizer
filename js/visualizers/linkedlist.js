@@ -1,6 +1,3 @@
-const pointerLayer = document.querySelector(".pointer-layer");
-const pointer = document.getElementById("pointer-0");
-
 //nodes connect garney function
 function connectNodes(fromIndex, toIndex) {
 
@@ -46,3 +43,27 @@ connectNodes(0, 1); //exampleeee only delete this la
 connectNodes(1, 2);
 
 connectNodes(2, 3);
+
+
+function highlightNode(index, state) {
+    const nodes = document.querySelectorAll(".list-node");
+
+    const node = nodes[index];
+
+    if (!node) return;
+
+    node.classList.remove("active", "success", "delete");
+
+    node.classList.add(state);
+}
+
+function highlightRemove(index) {
+    const nodes = document.querySelectorAll(".list-node");
+    const node = nodes[index];
+
+    if (!node) return;
+
+    node.classList.remove("active", "success", "delete");
+}
+
+highlightNode(0, "success");

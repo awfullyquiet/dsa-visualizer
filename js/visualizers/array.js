@@ -30,3 +30,4 @@ function highlightRemove(index) {
     element.classList.remove("active", "success", "delete");
 } 
 
+
