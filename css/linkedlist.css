@@ -34,9 +34,21 @@
     display: flex;
     overflow: hidden;
 }
-.null-node{
+.null-node {
     height: 45px;
-    
+    width: 65px;
+    border: 2px dashed var(--text-color);
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    align-self: center;
+    transform: translateY(-12px);
 }
 .node-index{
     text-align: center;
@@ -85,9 +97,45 @@ flex:1;
 .head-label,
 .tail-label {
     position: absolute;
-    top: -30px;
+    bottom: calc(100% + 15px);
     left: 50%;
     transform: translateX(-50%);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.head-label::after,
+.tail-label::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid;
+}
+
+.head-label::after {
+    border-top-color: #DCFCE7;
+}
+
+.tail-label::after {
+    border-top-color: #FEF3C7;
+}
+.head-label{
+    background-color:#DCFCE7;
+    color: #166534;
+    padding: 8px;
+    border-radius: 13px;
+}
+
+.tail-label{
+    background-color: #FEF3C7;
+    color: #92400E;
+    padding: 8px;
+    border-radius: 13px;
 }
 
 .list-node.active .node-data {
