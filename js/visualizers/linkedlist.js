@@ -83,3 +83,9 @@ function highlightRemovePointer(index) {
 
     pointer.classList.remove("active", "success", "delete");
 }
+
+function removePointer(index) {
+    const pointer = document.getElementById(`pointer-${index}`);
+    if (!pointer) return;
+    pointer.remove();
+}
