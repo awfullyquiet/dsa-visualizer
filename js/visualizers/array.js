@@ -37,10 +37,46 @@ const dom = {
 
 //visual effects(arrows)
 function moveArrow(fromIndex, toIndex) {
-  const startX = 30 + fromIndex * 76;
-  const endX = 30 + toIndex * 76;
-  const controlX = (startX + endX) / 2;
-  dom.arrow.setAttribute("d", `M ${startX} 100 Q ${controlX} 50 ${endX} 100`);
+
+    const elements =
+        dom.arrayTrack.querySelectorAll(".array-value");
+
+    const fromElement = elements[fromIndex];
+    const toElement = elements[toIndex];
+
+    const svg = dom.arrow.ownerSVGElement;
+
+    if (!fromElement || !toElement || !svg) {
+        vanishArrow();
+        return;
+    }
+
+    const fromRect = fromElement.getBoundingClientRect();
+    const toRect = toElement.getBoundingClientRect();
+    const svgRect = svg.getBoundingClientRect();
+
+    const startX =
+        fromRect.left + fromRect.width / 2 - svgRect.left;
+
+    const endX =
+        toRect.left + toRect.width / 2 - svgRect.left;
+
+    const startY =
+        fromRect.top - svgRect.top - 8;
+
+    const endY =
+        toRect.top - svgRect.top - 8;
+
+    const controlX = (startX + endX) / 2;
+
+    const controlY = Math.min(startY, endY) - 45;
+
+    dom.arrow.setAttribute(
+        "d",
+        `M ${startX} ${startY}
+         Q ${controlX} ${controlY}
+           ${endX} ${endY}`
+    );
 }
 
 function vanishArrow() {
