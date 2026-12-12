@@ -9,6 +9,11 @@ const state = {
   currentSize: 0,
   isAnimating: false,
 };
+const predefinedArrays = {
+  sorted: [10, 20, 30, 40, 50],
+  "rev-sorted": [50, 40, 30, 20, 10],
+  unsorted: [30, 10, 50, 20, 40],
+};
 // object to store all the dom references ,inputs and buttons
 const dom = {
   displayCard: document.querySelector(".display.card"),
@@ -22,6 +27,7 @@ const dom = {
   valueInput: document.getElementById("value-input"),
   selectOperation: document.getElementById("operation-menu"),
   arrow: document.getElementById("movement-pointer"),
+  presetInput: document.getElementById("pre-input"),
   //buttons
   applyBtn: document.querySelector(".apply-array"),
   randomBtn: document.querySelectorAll(".btn:not(.apply-array)")[0],
@@ -179,7 +185,8 @@ function setAnimationLock(locked) {
   dom.applyBtn.disabled = locked;
   dom.randomBtn.disabled = locked;
   dom.executeBtn.disabled = locked;
-  dom.playBtn.disabled = locked;
+    dom.playBtn.disabled = locked;
+    dom.presetInput.disabled = locked;
 }
 
 //event handlers
@@ -307,7 +314,21 @@ async function handleAndselectOperation() {
     setAnimationLock(false);
   }
 }
+function handlePredefinedArray() {
+  if (state.isAnimating) return;
 
+  const selected = dom.presetInput.value;
+
+  const values = predefinedArrays[selected];
+
+  if (!values) return;
+
+  dom.sizeInput.value = 8;
+  dom.valuesInput.value = values.join(",");
+
+  clearInputError(dom.sizeInput);
+  clearInputError(dom.valuesInput);
+}
 function handleRandomBtn() {
   if (state.isAnimating) return;
   state.array = randomInput();
@@ -491,3 +512,4 @@ dom.applyBtn.addEventListener("click", handleApplyArray);
 dom.executeBtn.addEventListener("click", handleMessages);
 dom.playBtn.addEventListener("click", handleAndselectOperation);
 dom.randomBtn.addEventListener("click", handleRandomBtn);
+dom.presetInput.addEventListener("change", handlePredefinedArray);

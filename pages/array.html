@@ -59,25 +59,16 @@
             <span id="data-size-error" class="input-error-message"></span>
             <label for="pre-input">Predefined Array</label>
             <select name="pre-input" class="form-control" id="pre-input">
-              <option value="sorted" onclick="loadSorted()">
-                Sorted array
-              </option>
-              <option value="rev-sorted" onclick="loadRevSorted()">
-                Reverse Sorted array
-              </option>
-              <option value="unsorted" onclick="loadUnsorted()">
-                Unsorted array
-              </option>
+              <option value="" selected disabled>Select an array</option>
+              <option value="sorted">Sorted array</option>
+              <option value="rev-sorted">Reverse sorted array</option>
+              <option value="unsorted">Unsorted array</option>
             </select>
             <hr />
             <label for="input-values">Custom Array</label>
 
-            <input
-              type="text"
-              class="form-control"
-              id="input-values"
-            />
-           <span id="input-values-error" class="input-error-message"></span>
+            <input type="text" class="form-control" id="input-values" />
+            <span id="input-values-error" class="input-error-message"></span>
             <button class="apply-array btn">Apply array</button>
 
             <hr />
