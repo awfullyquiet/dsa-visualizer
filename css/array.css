@@ -11,7 +11,7 @@
     width: 100%;
     justify-content:safe center;
     align-self:center;
-flex:1;
+    flex:1;
 }
 .array-track{
     display: flex;
@@ -51,7 +51,18 @@ flex:1;
     background-color: var(--secondary-color);
     color: var(--text-color);
 }
-
+.value-span
+{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    position:relative;
+}
+.clone-span
+{
+    position:absolute;
+    z-index:5;
+}
 .array-index{
     text-align: center;
 }
@@ -67,4 +78,80 @@ flex:1;
 
 .array-value.delete{
     background-color: var(--delete-color);
+}
+.info-div
+{
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    height: fit-content;
+    width: fit-content;
+
+}
+.number-animations
+{
+    animation-name:shifting;
+    animation-duration:2s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+}
+@keyframes shifting
+{
+    0%{
+      z-index:3;
+    }
+    50%
+    {
+        z-index: 3;
+    }
+    100%
+    {
+       z-index:3;
+      transform:translate(var(--dx),var(--dy));
+    }
+}
+.appearing-animation
+{
+    animation-name:appearing;
+    animation-duration:2s;
+    animation-timing-function:ease-out;
+    animation-iteration-count:1;
+    animation-fill-mode: forwards;
+}
+@keyframes appearing
+{
+    0%{
+      opacity: 0;
+    }
+    100%
+    {
+    
+      opacity: 1;
+    }
+}
+
+.disappearing-animation
+{
+    animation-name:disappearing;
+    animation-duration:2s;
+    animation-timing-function:ease-out;
+    animation-iteration-count:1;
+    animation-fill-mode: forwards;
+}
+@keyframes disappearing
+{
+    0%{
+     opacity: 1;
+    }
+    50%
+    {
+     opacity:1;
+    }
+    100%
+    {
+     
+      opacity: 0;
+    }
 }
