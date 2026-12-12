@@ -176,3 +176,8 @@ flex:1;
     stroke: #DC2626;
     stroke-width: 3;
 }
+.info-div
+{
+    display:flex;
+    flex-direction: column;
+}
