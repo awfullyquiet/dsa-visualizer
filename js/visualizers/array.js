@@ -7,6 +7,7 @@ const state = {
   operation: "",
   applyButton: false,
   currentSize: 0,
+  isAnimating: false,
 };
 // object to store all the dom references ,inputs and buttons
 const dom = {
@@ -171,7 +172,15 @@ function highlightRemove(index) {
   const element = elements[index];
   element.classList.remove("active", "success", "delete");
 }
+//function to lock animation functions
+function setAnimationLock(locked) {
+  state.isAnimating = locked;
 
+  dom.applyBtn.disabled = locked;
+  dom.randomBtn.disabled = locked;
+  dom.executeBtn.disabled = locked;
+  dom.playBtn.disabled = locked;
+}
 //event handlers
 function handleApplyArray() {
   const existing_info = dom.displayCard.querySelector(".info-div");
@@ -181,6 +190,7 @@ function handleApplyArray() {
   vanishArrow();
   state.array = validArray;
   renderArray(state.array);
+  if (state.isAnimating) return;
 }
 function handleMessages() {
   // Reset any previously prepared operation
@@ -268,20 +278,41 @@ function handleMessages() {
 
   // Allow user to proceed with playback
   showReadyMessage();
+  if (state.isAnimating) return;
 }
-function handleAndselectOperation() {
-  if (state.operation === "insertion") {
-    insertionAnimation();
-  } else if (state.operation === "deletion") {
-    deletionAnimation();
+async function handleAndselectOperation() {
+  // Prevent overlapping animations
+  if (state.isAnimating) return;
+
+  // Ensure an operation is prepared
+  if (!state.operation) return;
+
+  setAnimationLock(true);
+
+  try {
+    if (state.operation === "insertion") {
+      await insertionAnimation();
+    } else if (state.operation === "deletion") {
+      await deletionAnimation();
+    }
+  } catch (error) {
+    console.error("Animation failed:", error);
+  } finally {
+    // Prevent repeated execution
+    state.operation = "";
+
+    dom.playBackDiv.querySelector(".ready-msg")?.remove();
+
+    setAnimationLock(false);
   }
 }
 
 function handleRandomBtn() {
-    state.array = randomInput();
-    state.currentSize = state.array.length;
+  state.array = randomInput();
+  state.currentSize = state.array.length;
 
-    renderArray(state.array);
+  renderArray(state.array);
+  if (state.isAnimating) return;
 }
 
 //get last and second last span to animate
@@ -340,17 +371,11 @@ async function insertionAnimation() {
     clone.classList.add("number-animations");
     last.classList.add("disappearing-animation");
     await new Promise((resolve) => {
-      clone.addEventListener(
+      targetSpan.addEventListener(
         "animationend",
         () => {
-          last.textContent = secondLast.textContent;
-          clone.classList.remove("number-animations");
-          clone.style.removeProperty("--dx");
-          clone.style.removeProperty("--dy");
-          last.classList.remove("disappearing-animation");
-          highlightRemove(i - 1);
-          highlightElement(i, "success");
-          clone.remove();
+          targetSpan.classList.remove("appearing-animation");
+
           resolve();
         },
         { once: true },
@@ -438,7 +463,6 @@ async function deletionAnimation() {
   const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
 
   updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
-  
 }
 
 //event listerner
