@@ -88,34 +88,44 @@
     width: fit-content;
 
 }
-.number-animations
-{
-    animation-name:shifting;
-    animation-duration:2s;
-    animation-timing-function: ease;
-    animation-iteration-count: 1;
-    animation-fill-mode: forwards;
+.number-animations {
+    animation:
+        shifting 900ms linear forwards,
+        lifting 900ms forwards;
 
+    will-change: transform, translate;
+    z-index: 5;
 }
-@keyframes shifting
-{
-    0%{
-      z-index:3;
+
+@keyframes shifting {
+    from {
+        translate: 0 0;
     }
-    50%
-    {
-        z-index: 3;
+
+    to {
+        translate: var(--dx) var(--dy);
     }
-    100%
-    {
-       z-index:3;
-      transform:translate(var(--dx),var(--dy));
+}
+
+@keyframes lifting {
+    0% {
+        transform: translateY(0);
+        animation-timing-function: ease-out;
+    }
+
+    50% {
+        transform: translateY(-55px);
+        animation-timing-function: ease-in;
+    }
+
+    100% {
+        transform: translateY(0);
     }
 }
 .appearing-animation
 {
     animation-name:appearing;
-    animation-duration:2s;
+    animation-duration:900ms;
     animation-timing-function:ease-out;
     animation-iteration-count:1;
     animation-fill-mode: forwards;
@@ -135,7 +145,7 @@
 .disappearing-animation
 {
     animation-name:disappearing;
-    animation-duration:2s;
+    animation-duration:900ms;
     animation-timing-function:ease-out;
     animation-iteration-count:1;
     animation-fill-mode: forwards;
