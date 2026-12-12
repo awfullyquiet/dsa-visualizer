@@ -312,9 +312,11 @@ function cloneSpan(sourceSpan) {
 //insertion animation
 async function insertionAnimation() {
   const spans = document.querySelectorAll(".array-value span:not(.clone-span)");
-  if (spans[state.size - 1] && spans[state.size - 1].textContent !== "") {
-    alert("Array is full! cannot insert more elements");
-    return null;
+  const capacityError = validateNotFull(state.size, state.currentSize);
+
+  if (capacityError) {
+    alert(capacityError);
+    return;
   }
   for (let i = state.currentSize; i > state.targetIndex; i--) {
     const { last, secondLast } = lastAndSecondlastSpanInsertion(i);
@@ -421,7 +423,7 @@ async function deletionAnimation() {
   const afterLast = state.currentSize;
   highlightElement(afterLast, "delete");
   //note in the fixed array cannot shrink or grow so the last value is ignored
-    //even though the value exist in the array
+  //even though the value exist in the array
   state.array.splice(state.targetIndex, 1);
 }
 
