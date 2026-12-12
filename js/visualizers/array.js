@@ -224,6 +224,34 @@ function setAnimationLock(locked) {
     dom.playBtn.disabled = locked;
     dom.presetInput.disabled = locked;
 }
+function waitForAnimation(element, timeout = 2500) {
+    return new Promise((resolve) => {
+
+        const finish = () => {
+            clearTimeout(timer);
+
+            element.removeEventListener(
+                "animationend", finish
+            );
+
+            element.removeEventListener(
+                "animationcancel", finish
+            );
+
+            resolve();
+        };
+
+        const timer = setTimeout(finish, timeout);
+
+        element.addEventListener(
+            "animationend", finish
+        );
+
+        element.addEventListener(
+            "animationcancel", finish
+        );
+    });
+}
 function resetOperation() {
     state.operation = "";
     state.targetIndex = null;
@@ -450,29 +478,21 @@ async function insertionAnimation() {
     clone.style.setProperty("--dy", `${deltaY}px`);
     clone.classList.add("number-animations");
     last.classList.add("disappearing-animation");
-    await new Promise((resolve) => {
-      clone.addEventListener(
-        "animationend",
-        () => {
-          last.textContent = secondLast.textContent;
+    await waitForAnimation(clone);
 
-          clone.classList.remove("number-animations");
+last.textContent = secondLast.textContent;
 
-          clone.style.removeProperty("--dx");
-          clone.style.removeProperty("--dy");
+clone.classList.remove("number-animations");
 
-          last.classList.remove("disappearing-animation");
+clone.style.removeProperty("--dx");
+clone.style.removeProperty("--dy");
 
-          highlightRemove(i - 1);
-          highlightElement(i, "success");
+last.classList.remove("disappearing-animation");
 
-          clone.remove();
+highlightRemove(i - 1);
+highlightElement(i, "success");
 
-          resolve();
-        },
-        { once: true },
-      );
-    });
+clone.remove();
   }
   const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
   vanishArrow();
@@ -485,17 +505,9 @@ async function insertionAnimation() {
 
     updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
     highlightElement(state.targetIndex, "success");
-    await new Promise((resolve) => {
-      targetSpan.addEventListener(
-        "animationend",
-        () => {
-          targetSpan.classList.remove("appearing-animation");
+    await waitForAnimation(targetSpan);
 
-          resolve();
-        },
-        { once: true },
-      );
-    });
+targetSpan.classList.remove("appearing-animation");
   }
 }
 //deletion animation
@@ -524,23 +536,21 @@ async function deletionAnimation() {
     clone.classList.add("number-animations");
     secondLast.classList.add("disappearing-animation");
     highlightElement(i, "delete");
-    await new Promise((resolve) => {
-      clone.addEventListener(
-        "animationend",
-        () => {
-          secondLast.textContent = last.textContent;
-          clone.classList.remove("number-animations");
-          clone.style.removeProperty("--dx");
-          clone.style.removeProperty("--dy");
-          secondLast.classList.remove("disappearing-animation");
-          highlightRemove(i);
-          highlightElement(i, "success");
-          clone.remove();
-          resolve();
-        },
-        { once: true },
-      );
-    });
+    await waitForAnimation(clone);
+
+secondLast.textContent = last.textContent;
+
+clone.classList.remove("number-animations");
+
+clone.style.removeProperty("--dx");
+clone.style.removeProperty("--dy");
+
+secondLast.classList.remove("disappearing-animation");
+
+highlightRemove(i);
+highlightElement(i, "success");
+
+clone.remove();
   }
   vanishArrow();
 
