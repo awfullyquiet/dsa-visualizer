@@ -181,9 +181,10 @@ function setAnimationLock(locked) {
   dom.executeBtn.disabled = locked;
   dom.playBtn.disabled = locked;
 }
+
 //event handlers
 function handleApplyArray() {
-    if (state.isAnimating) return;
+  if (state.isAnimating) return;
   const existing_info = dom.displayCard.querySelector(".info-div");
   if (existing_info) existing_info.remove();
   const validArray = parseArrayInputs();
@@ -191,10 +192,9 @@ function handleApplyArray() {
   vanishArrow();
   state.array = validArray;
   renderArray(state.array);
-  
 }
 function handleMessages() {
-    if (state.isAnimating) return;
+  if (state.isAnimating) return;
   // Reset any previously prepared operation
   state.operation = "";
   dom.playBackDiv.querySelector(".ready-msg")?.remove();
@@ -280,7 +280,6 @@ function handleMessages() {
 
   // Allow user to proceed with playback
   showReadyMessage();
-  
 }
 async function handleAndselectOperation() {
   // Prevent overlapping animations
@@ -310,12 +309,15 @@ async function handleAndselectOperation() {
 }
 
 function handleRandomBtn() {
-    if (state.isAnimating) return;
+  if (state.isAnimating) return;
   state.array = randomInput();
   state.currentSize = state.array.length;
+  dom.sizeInput.value = state.size;
+  dom.valuesInput.value = state.array.join(",");
 
+  clearInputError(dom.sizeInput);
+  clearInputError(dom.valuesInput);
   renderArray(state.array);
-  
 }
 
 //get last and second last span to animate
@@ -374,28 +376,28 @@ async function insertionAnimation() {
     clone.classList.add("number-animations");
     last.classList.add("disappearing-animation");
     await new Promise((resolve) => {
-    clone.addEventListener(
+      clone.addEventListener(
         "animationend",
         () => {
-            last.textContent = secondLast.textContent;
+          last.textContent = secondLast.textContent;
 
-            clone.classList.remove("number-animations");
+          clone.classList.remove("number-animations");
 
-            clone.style.removeProperty("--dx");
-            clone.style.removeProperty("--dy");
+          clone.style.removeProperty("--dx");
+          clone.style.removeProperty("--dy");
 
-            last.classList.remove("disappearing-animation");
+          last.classList.remove("disappearing-animation");
 
-            highlightRemove(i - 1);
-            highlightElement(i, "success");
+          highlightRemove(i - 1);
+          highlightElement(i, "success");
 
-            clone.remove();
+          clone.remove();
 
-            resolve();
+          resolve();
         },
-        { once: true }
-    );
-});
+        { once: true },
+      );
+    });
   }
   const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
   vanishArrow();
@@ -408,17 +410,17 @@ async function insertionAnimation() {
 
     updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
     highlightElement(state.targetIndex, "success");
-   await new Promise((resolve) => {
-    targetSpan.addEventListener(
+    await new Promise((resolve) => {
+      targetSpan.addEventListener(
         "animationend",
         () => {
-            targetSpan.classList.remove("appearing-animation");
+          targetSpan.classList.remove("appearing-animation");
 
-            resolve();
+          resolve();
         },
-        { once: true }
-    );
-});
+        { once: true },
+      );
+    });
   }
 }
 //deletion animation
