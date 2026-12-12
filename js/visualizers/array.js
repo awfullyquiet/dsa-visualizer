@@ -438,7 +438,7 @@ async function deletionAnimation() {
   const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
 
   updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
-  state.array.splice(state.targetIndex, 1);
+  
 }
 
 //event listerner
