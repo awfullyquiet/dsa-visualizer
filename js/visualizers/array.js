@@ -278,8 +278,10 @@ function handleAndselectOperation() {
 }
 
 function handleRandomBtn() {
-  const randomArrayInputs = randomInput();
-  renderArray(randomArrayInputs);
+    state.array = randomInput();
+    state.currentSize = state.array.length;
+
+    renderArray(state.array);
 }
 
 //get last and second last span to animate
@@ -356,13 +358,15 @@ async function insertionAnimation() {
     });
   }
   const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
-  updateSpanSize[3].textContent = `The current active size: ${++state.currentSize}`;
   vanishArrow();
   const targetSpan = spans[state.targetIndex];
   if (targetSpan) {
     targetSpan.textContent = state.targetValue;
     targetSpan.classList.add("appearing-animation");
     state.array.splice(state.targetIndex, 0, state.targetValue);
+    state.currentSize = state.array.length;
+
+    updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
     highlightElement(state.targetIndex, "success");
     targetSpan.addEventListener(
       "animationend",
@@ -418,12 +422,22 @@ async function deletionAnimation() {
     });
   }
   vanishArrow();
-  const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
-  updateSpanSize[3].textContent = `The current active size: ${--state.currentSize}`;
+
+  // Remove element from the logical array
+  state.array.splice(state.targetIndex, 1);
+
+  // Synchronize active size
+  state.currentSize = state.array.length;
+
+  // Retain and highlight the residual value
   const afterLast = state.currentSize;
+
   highlightElement(afterLast, "delete");
-  //note in the fixed array cannot shrink or grow so the last value is ignored
-  //even though the value exist in the array
+
+  // Update displayed information
+  const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
+
+  updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
   state.array.splice(state.targetIndex, 1);
 }
 
