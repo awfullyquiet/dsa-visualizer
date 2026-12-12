@@ -53,24 +53,44 @@ function highlightElement(index, state) {
     element.classList.add(state);
 }
 //function to validate input and parsing the value
-function parseArrayInputs()
-{   
-    const size=parseInt(dom.sizeInput.value,10);
-    const rawValues=dom.valuesInput.value;
-    if(!rawValues)
-    {
-        alert("Please enter the elements.");
+function parseArrayInputs() {
+
+    // Validate input fields
+    const valid = validateFields([
+        {
+            element: dom.sizeInput,
+            validator: validateSize
+        },
+        {
+            element: dom.valuesInput,
+            validator: validateValues
+        }
+    ]);
+
+    if (!valid) return null;
+
+    // Convert inputs
+    const size = Number(dom.sizeInput.value);
+
+    const parsedInputs = dom.valuesInput.value
+        .split(",")
+        .map(value => Number(value.trim()));
+
+    
+    const capacityError = validateCapacity(
+        size,
+        parsedInputs.length
+    );
+
+    if (capacityError) {
+        setInputError(dom.valuesInput, capacityError);
         return null;
     }
-    if(isNaN(size)||size>10||size<1)
-    {
-        alert("size must be between 1 to 10.");
-        return null;
-    }
-    state.size=size;
-    //parsing 
-    const parsedInputs=rawValues.split(',').map(values=>parseInt(values,10));
-    trackCurrentElement(parsedInputs);
+
+    
+    state.size = size;
+    state.currentSize = parsedInputs.length;
+
     return parsedInputs;
 }
 //function to handle invalid array position for inserion
