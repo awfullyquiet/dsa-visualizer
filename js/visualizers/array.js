@@ -224,17 +224,31 @@ function setAnimationLock(locked) {
     dom.playBtn.disabled = locked;
     dom.presetInput.disabled = locked;
 }
+function resetOperation() {
+    state.operation = "";
+    state.targetIndex = null;
+    state.targetValue = null;
 
+    dom.playBackDiv
+        .querySelector(".ready-msg")?.remove();
+
+    dom.displayCard
+        .querySelector(".info-div")?.remove();
+
+    vanishArrow();
+}
 //event handlers
 function handleApplyArray() {
-  if (state.isAnimating) return;
-  const existing_info = dom.displayCard.querySelector(".info-div");
-  if (existing_info) existing_info.remove();
-  const validArray = parseArrayInputs();
-  if (!validArray) return;
-  vanishArrow();
-  state.array = validArray;
-  renderArray(state.array);
+    if (state.isAnimating) return;
+
+    const validArray = parseArrayInputs();
+
+    if (!validArray) return;
+
+    resetOperation();
+
+    state.array = validArray;
+    renderArray(state.array);
 }
 function handleMessages() {
   if (state.isAnimating) return;
@@ -366,17 +380,21 @@ function handlePredefinedArray() {
   clearInputError(dom.valuesInput);
 }
 function handleRandomBtn() {
-  if (state.isAnimating) return;
-  state.array = randomInput();
-  state.currentSize = state.array.length;
-  dom.sizeInput.value = state.size;
-  dom.valuesInput.value = state.array.join(",");
+    if (state.isAnimating) return;
 
-  clearInputError(dom.sizeInput);
-  clearInputError(dom.valuesInput);
-  renderArray(state.array);
+    resetOperation();
+
+    state.array = randomInput();
+    state.currentSize = state.array.length;
+
+    dom.sizeInput.value = state.size;
+    dom.valuesInput.value = state.array.join(",");
+
+    clearInputError(dom.sizeInput);
+    clearInputError(dom.valuesInput);
+
+    renderArray(state.array);
 }
-
 //get last and second last span to animate
 function lastAndSecondlastSpanInsertion(currentIndex) {
   const animationSpan = document.querySelectorAll(
