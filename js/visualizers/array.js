@@ -183,6 +183,7 @@ function setAnimationLock(locked) {
 }
 //event handlers
 function handleApplyArray() {
+    if (state.isAnimating) return;
   const existing_info = dom.displayCard.querySelector(".info-div");
   if (existing_info) existing_info.remove();
   const validArray = parseArrayInputs();
@@ -190,9 +191,10 @@ function handleApplyArray() {
   vanishArrow();
   state.array = validArray;
   renderArray(state.array);
-  if (state.isAnimating) return;
+  
 }
 function handleMessages() {
+    if (state.isAnimating) return;
   // Reset any previously prepared operation
   state.operation = "";
   dom.playBackDiv.querySelector(".ready-msg")?.remove();
@@ -278,7 +280,7 @@ function handleMessages() {
 
   // Allow user to proceed with playback
   showReadyMessage();
-  if (state.isAnimating) return;
+  
 }
 async function handleAndselectOperation() {
   // Prevent overlapping animations
@@ -308,11 +310,12 @@ async function handleAndselectOperation() {
 }
 
 function handleRandomBtn() {
+    if (state.isAnimating) return;
   state.array = randomInput();
   state.currentSize = state.array.length;
 
   renderArray(state.array);
-  if (state.isAnimating) return;
+  
 }
 
 //get last and second last span to animate
@@ -371,16 +374,28 @@ async function insertionAnimation() {
     clone.classList.add("number-animations");
     last.classList.add("disappearing-animation");
     await new Promise((resolve) => {
-      targetSpan.addEventListener(
+    clone.addEventListener(
         "animationend",
         () => {
-          targetSpan.classList.remove("appearing-animation");
+            last.textContent = secondLast.textContent;
 
-          resolve();
+            clone.classList.remove("number-animations");
+
+            clone.style.removeProperty("--dx");
+            clone.style.removeProperty("--dy");
+
+            last.classList.remove("disappearing-animation");
+
+            highlightRemove(i - 1);
+            highlightElement(i, "success");
+
+            clone.remove();
+
+            resolve();
         },
-        { once: true },
-      );
-    });
+        { once: true }
+    );
+});
   }
   const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
   vanishArrow();
@@ -393,13 +408,17 @@ async function insertionAnimation() {
 
     updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
     highlightElement(state.targetIndex, "success");
+   await new Promise((resolve) => {
     targetSpan.addEventListener(
-      "animationend",
-      () => {
-        targetSpan.classList.remove("appearing-animation");
-      },
-      { once: true },
+        "animationend",
+        () => {
+            targetSpan.classList.remove("appearing-animation");
+
+            resolve();
+        },
+        { once: true }
     );
+});
   }
 }
 //deletion animation
