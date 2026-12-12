@@ -1,28 +1,16 @@
-// ========================================
-// 1. REGULAR EXPRESSION PATTERNS
-// ========================================
-
+//patterns for regex
 const patterns = {
     integer: /^(0|-?[1-9][0-9]*)$/,
     positiveInteger: /^[1-9][0-9]*$/,
     nonNegativeInteger: /^(0|[1-9][0-9]*)$/
 };
-
-
-// ========================================
-// 2. CONFIGURATION
-// ========================================
-
+//constants for size limit
 const VALIDATION_LIMITS = {
     minSize: 1,
     maxSize: 10
 };
 
-
-// ========================================
-// 3. REQUIRED FIELD VALIDATION
-// ========================================
-
+// function so user doesnt leave emoty field
 function validateRequired(value) {
     if (String(value ?? "").trim() === "") {
         return "This field is required.";
@@ -31,11 +19,7 @@ function validateRequired(value) {
     return "";
 }
 
-
-// ========================================
-// 4. INTEGER VALIDATION
-// ========================================
-
+// whole num test
 function validateInteger(value) {
     const requiredError = validateRequired(value);
 
@@ -55,10 +39,6 @@ function validateInteger(value) {
 }
 
 
-// ========================================
-// 5. POSITIVE INTEGER VALIDATION
-// ========================================
-
 function validatePositiveInteger(value) {
     const error = validateInteger(value);
 
@@ -71,10 +51,6 @@ function validatePositiveInteger(value) {
     return "";
 }
 
-
-// ========================================
-// 6. NON-NEGATIVE INTEGER VALIDATION
-// ========================================
 
 function validateNonNegativeInteger(value) {
     const error = validateInteger(value);
@@ -89,10 +65,7 @@ function validateNonNegativeInteger(value) {
 }
 
 
-// ========================================
-// 7. COMMA-SEPARATED VALUES VALIDATION
-// ========================================
-
+// array value valitation
 function validateValues(value) {
     const requiredError = validateRequired(value);
 
@@ -112,10 +85,7 @@ function validateValues(value) {
 }
 
 
-// ========================================
-// 8. SIZE VALIDATION
-// ========================================
-
+// array size validation
 function validateSize(
     value,
     min = VALIDATION_LIMITS.minSize,
@@ -135,10 +105,6 @@ function validateSize(
 }
 
 
-// ========================================
-// 9. INDEX FORMAT VALIDATION
-// ========================================
-
 function validateIndexFormat(value) {
     const error = validateInteger(value);
 
@@ -152,10 +118,7 @@ function validateIndexFormat(value) {
 }
 
 
-// ========================================
-// 10. CAPACITY VALIDATION
-// ========================================
-
+// see if values can fit to given capacity
 function validateCapacity(capacity, elementCount) {
     if (!Number.isSafeInteger(capacity) || capacity < 1) {
         return "Invalid capacity.";
@@ -172,10 +135,6 @@ function validateCapacity(capacity, elementCount) {
     return "";
 }
 
-
-// ========================================
-// 11. INSERTION INDEX VALIDATION
-// ========================================
 
 function validateInsertionIndex(index, activeSize) {
     if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
@@ -194,9 +153,6 @@ function validateInsertionIndex(index, activeSize) {
 }
 
 
-// ========================================
-// 12. DELETION INDEX VALIDATION
-// ========================================
 
 function validateDeletionIndex(index, activeSize) {
     if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
@@ -219,9 +175,6 @@ function validateDeletionIndex(index, activeSize) {
 }
 
 
-// ========================================
-// 13. ACCESS INDEX VALIDATION
-// ========================================
 
 function validateAccessIndex(index, activeSize) {
     if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
@@ -244,18 +197,11 @@ function validateAccessIndex(index, activeSize) {
 }
 
 
-// ========================================
-// 14. UPDATE INDEX VALIDATION
-// ========================================
 
 function validateUpdateIndex(index, activeSize) {
     return validateAccessIndex(index, activeSize);
 }
 
-
-// ========================================
-// 15. OVERFLOW VALIDATION
-// ========================================
 
 function validateNotFull(capacity, activeSize) {
     const error = validateCapacity(capacity, activeSize);
@@ -270,10 +216,7 @@ function validateNotFull(capacity, activeSize) {
 }
 
 
-// ========================================
-// 16. UNDERFLOW VALIDATION
-// ========================================
-
+/
 function validateNotEmpty(activeSize) {
     if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
         return "Invalid active size.";
@@ -285,11 +228,6 @@ function validateNotEmpty(activeSize) {
 
     return "";
 }
-
-
-// ========================================
-// 17. VALIDATE AND PARSE ARRAY VALUES
-// ========================================
 
 function parseValues(value) {
     const error = validateValues(value);
@@ -314,9 +252,6 @@ function parseValues(value) {
 }
 
 
-// ========================================
-// 18. FIND ERROR MESSAGE ELEMENT
-// ========================================
 
 function getErrorElement(element) {
     return (
@@ -331,10 +266,7 @@ function getErrorElement(element) {
 }
 
 
-// ========================================
-// 19. DISPLAY INPUT ERROR
-// ========================================
-
+// set error message 
 function setInputError(element, message) {
     if (!element) return;
 
@@ -350,11 +282,6 @@ function setInputError(element, message) {
         errorMsg.textContent = message;
     }
 }
-
-
-// ========================================
-// 20. CLEAR INPUT ERROR
-// ========================================
 
 function clearInputError(element) {
     if (!element) return;
@@ -373,9 +300,6 @@ function clearInputError(element) {
 }
 
 
-// ========================================
-// 21. REUSABLE FIELD VALIDATION
-// ========================================
 
 function validateField(element, validator) {
     if (!element) return false;
@@ -400,10 +324,6 @@ function validateField(element, validator) {
 }
 
 
-// ========================================
-// 22. VALIDATE MULTIPLE FIELDS
-// ========================================
-
 function validateFields(fields) {
     let allValid = true;
 
@@ -421,10 +341,6 @@ function validateFields(fields) {
     return allValid;
 }
 
-
-// ========================================
-// 23. ATTACH VALIDATION EVENTS
-// ========================================
 
 function bindValidation(id, validator) {
     const element = document.getElementById(id);
@@ -448,8 +364,7 @@ function bindValidation(id, validator) {
             return;
         }
 
-        // Avoid showing required-field errors
-        // before the user attempts an operation
+        // Avoid showing required-field errors before the user attempts an operation
         if (element.value.trim() === "") {
             clearInputError(element);
             return;
@@ -460,9 +375,7 @@ function bindValidation(id, validator) {
 }
 
 
-// ========================================
-// 24. INITIALIZE VALIDATION
-// ========================================
+
 
 bindValidation("input-values", validateValues);
 
