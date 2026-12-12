@@ -93,24 +93,7 @@ function parseArrayInputs() {
 
     return parsedInputs;
 }
-//function to handle invalid array position for inserion
-function invalidArrayPositionI()
-{
-    if(state.targetIndex>=state.currentSize+1)
-    {
-        alert(`Invalid position!. Insertion not possible at index: ${state.targetIndex}`)
-        return null;
-    }
-}
-//function to handle invalid array position for deletion
-function invalidArrayPositionD()
-{
-    if(state.targetIndex>state.currentSize-1)
-    {
-        alert(`Invalid position!. Deletion not possible at index: ${state.targetIndex}`)
-            return null;
-    }
-}
+
 //function to track the current number of elements
 function trackCurrentElement(noOfElement)
 {
@@ -210,28 +193,108 @@ function handleApplyArray()
     state.array=validArray;
     renderArray(state.array);
 }
-function handleMessages()
-{   
-    if(state.applyButton===false)
-    {
+function handleMessages() {
+
+    // Reset any previously prepared operation
+    state.operation = "";
+    dom.playBackDiv.querySelector(".ready-msg")?.remove();
+    dom.displayCard.querySelector(".info-div")?.remove();
+
+    // Check whether an array has been applied
+    if (!state.applyButton) {
         alert("Click apply array first.");
         return;
     }
-    state.operation=dom.selectOperation.value;
-    state.targetIndex=parseInt(dom.indexInput.value,10);
-    state.targetValue=parseInt(dom.valueInput.value,10);
-    if(validation(state.targetIndex,state.targetValue )) return;
-    showReadyMessage();
-    if(state.operation==='insertion')
-    {   
-        invalidArrayPositionI();
-        renderOperationInfo(state.targetIndex,state.targetValue,state.operation);
+
+    const operation = dom.selectOperation.value;
+
+    // Validate index format
+    if (!validateField(dom.indexInput, validateIndexFormat)) {
+        return;
     }
-     else if(state.operation==='deletion')
-     {  
-        invalidArrayPositionD();
-        renderOperationInfo(state.targetIndex,state.targetValue,state.operation);
-     }
+
+    const index = Number(dom.indexInput.value);
+
+    let value = null;
+
+    // INSERTION
+    if (operation === "insertion") {
+
+        // Validate insertion value
+        if (!validateField(dom.valueInput, validateInteger)) {
+            return;
+        }
+
+        value = Number(dom.valueInput.value);
+
+        // Validate insertion index
+        const indexError = validateInsertionIndex(
+            index,
+            state.currentSize
+        );
+
+        if (indexError) {
+            setInputError(dom.indexInput, indexError);
+            return;
+        }
+
+        // Check available capacity
+        const capacityError = validateNotFull(
+            state.size,
+            state.currentSize
+        );
+
+        if (capacityError) {
+            alert(capacityError);
+            return;
+        }
+
+    }
+
+    // DELETION
+    else if (operation === "deletion") {
+
+        clearInputError(dom.valueInput);
+
+        // Check whether the array is empty
+        const emptyError = validateNotEmpty(
+            state.currentSize
+        );
+
+        if (emptyError) {
+            alert(emptyError);
+            return;
+        }
+
+        // Validate deletion index
+        const indexError = validateDeletionIndex(
+            index,
+            state.currentSize
+        );
+
+        if (indexError) {
+            setInputError(dom.indexInput, indexError);
+            return;
+        }
+
+    }
+
+    // Invalid or unsupported operation
+    else {
+        alert("Please select a valid operation.");
+        return;
+    }
+
+    // Update state only after successful validation
+    state.operation = operation;
+    state.targetIndex = index;
+    state.targetValue = value;
+
+    // Display operation information
+    renderOperationInfo(index, value, operation);
+
+    // Allow user to proceed with playback
+    showReadyMessage();
 }
 function handleAndselectOperation()
 {    
@@ -277,23 +340,7 @@ function cloneSpan(sourceSpan)
     return cloneSpan;
 
 }
-// to check the value for insertion
-function validation(index,value)
-{
-    if(index===null||index===undefined||Number.isNaN(index))
-    {   
-        alert("Please enter the missing index.")
-        return true;
-    }
-    if(state.operation==='insertion')
-    {
-        if(value===null||value===undefined||Number.isNaN(value))
-    {   
-        alert("Please enter the missing value.")
-        return true;
-    }
-    }
-}
+
 //insertion animation
 async function insertionAnimation()
 {   
