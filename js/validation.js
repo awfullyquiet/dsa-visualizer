@@ -216,7 +216,7 @@ function validateNotFull(capacity, activeSize) {
 }
 
 
-/
+
 function validateNotEmpty(activeSize) {
     if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
         return "Invalid active size.";
