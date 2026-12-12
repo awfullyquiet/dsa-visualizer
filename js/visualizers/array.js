@@ -1,465 +1,432 @@
 //state
-const state={
-    array:[],
-    targetIndex:0,
-    targetValue:0,
-    size:0,
-    operation:'',
-    applyButton:false,
-    currentSize:0
+const state = {
+  array: [],
+  targetIndex: 0,
+  targetValue: 0,
+  size: 0,
+  operation: "",
+  applyButton: false,
+  currentSize: 0,
 };
 // object to store all the dom references ,inputs and buttons
-const dom={
-   displayCard:document.querySelector('.display.card'),
-   arrayContainer:document.querySelector('.array-container'),
-   arrayTrack:document.querySelector('.array-track'),
-   playBackDiv:document.querySelector('.playback'),
-   //inputs
-   sizeInput:document.getElementById('data-size'),
-   valuesInput:document.getElementById('input-values'),
-   indexInput:document.getElementById('index-input'),
-   valueInput:document.getElementById('value-input'),
-   selectOperation:document.getElementById('operation-menu'),
-   arrow:document.getElementById("movement-pointer"),
-   //buttons
-   applyBtn:document.querySelector('.apply-array'),
-   randomBtn:document.querySelectorAll('.btn:not(.apply-array)')[0],
-   executeBtn:document.querySelectorAll('.btn:not(.apply-array)')[1],
-   playBtn:document.querySelector('.play-btn')
+const dom = {
+  displayCard: document.querySelector(".display.card"),
+  arrayContainer: document.querySelector(".array-container"),
+  arrayTrack: document.querySelector(".array-track"),
+  playBackDiv: document.querySelector(".playback"),
+  //inputs
+  sizeInput: document.getElementById("data-size"),
+  valuesInput: document.getElementById("input-values"),
+  indexInput: document.getElementById("index-input"),
+  valueInput: document.getElementById("value-input"),
+  selectOperation: document.getElementById("operation-menu"),
+  arrow: document.getElementById("movement-pointer"),
+  //buttons
+  applyBtn: document.querySelector(".apply-array"),
+  randomBtn: document.querySelectorAll(".btn:not(.apply-array)")[0],
+  executeBtn: document.querySelectorAll(".btn:not(.apply-array)")[1],
+  playBtn: document.querySelector(".play-btn"),
 };
 
 //visual effects(arrows)
 function moveArrow(fromIndex, toIndex) {
-    const startX = 30 + fromIndex * 76;
-    const endX = 30 + toIndex * 76;
-    const controlX = (startX + endX) / 2;
-    dom.arrow.setAttribute("d",`M ${startX} 100 Q ${controlX} 50 ${endX} 100`);
+  const startX = 30 + fromIndex * 76;
+  const endX = 30 + toIndex * 76;
+  const controlX = (startX + endX) / 2;
+  dom.arrow.setAttribute("d", `M ${startX} 100 Q ${controlX} 50 ${endX} 100`);
 }
 
 function vanishArrow() {
-    dom.arrow.setAttribute("d", "")
+  dom.arrow.setAttribute("d", "");
 }
 
-
 function highlightElement(index, state) {
-    const elements = document.querySelectorAll(".array-value");
+  const elements = document.querySelectorAll(".array-value");
 
-    const element = elements[index];
+  const element = elements[index];
 
-    if (!element) return;
+  if (!element) return;
 
-    element.classList.remove("active", "success", "delete");
+  element.classList.remove("active", "success", "delete");
 
-    element.classList.add(state);
+  element.classList.add(state);
 }
 //function to validate input and parsing the value
 function parseArrayInputs() {
+  // Validate input fields
+  const valid = validateFields([
+    {
+      element: dom.sizeInput,
+      validator: validateSize,
+    },
+    {
+      element: dom.valuesInput,
+      validator: validateValues,
+    },
+  ]);
 
-    // Validate input fields
-    const valid = validateFields([
-        {
-            element: dom.sizeInput,
-            validator: validateSize
-        },
-        {
-            element: dom.valuesInput,
-            validator: validateValues
-        }
-    ]);
+  if (!valid) return null;
 
-    if (!valid) return null;
+  // Convert inputs
+  const size = Number(dom.sizeInput.value);
 
-    // Convert inputs
-    const size = Number(dom.sizeInput.value);
+  const parsedInputs = dom.valuesInput.value
+    .split(",")
+    .map((value) => Number(value.trim()));
 
-    const parsedInputs = dom.valuesInput.value
-        .split(",")
-        .map(value => Number(value.trim()));
+  const capacityError = validateCapacity(size, parsedInputs.length);
 
-    
-    const capacityError = validateCapacity(
-        size,
-        parsedInputs.length
-    );
+  if (capacityError) {
+    setInputError(dom.valuesInput, capacityError);
+    return null;
+  }
 
-    if (capacityError) {
-        setInputError(dom.valuesInput, capacityError);
-        return null;
-    }
+  state.size = size;
+  state.currentSize = parsedInputs.length;
 
-    
-    state.size = size;
-    state.currentSize = parsedInputs.length;
-
-    return parsedInputs;
+  return parsedInputs;
 }
 
 //function to track the current number of elements
-function trackCurrentElement(noOfElement)
-{
-  let count=0;
-  for(let i=0;i<noOfElement.length;i++)
-  {
+function trackCurrentElement(noOfElement) {
+  let count = 0;
+  for (let i = 0; i < noOfElement.length; i++) {
     count++;
   }
-  state.currentSize=count;
+  state.currentSize = count;
 }
 //dom manipulation
-function renderArray(arr){
-   
-   dom.arrayTrack.querySelectorAll('.array-item').forEach(item=>item.remove());
-   for(let i = 0; i<state.size;i++){
-        const item=document.createElement('div');
-        item.classList.add('array-item');
+function renderArray(arr) {
+  dom.arrayTrack
+    .querySelectorAll(".array-item")
+    .forEach((item) => item.remove());
+  for (let i = 0; i < state.size; i++) {
+    const item = document.createElement("div");
+    item.classList.add("array-item");
 
-        const valueDiv=document.createElement('div');
-        const valueSpan=document.createElement('span');
-        valueSpan.classList.add('value-span');
-        valueDiv.classList.add('array-value');
-        valueDiv.appendChild(valueSpan);
-        valueSpan.textContent=arr[i];
+    const valueDiv = document.createElement("div");
+    const valueSpan = document.createElement("span");
+    valueSpan.classList.add("value-span");
+    valueDiv.classList.add("array-value");
+    valueDiv.appendChild(valueSpan);
+    valueSpan.textContent = arr[i];
 
-        const indexDiv=document.createElement('div');
-        indexDiv.classList.add('array-index');
-        indexDiv.textContent=i;
+    const indexDiv = document.createElement("div");
+    indexDiv.classList.add("array-index");
+    indexDiv.textContent = i;
 
-        item.append(valueDiv,indexDiv);
-        dom.arrayTrack.appendChild(item);
-   }
-   state.applyButton=true;
+    item.append(valueDiv, indexDiv);
+    dom.arrayTrack.appendChild(item);
+  }
+  state.applyButton = true;
 }
 //function to generate random inputs for array and size
-function randomInput()
-{   
-    let randomArray=[];
-    const randomSize=Math.floor(Math.random()*5)+5;
-    state.size=randomSize;
-    const randomSpaces=Math.floor(Math.random()*3)+2;
-    for(let i = 0;i<randomSize-randomSpaces;i++)
-    {
-                    
-      randomArray[i]= Math.floor(Math.random()*100)+1;
-     
-    }
-    trackCurrentElement(randomArray);
-    return randomArray;
+function randomInput() {
+  let randomArray = [];
+  const randomSize = Math.floor(Math.random() * 5) + 5;
+  state.size = randomSize;
+  const randomSpaces = Math.floor(Math.random() * 3) + 2;
+  for (let i = 0; i < randomSize - randomSpaces; i++) {
+    randomArray[i] = Math.floor(Math.random() * 100) + 1;
+  }
+  trackCurrentElement(randomArray);
+  return randomArray;
 }
 
-function renderOperationInfo(index,value,operation)
-{   
-    const existing_info =dom.displayCard.querySelector('.info-div');
-    if(existing_info) existing_info.remove();
-    const arrayIndexValueInfo=document.createElement('div');
-    arrayIndexValueInfo.classList.add('info-div');
-    const spanIndex=document.createElement('span');
-    const spanValue=document.createElement('span');
-    const spanOperation=document.createElement('span');
-    spanIndex.textContent=`The target index is: ${index}`;
-    if(operation!='deletion')
-    {
-       spanValue.textContent=`The value is: ${value}`;
-    }
-    spanOperation.textContent=`The operation is: ${operation}`;
-    const spanActiveSize=document.createElement('span');
-    spanActiveSize.textContent=`The current active size: ${state.currentSize}`;
-    arrayIndexValueInfo.append(spanIndex,spanValue,spanOperation,spanActiveSize);
-    dom.displayCard.appendChild(arrayIndexValueInfo);
+function renderOperationInfo(index, value, operation) {
+  const existing_info = dom.displayCard.querySelector(".info-div");
+  if (existing_info) existing_info.remove();
+  const arrayIndexValueInfo = document.createElement("div");
+  arrayIndexValueInfo.classList.add("info-div");
+  const spanIndex = document.createElement("span");
+  const spanValue = document.createElement("span");
+  const spanOperation = document.createElement("span");
+  spanIndex.textContent = `The target index is: ${index}`;
+  if (operation != "deletion") {
+    spanValue.textContent = `The value is: ${value}`;
+  }
+  spanOperation.textContent = `The operation is: ${operation}`;
+  const spanActiveSize = document.createElement("span");
+  spanActiveSize.textContent = `The current active size: ${state.currentSize}`;
+  arrayIndexValueInfo.append(
+    spanIndex,
+    spanValue,
+    spanOperation,
+    spanActiveSize,
+  );
+  dom.displayCard.appendChild(arrayIndexValueInfo);
 }
 
-function showReadyMessage()
-{   
-    if(dom.playBackDiv.querySelector('.ready-msg')) return;
+function showReadyMessage() {
+  if (dom.playBackDiv.querySelector(".ready-msg")) return;
 
-    const readyDiv=document.createElement('div');
-    readyDiv.classList.add('ready-msg')
-    readyDiv.innerHTML=`<span> You can now play the button.</span>`;
-    dom.playBackDiv.appendChild(readyDiv);
+  const readyDiv = document.createElement("div");
+  readyDiv.classList.add("ready-msg");
+  readyDiv.innerHTML = `<span> You can now play the button.</span>`;
+  dom.playBackDiv.appendChild(readyDiv);
 }
 
 function highlightRemove(index) {
-    const elements = document.querySelectorAll(".array-value");
-    const element = elements[index];
-    element.classList.remove("active", "success", "delete");
-} 
+  const elements = document.querySelectorAll(".array-value");
+  const element = elements[index];
+  element.classList.remove("active", "success", "delete");
+}
 
 //event handlers
-function handleApplyArray()
-{   
-    const existing_info =dom.displayCard.querySelector('.info-div');
-    if(existing_info) existing_info.remove();
-    const validArray=parseArrayInputs();
-    if(!validArray) return;
-    vanishArrow();
-    state.array=validArray;
-    renderArray(state.array);
+function handleApplyArray() {
+  const existing_info = dom.displayCard.querySelector(".info-div");
+  if (existing_info) existing_info.remove();
+  const validArray = parseArrayInputs();
+  if (!validArray) return;
+  vanishArrow();
+  state.array = validArray;
+  renderArray(state.array);
 }
 function handleMessages() {
+  // Reset any previously prepared operation
+  state.operation = "";
+  dom.playBackDiv.querySelector(".ready-msg")?.remove();
+  dom.displayCard.querySelector(".info-div")?.remove();
 
-    // Reset any previously prepared operation
-    state.operation = "";
-    dom.playBackDiv.querySelector(".ready-msg")?.remove();
-    dom.displayCard.querySelector(".info-div")?.remove();
+  // Check whether an array has been applied
+  if (!state.applyButton) {
+    alert("Click apply array first.");
+    return;
+  }
 
-    // Check whether an array has been applied
-    if (!state.applyButton) {
-        alert("Click apply array first.");
-        return;
+  const operation = dom.selectOperation.value;
+
+  // Validate index format
+  if (!validateField(dom.indexInput, validateIndexFormat)) {
+    return;
+  }
+
+  const index = Number(dom.indexInput.value);
+
+  let value = null;
+
+  // INSERTION
+  if (operation === "insertion") {
+    // Validate insertion value
+    if (!validateField(dom.valueInput, validateInteger)) {
+      return;
     }
 
-    const operation = dom.selectOperation.value;
+    value = Number(dom.valueInput.value);
 
-    // Validate index format
-    if (!validateField(dom.indexInput, validateIndexFormat)) {
-        return;
+    // Validate insertion index
+    const indexError = validateInsertionIndex(index, state.currentSize);
+
+    if (indexError) {
+      setInputError(dom.indexInput, indexError);
+      return;
     }
 
-    const index = Number(dom.indexInput.value);
+    // Check available capacity
+    const capacityError = validateNotFull(state.size, state.currentSize);
 
-    let value = null;
+    if (capacityError) {
+      alert(capacityError);
+      return;
+    }
+  }
 
-    // INSERTION
-    if (operation === "insertion") {
+  // DELETION
+  else if (operation === "deletion") {
+    clearInputError(dom.valueInput);
 
-        // Validate insertion value
-        if (!validateField(dom.valueInput, validateInteger)) {
-            return;
-        }
+    // Check whether the array is empty
+    const emptyError = validateNotEmpty(state.currentSize);
 
-        value = Number(dom.valueInput.value);
-
-        // Validate insertion index
-        const indexError = validateInsertionIndex(
-            index,
-            state.currentSize
-        );
-
-        if (indexError) {
-            setInputError(dom.indexInput, indexError);
-            return;
-        }
-
-        // Check available capacity
-        const capacityError = validateNotFull(
-            state.size,
-            state.currentSize
-        );
-
-        if (capacityError) {
-            alert(capacityError);
-            return;
-        }
-
+    if (emptyError) {
+      alert(emptyError);
+      return;
     }
 
-    // DELETION
-    else if (operation === "deletion") {
+    // Validate deletion index
+    const indexError = validateDeletionIndex(index, state.currentSize);
 
-        clearInputError(dom.valueInput);
-
-        // Check whether the array is empty
-        const emptyError = validateNotEmpty(
-            state.currentSize
-        );
-
-        if (emptyError) {
-            alert(emptyError);
-            return;
-        }
-
-        // Validate deletion index
-        const indexError = validateDeletionIndex(
-            index,
-            state.currentSize
-        );
-
-        if (indexError) {
-            setInputError(dom.indexInput, indexError);
-            return;
-        }
-
+    if (indexError) {
+      setInputError(dom.indexInput, indexError);
+      return;
     }
+  }
 
-    // Invalid or unsupported operation
-    else {
-        alert("Please select a valid operation.");
-        return;
-    }
+  // Invalid or unsupported operation
+  else {
+    alert("Please select a valid operation.");
+    return;
+  }
 
-    // Update state only after successful validation
-    state.operation = operation;
-    state.targetIndex = index;
-    state.targetValue = value;
+  // Update state only after successful validation
+  state.operation = operation;
+  state.targetIndex = index;
+  state.targetValue = value;
 
-    // Display operation information
-    renderOperationInfo(index, value, operation);
+  // Display operation information
+  renderOperationInfo(index, value, operation);
 
-    // Allow user to proceed with playback
-    showReadyMessage();
+  // Allow user to proceed with playback
+  showReadyMessage();
 }
-function handleAndselectOperation()
-{    
-     if(state.operation==='insertion')
-    {
-        insertionAnimation();
-    }
-     else if(state.operation==='deletion')
-     {
-        deletionAnimation();
-     }
+function handleAndselectOperation() {
+  if (state.operation === "insertion") {
+    insertionAnimation();
+  } else if (state.operation === "deletion") {
+    deletionAnimation();
+  }
 }
 
-function handleRandomBtn()
-{
-    const randomArrayInputs=randomInput();
-    renderArray(randomArrayInputs);
+function handleRandomBtn() {
+  const randomArrayInputs = randomInput();
+  renderArray(randomArrayInputs);
 }
 
 //get last and second last span to animate
-function lastAndSecondlastSpanInsertion(currentIndex)
-{
-  const animationSpan = document.querySelectorAll('.array-value span:not(.clone-span)');
-  return{
-    last:animationSpan[currentIndex],
-    secondLast:animationSpan[currentIndex-1]
-  }
+function lastAndSecondlastSpanInsertion(currentIndex) {
+  const animationSpan = document.querySelectorAll(
+    ".array-value span:not(.clone-span)",
+  );
+  return {
+    last: animationSpan[currentIndex],
+    secondLast: animationSpan[currentIndex - 1],
+  };
 }
 //get the curent and +1 index for deletion
-function lastAndSecondlastSpanDeletion(currentIndex)
-{
-  const animationSpan = document.querySelectorAll('.array-value span:not(.clone-span)');
-  return{
-    last:animationSpan[currentIndex+1],
-    secondLast:animationSpan[currentIndex]
-  }
+function lastAndSecondlastSpanDeletion(currentIndex) {
+  const animationSpan = document.querySelectorAll(
+    ".array-value span:not(.clone-span)",
+  );
+  return {
+    last: animationSpan[currentIndex + 1],
+    secondLast: animationSpan[currentIndex],
+  };
 }
 //function to clone span for animating purposes
-function cloneSpan(sourceSpan)
-{
-    const cloneSpan=sourceSpan.cloneNode(true);
-    cloneSpan.classList.add('clone-span');
-    return cloneSpan;
-
+function cloneSpan(sourceSpan) {
+  const cloneSpan = sourceSpan.cloneNode(true);
+  cloneSpan.classList.add("clone-span");
+  return cloneSpan;
 }
 
 //insertion animation
-async function insertionAnimation()
-{   
-    const spans=document.querySelectorAll('.array-value span:not(.clone-span)');
-    if(spans[state.size-1]&& spans[state.size-1].textContent !=="")
-    {
-        alert("Array is full! cannot insert more elements");
-        return null;
-    }
-    for(let i=state.currentSize;i>state.targetIndex;i--){
-    const{last,secondLast}=lastAndSecondlastSpanInsertion(i)
-    moveArrow(i-1,i);
-    highlightElement(i-1,'active');
-    const clone=cloneSpan(secondLast);
-    clone.classList.remove('appearing-animation','disappearing-animation');
+async function insertionAnimation() {
+  const spans = document.querySelectorAll(".array-value span:not(.clone-span)");
+  if (spans[state.size - 1] && spans[state.size - 1].textContent !== "") {
+    alert("Array is full! cannot insert more elements");
+    return null;
+  }
+  for (let i = state.currentSize; i > state.targetIndex; i--) {
+    const { last, secondLast } = lastAndSecondlastSpanInsertion(i);
+    moveArrow(i - 1, i);
+    highlightElement(i - 1, "active");
+    const clone = cloneSpan(secondLast);
+    clone.classList.remove("appearing-animation", "disappearing-animation");
     secondLast.parentElement.appendChild(clone);
-    const record_last=last.parentElement.getBoundingClientRect();
-    const record_second=secondLast.parentElement.getBoundingClientRect();
-    const last_centerX=record_last.left+(record_last.width/2);
-    const last_centerY=record_last.top+(record_last.height/2);
-    const secondLast_centerX=record_second.left+(record_second.width/2);
-    const secondLast_centerY=record_second.top+(record_second.height/2);
-    const deltaX=last_centerX-secondLast_centerX;
-    const deltaY=last_centerY-secondLast_centerY;
-    clone.style.setProperty('--dx',`${deltaX}px`);
-    clone.style.setProperty('--dy',`${deltaY}px`);
-    clone.classList.add('number-animations');
-    last.classList.add('disappearing-animation');
-    await new Promise((resolve)=>
-    {
-      clone.addEventListener('animationend',()=>{
-      last.textContent=secondLast.textContent;
-      clone.classList.remove('number-animations');
-      clone.style.removeProperty('--dx');
-      clone.style.removeProperty('--dy');
-      last.classList.remove('disappearing-animation')
-      highlightRemove(i-1);
-      highlightElement(i,'success');
-      clone.remove();
-      resolve();
-
-    },{once:true});
+    const record_last = last.parentElement.getBoundingClientRect();
+    const record_second = secondLast.parentElement.getBoundingClientRect();
+    const last_centerX = record_last.left + record_last.width / 2;
+    const last_centerY = record_last.top + record_last.height / 2;
+    const secondLast_centerX = record_second.left + record_second.width / 2;
+    const secondLast_centerY = record_second.top + record_second.height / 2;
+    const deltaX = last_centerX - secondLast_centerX;
+    const deltaY = last_centerY - secondLast_centerY;
+    clone.style.setProperty("--dx", `${deltaX}px`);
+    clone.style.setProperty("--dy", `${deltaY}px`);
+    clone.classList.add("number-animations");
+    last.classList.add("disappearing-animation");
+    await new Promise((resolve) => {
+      clone.addEventListener(
+        "animationend",
+        () => {
+          last.textContent = secondLast.textContent;
+          clone.classList.remove("number-animations");
+          clone.style.removeProperty("--dx");
+          clone.style.removeProperty("--dy");
+          last.classList.remove("disappearing-animation");
+          highlightRemove(i - 1);
+          highlightElement(i, "success");
+          clone.remove();
+          resolve();
+        },
+        { once: true },
+      );
     });
-}  
-   const updateSpanSize=dom.displayCard.querySelectorAll('.info-div span')
-   updateSpanSize[3].textContent=`The current active size: ${++state.currentSize}`;
-   vanishArrow();
-   const targetSpan=spans[state.targetIndex];
-   if(targetSpan)
-   {   
-
-       targetSpan.textContent=state.targetValue;
-       targetSpan.classList.add('appearing-animation');
-       state.array[state.targetIndex]=state.targetValue;
-       highlightElement(state.targetIndex,'success');
-       targetSpan.addEventListener('animationend',()=>
-    {
-        targetSpan.classList.remove('appearing-animation');
-    },{once:true});
-      
-   }
-   
+  }
+  const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
+  updateSpanSize[3].textContent = `The current active size: ${++state.currentSize}`;
+  vanishArrow();
+  const targetSpan = spans[state.targetIndex];
+  if (targetSpan) {
+    targetSpan.textContent = state.targetValue;
+    targetSpan.classList.add("appearing-animation");
+    state.array.splice(state.targetIndex, 0, state.targetValue);
+    highlightElement(state.targetIndex, "success");
+    targetSpan.addEventListener(
+      "animationend",
+      () => {
+        targetSpan.classList.remove("appearing-animation");
+      },
+      { once: true },
+    );
+  }
 }
 //deletion animation
-async function deletionAnimation()
-{   
-    if(state.currentSize<=0)
-    {
-        alert("The array is empty.")
-        return null;
-    }
-    const spans=document.querySelectorAll('.array-value span:not(.clone-span)');
-    for(let i=state.targetIndex;i<state.currentSize-1;i++){
-    const{last,secondLast}=lastAndSecondlastSpanDeletion(i)
-    moveArrow(i+1,i);
-    highlightElement(i+1,'active');
-    const clone=cloneSpan(last);
+async function deletionAnimation() {
+  if (state.currentSize <= 0) {
+    alert("The array is empty.");
+    return null;
+  }
+  const spans = document.querySelectorAll(".array-value span:not(.clone-span)");
+  for (let i = state.targetIndex; i < state.currentSize - 1; i++) {
+    const { last, secondLast } = lastAndSecondlastSpanDeletion(i);
+    moveArrow(i + 1, i);
+    highlightElement(i + 1, "active");
+    const clone = cloneSpan(last);
     last.parentElement.appendChild(clone);
-    const record_last=last.getBoundingClientRect();
-    const record_second=secondLast.parentElement.getBoundingClientRect();
-    const last_centerX=record_last.left+(record_last.width/2);
-    const last_centerY=record_last.top+(record_last.height/2);
-    const secondLast_centerX=record_second.left+(record_second.width/2);
-    const secondLast_centerY=record_second.top+(record_second.height/2);
-    const deltaX=secondLast_centerX-last_centerX;
-    const deltaY=secondLast_centerY-last_centerY;
-    clone.style.setProperty('--dx',`${deltaX}px`);
-    clone.style.setProperty('--dy',`${deltaY}px`);
-    clone.classList.add('number-animations');
-    secondLast.classList.add('disappearing-animation');
-    highlightElement(i,'delete')
-    await new Promise((resolve)=>
-    {
-      clone.addEventListener('animationend',()=>{
-      secondLast.textContent=last.textContent;
-      clone.classList.remove('number-animations');
-      clone.style.removeProperty('--dx');
-      clone.style.removeProperty('--dy');
-      secondLast.classList.remove('disappearing-animation')
-      highlightRemove(i)
-      highlightElement(i,'success');
-      clone.remove();
-      resolve();
-
-    },{once:true});
+    const record_last = last.getBoundingClientRect();
+    const record_second = secondLast.parentElement.getBoundingClientRect();
+    const last_centerX = record_last.left + record_last.width / 2;
+    const last_centerY = record_last.top + record_last.height / 2;
+    const secondLast_centerX = record_second.left + record_second.width / 2;
+    const secondLast_centerY = record_second.top + record_second.height / 2;
+    const deltaX = secondLast_centerX - last_centerX;
+    const deltaY = secondLast_centerY - last_centerY;
+    clone.style.setProperty("--dx", `${deltaX}px`);
+    clone.style.setProperty("--dy", `${deltaY}px`);
+    clone.classList.add("number-animations");
+    secondLast.classList.add("disappearing-animation");
+    highlightElement(i, "delete");
+    await new Promise((resolve) => {
+      clone.addEventListener(
+        "animationend",
+        () => {
+          secondLast.textContent = last.textContent;
+          clone.classList.remove("number-animations");
+          clone.style.removeProperty("--dx");
+          clone.style.removeProperty("--dy");
+          secondLast.classList.remove("disappearing-animation");
+          highlightRemove(i);
+          highlightElement(i, "success");
+          clone.remove();
+          resolve();
+        },
+        { once: true },
+      );
     });
-}  
-    vanishArrow();
-    const updateSpanSize=dom.displayCard.querySelectorAll('.info-div span')
-    updateSpanSize[3].textContent=`The current active size: ${--state.currentSize}`;
-    const afterLast=state.currentSize;
-    highlightElement(afterLast,'delete');
-    //note in the fixed array cannot shrink or grow so the last value is ignored 
+  }
+  vanishArrow();
+  const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
+  updateSpanSize[3].textContent = `The current active size: ${--state.currentSize}`;
+  const afterLast = state.currentSize;
+  highlightElement(afterLast, "delete");
+  //note in the fixed array cannot shrink or grow so the last value is ignored
     //even though the value exist in the array
-    }
+  state.array.splice(state.targetIndex, 1);
+}
 
 //event listerner
-dom.applyBtn.addEventListener('click',handleApplyArray);
-dom.executeBtn.addEventListener('click',handleMessages);
-dom.playBtn.addEventListener('click',handleAndselectOperation);
-dom.randomBtn.addEventListener('click',handleRandomBtn)
-
+dom.applyBtn.addEventListener("click", handleApplyArray);
+dom.executeBtn.addEventListener("click", handleMessages);
+dom.playBtn.addEventListener("click", handleAndselectOperation);
+dom.randomBtn.addEventListener("click", handleRandomBtn);
