@@ -1,12 +1,13 @@
 //state
 const state={
     array:[],
-    targetPostion:0,
+    targetPosition:0,
     targetValue:0,
     size:0,
     operation:'',
     applyButton:false,
-    headExist:false
+    shiftDistance:0,
+  
 };
 // object to store all the dom references ,inputs and buttons
 const dom={
@@ -22,8 +23,8 @@ const dom={
    selectOperation:document.getElementById('operation-menu'),
    //buttons
    applyBtn:document.querySelector('.apply-linkedlist'),
-   randomBtn:document.querySelectorAll('.btn:not(.apply-array)')[0],
-   executeBtn:document.querySelectorAll('.btn:not(.apply-array)')[1],
+   randomBtn:document.querySelectorAll('.btn:not(.apply-linkedlist)')[0],
+   executeBtn:document.querySelectorAll('.btn:not(.apply-linkedlist)')[1],
    playBtn:document.querySelector('.play-btn')
 };
 //validating and parsing the input
@@ -49,18 +50,24 @@ function parsedLinkedListInputs()
 //dom manipulatioin functions
 function renderLinkedList(arr)
 {   
+    clearAllPointers();
     const existingNodes=document.querySelectorAll('.node-wrapper');
     existingNodes.forEach(node=>node.remove());
+    const existingNullNode=document.querySelector('.null-node');
+    if(existingNullNode)
+    {
+        existingNullNode.remove();
+    }
     for(let i=0;i<state.size;i++)
     {
         const nodeWrapper=document.createElement('div');
         nodeWrapper.classList.add('node-wrapper');
-        const headLabel=document.createElement('div');
-        if(state.headExist===false)
+        if(i==0)
         {
+            const headLabel=document.createElement('div');
             headLabel.classList.add('head-label');
             headLabel.textContent='HEAD';
-            state.headExist=true;
+            nodeWrapper.appendChild(headLabel);
         }
         const listNode=document.createElement('div')
         listNode.classList.add('list-node');
@@ -69,14 +76,20 @@ function renderLinkedList(arr)
         nodeData.textContent=arr[i];
         const nodeNext=document.createElement('div');
         nodeNext.classList.add('node-next')
-        nodeNext.textContent='-->'
+        nodeNext.textContent='P'
         const nodeIndex=document.createElement('div');
         nodeIndex.classList.add('nodeIndex');
         nodeIndex.textContent=`Node ${i+1}`;
         dom.LinkedListTrack.appendChild(nodeWrapper);
-        nodeWrapper.append(headLabel,listNode,nodeIndex);
+        nodeWrapper.append(listNode,nodeIndex);
         listNode.append(nodeData,nodeNext);
     }
+    const nullNodeLabel=document.createElement('div');
+    nullNodeLabel.classList.add('tail-label');
+    nullNodeLabel.textContent='TAIL';
+    const lastNode=document.querySelectorAll('.node-wrapper')[state.size-1];
+    lastNode.appendChild(nullNodeLabel);
+    state.headExist=false;
     const nullNode = document.createElement('div');
     nullNode.classList.add('null-node');
     nullNode.textContent='NULL'
@@ -86,17 +99,195 @@ function renderLinkedList(arr)
         connectNodes(i,i+1);
     }
 }
+//function to render operation information
+function renderOperationInfo(position,value,operation)
+{   
+   const infoDiv=document.querySelector('.info-div');
+   infoDiv.innerHTML=`
+   <p>The target position is: ${position}</p>
+   <p>The value is: ${value}</p>
+   <p>The operation is: ${operation}</p>`;
+}
+//function to show ready to play
+function showReadyMessage()
+{   
+    if(dom.playBackDiv.querySelector('.ready-msg')) return;
+
+    const readyDiv=document.createElement('div');
+    readyDiv.classList.add('ready-msg')
+    readyDiv.innerHTML=`<span> You can now play the button.</span>`;
+    dom.playBackDiv.appendChild(readyDiv);
+}
+function createNewNode() {
+    resetVisualState(); 
+
+    const existingNodes = document.querySelectorAll('.node-wrapper');
+    const targetNode = existingNodes[state.targetPosition - 1];
+    if (!targetNode) return;
+
+    const nodeWrapper = document.createElement('div');
+    nodeWrapper.classList.add('node-wrapper', 'new-node');
+    nodeWrapper.style.position = 'absolute';
+
+    const listNode = document.createElement('div');
+    listNode.classList.add('list-node');
+    const nodeData = document.createElement('div');
+    nodeData.classList.add('node-data');
+    nodeData.textContent = state.targetValue;
+    const nodeNext = document.createElement('div');
+    nodeNext.classList.add('node-next');
+    nodeNext.textContent = 'N';
+
+    dom.LinkedListTrack.appendChild(nodeWrapper);
+    nodeWrapper.appendChild(listNode);
+    listNode.append(nodeData, nodeNext);
+
+    const trackRect = dom.LinkedListTrack.getBoundingClientRect();
+    const targetRect = targetNode.getBoundingClientRect();
+    const leftPos = targetRect.left - trackRect.left;
+    const topPos = (targetRect.top - trackRect.top) + targetRect.height + 10;
+    
+    nodeWrapper.style.left = `${leftPos}px`;
+    nodeWrapper.style.top = `${topPos}px`;
+
+    insertionAtAnyPosition();
+}
 //event handler
 function handleApply()
-{
+{   state.applyButton=true;
     const validLinkedList=parsedLinkedListInputs()
     state.array=validLinkedList;
     renderLinkedList(state.array);
 }
+function handleExecute()
+{   
+    if(state.applyButton===false)
+    {
+        alert("Click apply linked list first.");
+        return;
+    }
+    state.operation=dom.selectOperation.value;
+    state.targetPosition=parseInt(dom.positionInput.value,10);
+    state.targetValue=parseInt(dom.valueInput.value,10);
+    showReadyMessage();
+    if(state.operation==='insertion')
+    {   
+        renderOperationInfo(state.targetPosition,state.targetValue,state.operation);
+    }
+     else if(state.operation==='deletion')
+     {  
+        renderOperationInfo(state.targetPosition,state.targetValue,state.operation);
+     }
+}
+function clearAllPointers() {
+    const pointerLayer = document.querySelector(".pointer-layer");
+    if (pointerLayer) {
+        pointerLayer.querySelectorAll(":scope > path").forEach(path => path.remove());
+    }
+}
+
+function resetVisualState() {
+    // Remove any existing new-node
+    const oldNewNode = document.querySelector(".new-node");
+    if (oldNewNode) oldNewNode.remove();
+
+    // Remove all highlight classes from nodes
+    document.querySelectorAll(".list-node").forEach(node => {
+        node.classList.remove("active", "success", "delete");
+    });
+
+    // Clear and redraw only the original list connections
+    clearAllPointers();
+    for (let i = 0; i <= state.size - 1; i++) {
+        connectNodes(i, i + 1);
+    }
+}
+//operations 
+//insertion
+ async function insertionAtAnyPosition() {
+    const existingListNodes = document.querySelectorAll(".node-wrapper:not(.new-node) .list-node");
+    const newNodeWrapper = document.querySelector(".new-node");
+    const newListNode = newNodeWrapper.querySelector(".list-node");
+    
+    const allNodes = Array.from(document.querySelectorAll(".list-node, .null-node"));
+    
+    const targetPosIndex = state.targetPosition - 1;
+    
+    const newNodeActualIndex = allNodes.indexOf(newListNode);
+    const targetNodeActualIndex = allNodes.indexOf(existingListNodes[targetPosIndex]);
+    const prevNodeActualIndex = targetPosIndex > 0 
+        ? allNodes.indexOf(existingListNodes[targetPosIndex - 1]) 
+        : -1;
+
+    for (let i = 0; i < targetPosIndex; i++) {
+        await highlightNode(i, 'active');
+    }
+
+    // Point new node to the target node 
+    if (targetNodeActualIndex !== -1) {
+        connectNodes(newNodeActualIndex, targetNodeActualIndex, true);
+        await animatePointer(newNodeActualIndex, 'success');
+    }
+
+    // Point previous node to the new node
+    if (prevNodeActualIndex >= 0) {
+        connectNodes(prevNodeActualIndex, newNodeActualIndex);
+        await animatePointer(prevNodeActualIndex, 'active');
+    }
+    animateMoving();
+}
+function animatePointer(index, stateClass) {
+    const pointer = document.getElementById(`pointer-${index}`);
+    if (!pointer) return Promise.resolve();
+
+    // Get exact length of the arrow path
+    const length = pointer.getTotalLength();
+
+    // Hide the line initially
+    pointer.removeAttribute("marker-end"); // Temporarily remove arrowhead
+    pointer.style.strokeDasharray = length;
+    pointer.style.strokeDashoffset = length;
+
+    // Apply color and trigger animation
+
+    pointer.classList.remove("active", "success", "delete", "draw-arrow");
+    void pointer.getBoundingClientRect(); // Force reflow
+    pointer.classList.add(stateClass, "draw-arrow");
+
+    return new Promise((resolve) => {
+        pointer.addEventListener("animationend", () => {
+            // Clean up dash properties so future redraws stay solid
+            pointer.setAttribute("marker-end", "url(#list-arrowhead)"); // Restore arrowhead    
+            pointer.style.strokeDasharray = "";
+            pointer.style.strokeDashoffset = "";
+            pointer.classList.remove("draw-arrow");
+            resolve();
+        }, { once: true });
+    });
+//function to animate moving nodes to the right
+}function animateMoving()
+{
+    const item = document.querySelectorAll(".node-wrapper:not(.new-node),.null-node");
+    console.log(item);
+    const lastNode=item[item.length-1];
+    const secondlastNode=item[item.length-2];
+    const firstRect=secondlastNode.getBoundingClientRect();
+    const secondRect=lastNode.getBoundingClientRect();
+    state.shiftDistance = secondRect.left-firstRect.left;
+    for(let i=item.length-1;i>=state.targetPosition-1;i--)
+    {
+        item[i].style.setProperty('--dx',`${state.shiftDistance}px`);
+        item[i].classList.add('moving-right');
+    }
+    const pointer=document.querySelectorAll(".pointer-layer path");
+    const last=pointer[pointer.length-2];
+    last.style.setProperty('--dx',`${state.shiftDistance}px`);
+    last.classList.add('moving-right');
+    console.log(pointer);
+}
 //nodes connect garney function
-function connectNodes(fromIndex, toIndex) {
+function connectNodes(fromIndex, toIndex,pointToBottom=false) {
     const nodes = document.querySelectorAll(".list-node,.null-node");
-    console.log(nodes);
     const pointerLayer = document.querySelector(".pointer-layer");
 
     // Calculate coords of node index
@@ -105,10 +296,14 @@ function connectNodes(fromIndex, toIndex) {
     const svgRect = pointerLayer.getBoundingClientRect();
 
     const startX = firstNode.right - svgRect.left;
-    const endX = secondNode.left - svgRect.left;
-    const y = firstNode.top + firstNode.height / 2 - svgRect.top;
+    const startY = firstNode.top + firstNode.height / 2 - svgRect.top;
+    const endX=pointToBottom?
+    secondNode.left +secondNode.width/2-svgRect.left
+    :secondNode.left-svgRect.left;
+    const endY=pointToBottom?
+    secondNode.bottom-svgRect.top
+    :secondNode.top+secondNode.height/2-svgRect.top;
 
-    
     const id = `pointer-${fromIndex}`;
 
     let pointer = document.getElementById(id);
@@ -129,21 +324,28 @@ function connectNodes(fromIndex, toIndex) {
     }
 
     // connect
-    pointer.setAttribute("d", `M ${startX} ${y} H ${endX}`);
+    pointer.setAttribute("d", `M ${startX} ${startY} L ${endX} ${endY}`);
 
     return pointer;
 }
 
-function highlightNode(index, state) {
-    const nodes = document.querySelectorAll(".list-node");
-
+function highlightNode(index, stateClass) {
+    // Only select original list nodes so new-node doesn't skew indices
+    const nodes = document.querySelectorAll(".node-wrapper:not(.new-node) .list-node");
     const node = nodes[index];
-
-    if (!node) return;
+    if (!node) return Promise.resolve();
 
     node.classList.remove("active", "success", "delete");
+    // Force reflow so re-triggering the same animation works
+    void node.offsetWidth; 
+    node.classList.add(stateClass);
 
-    node.classList.add(state);
+    return new Promise((resolve) => {
+        node.addEventListener("animationend", () => {
+            node.classList.remove(stateClass); // Returns node to original size before drawing arrows
+            resolve();
+        }, { once: true });
+    });
 }
 
 function highlightRemove(index) {
@@ -155,7 +357,7 @@ function highlightRemove(index) {
     node.classList.remove("active", "success", "delete");
 }
 
-highlightNode(0, "success"); ////exampleeee
+
 
 function highlightPointer(index, state) {
     const pointer = document.getElementById(`pointer-${index}`);
@@ -164,7 +366,7 @@ function highlightPointer(index, state) {
     pointer.classList.add(state);
 }
 
-highlightPointer(0, "success"); ////exampleeee
+
 
 function highlightRemovePointer(index) {
     const pointer = document.getElementById(`pointer-${index}`);
@@ -181,3 +383,5 @@ function removePointer(index) {
 
 //event listener
 dom.applyBtn.addEventListener('click',handleApply);
+dom.playBtn.addEventListener('click',createNewNode)
+dom.executeBtn.addEventListener('click',handleExecute);
