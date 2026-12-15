@@ -180,6 +180,9 @@ color: var(--text-color);
     margin-top: 4px;
     display: block;
 }
+[hidden] {
+    display: none !important;
+}
 
 @media (max-width: 768px){
     .visualizer-workspace{

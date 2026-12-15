@@ -1,381 +1,343 @@
 //patterns for regex
 const patterns = {
-    integer: /^(0|-?[1-9][0-9]*)$/,
-    positiveInteger: /^[1-9][0-9]*$/,
-    nonNegativeInteger: /^(0|[1-9][0-9]*)$/
+  integer: /^(0|-?[1-9][0-9]*)$/,
+  positiveInteger: /^[1-9][0-9]*$/,
+  nonNegativeInteger: /^(0|[1-9][0-9]*)$/,
 };
 //constants for size limit
 const VALIDATION_LIMITS = {
-    minSize: 1,
-    maxSize: 10
+  minSize: 1,
+  maxSize: 10,
 };
 
 // function so user doesnt leave emoty field
 function validateRequired(value) {
-    if (String(value ?? "").trim() === "") {
-        return "This field is required.";
-    }
+  if (String(value ?? "").trim() === "") {
+    return "This field is required.";
+  }
 
-    return "";
+  return "";
 }
 
 // whole num test
 function validateInteger(value) {
-    const requiredError = validateRequired(value);
+  const requiredError = validateRequired(value);
 
-    if (requiredError) return requiredError;
+  if (requiredError) return requiredError;
 
-    const text = String(value).trim();
+  const text = String(value).trim();
 
-    if (!patterns.integer.test(text)) {
-        return "Enter a valid whole number.";
-    }
+  if (!patterns.integer.test(text)) {
+    return "Enter a valid whole number.";
+  }
 
-    if (!Number.isSafeInteger(Number(text))) {
-        return "Number is outside the supported range.";
-    }
+  if (!Number.isSafeInteger(Number(text))) {
+    return "Number is outside the supported range.";
+  }
 
-    return "";
+  return "";
 }
-
 
 function validatePositiveInteger(value) {
-    const error = validateInteger(value);
+  const error = validateInteger(value);
 
-    if (error) return error;
+  if (error) return error;
 
-    if (Number(value) <= 0) {
-        return "Enter a positive integer.";
-    }
+  if (Number(value) <= 0) {
+    return "Enter a positive integer.";
+  }
 
-    return "";
+  return "";
 }
-
 
 function validateNonNegativeInteger(value) {
-    const error = validateInteger(value);
+  const error = validateInteger(value);
 
-    if (error) return error;
+  if (error) return error;
 
-    if (Number(value) < 0) {
-        return "Number cannot be negative.";
-    }
+  if (Number(value) < 0) {
+    return "Number cannot be negative.";
+  }
 
-    return "";
+  return "";
 }
-
 
 // array value valitation
 function validateValues(value) {
-    const requiredError = validateRequired(value);
+  const requiredError = validateRequired(value);
 
-    if (requiredError) return requiredError;
+  if (requiredError) return requiredError;
 
-    const values = String(value).trim().split(",");
+  const values = String(value).trim().split(",");
 
-    for (let i = 0; i < values.length; i++) {
-        const error = validateInteger(values[i]);
+  for (let i = 0; i < values.length; i++) {
+    const error = validateInteger(values[i]);
 
-        if (error) {
-            return `Invalid value at position ${i + 1}: ${error}`;
-        }
+    if (error) {
+      return `Invalid value at position ${i + 1}: ${error}`;
     }
+  }
 
-    return "";
+  return "";
 }
-
 
 // array size validation
 function validateSize(
-    value,
-    min = VALIDATION_LIMITS.minSize,
-    max = VALIDATION_LIMITS.maxSize
+  value,
+  min = VALIDATION_LIMITS.minSize,
+  max = VALIDATION_LIMITS.maxSize,
 ) {
-    const error = validateInteger(value);
+  const error = validateInteger(value);
 
-    if (error) return error;
+  if (error) return error;
 
-    const size = Number(value);
+  const size = Number(value);
 
-    if (size < min || size > max) {
-        return `Size must be between ${min} and ${max}.`;
-    }
+  if (size < min || size > max) {
+    return `Size must be between ${min} and ${max}.`;
+  }
 
-    return "";
+  return "";
 }
-
 
 function validateIndexFormat(value) {
-    const error = validateInteger(value);
+  const error = validateInteger(value);
 
-    if (error) return error;
+  if (error) return error;
 
-    if (Number(value) < 0) {
-        return "Index cannot be negative.";
-    }
+  if (Number(value) < 0) {
+    return "Index cannot be negative.";
+  }
 
-    return "";
+  return "";
 }
-
 
 // see if values can fit to given capacity
 function validateCapacity(capacity, elementCount) {
-    if (!Number.isSafeInteger(capacity) || capacity < 1) {
-        return "Invalid capacity.";
-    }
+  if (!Number.isSafeInteger(capacity) || capacity < 1) {
+    return "Invalid capacity.";
+  }
 
-    if (!Number.isSafeInteger(elementCount) || elementCount < 0) {
-        return "Invalid element count.";
-    }
+  if (!Number.isSafeInteger(elementCount) || elementCount < 0) {
+    return "Invalid element count.";
+  }
 
-    if (elementCount > capacity) {
-        return `Capacity is ${capacity}, but ${elementCount} elements were supplied.`;
-    }
+  if (elementCount > capacity) {
+    return `Capacity is ${capacity}, but ${elementCount} elements were supplied.`;
+  }
 
-    return "";
+  return "";
 }
-
 
 function validateInsertionIndex(index, activeSize) {
-    if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
-        return "Invalid active size.";
-    }
+  if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
+    return "Invalid active size.";
+  }
 
-    if (!Number.isSafeInteger(index)) {
-        return "Index must be a valid integer.";
-    }
+  if (!Number.isSafeInteger(index)) {
+    return "Index must be a valid integer.";
+  }
 
-    if (index < 0 || index > activeSize) {
-        return `Insertion index must be between 0 and ${activeSize}.`;
-    }
+  if (index < 0 || index > activeSize) {
+    return `Insertion index must be between 0 and ${activeSize}.`;
+  }
 
-    return "";
+  return "";
 }
-
-
 
 function validateDeletionIndex(index, activeSize) {
-    if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
-        return "Invalid active size.";
-    }
+  if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
+    return "Invalid active size.";
+  }
 
-    if (activeSize === 0) {
-        return "The data structure is empty.";
-    }
+  if (activeSize === 0) {
+    return "The data structure is empty.";
+  }
 
-    if (!Number.isSafeInteger(index)) {
-        return "Index must be a valid integer.";
-    }
+  if (!Number.isSafeInteger(index)) {
+    return "Index must be a valid integer.";
+  }
 
-    if (index < 0 || index >= activeSize) {
-        return `Deletion index must be between 0 and ${activeSize - 1}.`;
-    }
+  if (index < 0 || index >= activeSize) {
+    return `Deletion index must be between 0 and ${activeSize - 1}.`;
+  }
 
-    return "";
+  return "";
 }
-
-
 
 function validateAccessIndex(index, activeSize) {
-    if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
-        return "Invalid active size.";
-    }
+  if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
+    return "Invalid active size.";
+  }
 
-    if (activeSize === 0) {
-        return "The data structure is empty.";
-    }
+  if (activeSize === 0) {
+    return "The data structure is empty.";
+  }
 
-    if (!Number.isSafeInteger(index)) {
-        return "Index must be a valid integer.";
-    }
+  if (!Number.isSafeInteger(index)) {
+    return "Index must be a valid integer.";
+  }
 
-    if (index < 0 || index >= activeSize) {
-        return `Index must be between 0 and ${activeSize - 1}.`;
-    }
+  if (index < 0 || index >= activeSize) {
+    return `Index must be between 0 and ${activeSize - 1}.`;
+  }
 
-    return "";
+  return "";
 }
-
-
 
 function validateUpdateIndex(index, activeSize) {
-    return validateAccessIndex(index, activeSize);
+  return validateAccessIndex(index, activeSize);
 }
-
 
 function validateNotFull(capacity, activeSize) {
-    const error = validateCapacity(capacity, activeSize);
+  const error = validateCapacity(capacity, activeSize);
 
-    if (error) return error;
+  if (error) return error;
 
-    if (activeSize >= capacity) {
-        return "The data structure is full.";
-    }
+  if (activeSize >= capacity) {
+    return "The data structure is full.";
+  }
 
-    return "";
+  return "";
 }
 
-
-
 function validateNotEmpty(activeSize) {
-    if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
-        return "Invalid active size.";
-    }
+  if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
+    return "Invalid active size.";
+  }
 
-    if (activeSize === 0) {
-        return "The data structure is empty.";
-    }
+  if (activeSize === 0) {
+    return "The data structure is empty.";
+  }
 
-    return "";
+  return "";
 }
 
 function parseValues(value) {
-    const error = validateValues(value);
+  const error = validateValues(value);
 
-    if (error) {
-        return {
-            valid: false,
-            values: null,
-            error: error
-        };
-    }
-
-    const values = String(value)
-        .split(",")
-        .map(item => Number(item.trim()));
-
+  if (error) {
     return {
-        valid: true,
-        values: values,
-        error: ""
+      valid: false,
+      values: null,
+      error: error,
     };
+  }
+
+  const values = String(value)
+    .split(",")
+    .map((item) => Number(item.trim()));
+
+  return {
+    valid: true,
+    values: values,
+    error: "",
+  };
 }
-
-
 
 function getErrorElement(element) {
-    return (
-        document.getElementById(`${element.id}-error`) ||
-
-        (
-            element.id === "input-values"
-                ? document.getElementById("errorMsg")
-                : null
-        )
-    );
+  return (
+    document.getElementById(`${element.id}-error`) ||
+    (element.id === "input-values" ? document.getElementById("errorMsg") : null)
+  );
 }
 
-
-// set error message 
+// set error message
 function setInputError(element, message) {
-    if (!element) return;
+  if (!element) return;
 
-    element.classList.add("input-error");
+  element.classList.add("input-error");
 
-    element.setAttribute("aria-invalid", "true");
+  element.setAttribute("aria-invalid", "true");
 
-    element.setCustomValidity(message);
+  element.setCustomValidity(message);
 
-    const errorMsg = getErrorElement(element);
+  const errorMsg = getErrorElement(element);
 
-    if (errorMsg) {
-        errorMsg.textContent = message;
-    }
+  if (errorMsg) {
+    errorMsg.textContent = message;
+  }
 }
 
 function clearInputError(element) {
-    if (!element) return;
+  if (!element) return;
 
-    element.classList.remove("input-error");
+  element.classList.remove("input-error");
 
-    element.removeAttribute("aria-invalid");
+  element.removeAttribute("aria-invalid");
 
-    element.setCustomValidity("");
+  element.setCustomValidity("");
 
-    const errorMsg = getErrorElement(element);
+  const errorMsg = getErrorElement(element);
 
-    if (errorMsg) {
-        errorMsg.textContent = "";
-    }
+  if (errorMsg) {
+    errorMsg.textContent = "";
+  }
 }
-
-
 
 function validateField(element, validator) {
-    if (!element) return false;
+  if (!element) return false;
 
-    if (element.validity.badInput) {
-        setInputError(element, "Enter a valid number.");
+  if (element.validity.badInput) {
+    setInputError(element, "Enter a valid number.");
 
-        return false;
-    }
+    return false;
+  }
 
-    const error = validator(element.value);
+  const error = validator(element.value);
 
-    if (error) {
-        setInputError(element, error);
+  if (error) {
+    setInputError(element, error);
 
-        return false;
-    }
+    return false;
+  }
 
-    clearInputError(element);
+  clearInputError(element);
 
-    return true;
+  return true;
 }
-
 
 function validateFields(fields) {
-    let allValid = true;
+  let allValid = true;
 
-    for (const field of fields) {
-        const valid = validateField(
-            field.element,
-            field.validator
-        );
+  for (const field of fields) {
+    const valid = validateField(field.element, field.validator);
 
-        if (!valid) {
-            allValid = false;
-        }
+    if (!valid) {
+      allValid = false;
     }
+  }
 
-    return allValid;
+  return allValid;
 }
-
 
 function bindValidation(id, validator) {
-    const element = document.getElementById(id);
+  const element = document.getElementById(id);
 
-    if (!element) return;
+  if (!element) return;
 
-    // Clear old errors while editing
-    element.addEventListener("input", () => {
-        clearInputError(element);
-    });
+  // Clear old errors while editing
+  element.addEventListener("input", () => {
+    clearInputError(element);
+  });
 
-    // Validate when leaving the field
-    element.addEventListener("blur", () => {
+  // Validate when leaving the field
+  element.addEventListener("blur", () => {
+    if (element.validity.badInput) {
+      setInputError(element, "Enter a valid number.");
 
-        if (element.validity.badInput) {
-            setInputError(
-                element,
-                "Enter a valid number."
-            );
+      return;
+    }
 
-            return;
-        }
+    // Avoid showing required-field errors before the user attempts an operation
+    if (element.value.trim() === "") {
+      clearInputError(element);
+      return;
+    }
 
-        // Avoid showing required-field errors before the user attempts an operation
-        if (element.value.trim() === "") {
-            clearInputError(element);
-            return;
-        }
-
-        validateField(element, validator);
-    });
+    validateField(element, validator);
+  });
 }
-
-
-
 
 bindValidation("input-values", validateValues);
 
