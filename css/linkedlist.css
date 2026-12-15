@@ -22,7 +22,7 @@
 .node-next{
     width: 30px;
     background-color: var(--secondary-com);
-        display:flex;
+     display:flex;
     justify-content: center;
     align-items: center;
 }
@@ -176,8 +176,45 @@ flex:1;
     stroke: #DC2626;
     stroke-width: 3;
 }
-.info-div
+.new-node
 {
-    display:flex;
-    flex-direction: column;
+    position:absolute;
+    z-index:2;
+    animation-name: appearing;
+}
+.list-node.active
+{
+    animation: highlight 0.7s ease-out;
+}
+@keyframes highlight {
+    0% {
+
+        box-shadow: 0 0 0 0 transparent;
+        transform: scale(0.9);
+    
+    }
+    100% {
+        
+       box-shadow: 0 0 10px 3px gold;
+       transform: scale(1);
+    }
+}
+.pointer-layer path.draw-arrow {
+    animation: drawPointer 0.6s ease-out forwards;
+}
+
+@keyframes drawPointer {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+.moving-right
+{
+    animation:move-right 0.6s ease-out forwards;
+}
+@keyframes move-right
+{
+    100%{
+        transform:translateX(var(--dx));
+    }
 }
