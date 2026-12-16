@@ -7,6 +7,7 @@ const state={
     operation:'',
     applyButton:false,
     shiftDistance:0,
+    shiftUpDistance:0,
   
 };
 // object to store all the dom references ,inputs and buttons
@@ -84,12 +85,11 @@ function renderLinkedList(arr)
         nodeWrapper.append(listNode,nodeIndex);
         listNode.append(nodeData,nodeNext);
     }
-    const nullNodeLabel=document.createElement('div');
-    nullNodeLabel.classList.add('tail-label');
-    nullNodeLabel.textContent='TAIL';
+    const tailNodeLabel=document.createElement('div');
+    tailNodeLabel.classList.add('tail-label');
+    tailNodeLabel.textContent='TAIL';
     const lastNode=document.querySelectorAll('.node-wrapper')[state.size-1];
-    lastNode.appendChild(nullNodeLabel);
-    state.headExist=false;
+    lastNode.appendChild(tailNodeLabel);
     const nullNode = document.createElement('div');
     nullNode.classList.add('null-node');
     nullNode.textContent='NULL'
@@ -235,6 +235,7 @@ function resetVisualState() {
         await animatePointer(prevNodeActualIndex, 'active');
     }
     animateMoving();
+    animationMovingUp();
 }
 function animatePointer(index, stateClass) {
     const pointer = document.getElementById(`pointer-${index}`);
@@ -268,7 +269,6 @@ function animatePointer(index, stateClass) {
 }function animateMoving()
 {
     const item = document.querySelectorAll(".node-wrapper:not(.new-node),.null-node");
-    console.log(item);
     const lastNode=item[item.length-1];
     const secondlastNode=item[item.length-2];
     const firstRect=secondlastNode.getBoundingClientRect();
@@ -280,9 +280,32 @@ function animatePointer(index, stateClass) {
         item[i].classList.add('moving-right');
     }
     const pointer=document.querySelectorAll(".pointer-layer path");
-    const last=pointer[pointer.length-2];
-    last.style.setProperty('--dx',`${state.shiftDistance}px`);
-    last.classList.add('moving-right');
+    for(let i = pointer.length-2; i>state.targetPosition-1; i--)
+    {
+       
+        pointer[i].style.setProperty('--dx',`${state.shiftDistance}px`);
+        pointer[i].classList.add('moving-right');
+    }
+  ;
+}
+
+function animationMovingUp()
+{
+  const ExistingNode=document.querySelectorAll('.list-node');
+  const targetIndex =ExistingNode[state.targetPosition-1];
+  const newNode = ExistingNode[ExistingNode.length-1];
+  const targetRect = targetIndex.getBoundingClientRect();
+  const newNodeRect = newNode.getBoundingClientRect();
+  state.shiftUpDistance = targetRect.top - newNodeRect.top;
+  newNode.style.setProperty('--dy',`${state.shiftUpDistance}px`);
+  newNode.classList.add('moving-up');
+  animatePointer()
+  console.log(newNode);
+  animationPointerUp();
+}
+function animationPointerUp()
+{
+    const pointer = document.querySelectorAll(".pointer-layer path");
     console.log(pointer);
 }
 //nodes connect garney function
