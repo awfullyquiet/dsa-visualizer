@@ -74,7 +74,7 @@ function renderLinkedList(arr) {
         nodeNext.classList.add('node-next');
         nodeNext.textContent = 'P';
         const nodeIndex = document.createElement('div');
-        nodeIndex.classList.add('nodeIndex');
+        nodeIndex.classList.add('node-index');
         nodeIndex.textContent = `Node ${i + 1}`;
         dom.LinkedListTrack.appendChild(nodeWrapper);
         nodeWrapper.append(listNode, nodeIndex);
@@ -238,7 +238,7 @@ async function insertionAtAnyPosition() {
         await animatePointer(prevNodeActualIndex, 'active');
     }
 
-    animateMoving();
+    animateMovingRight();
     animationMovingUp();
 }
 
@@ -272,7 +272,7 @@ function animatePointer(index, stateClass) {
 }
 
 //function to animate moving nodes to the right
-function animateMoving() {
+function animateMovingRight() {
     const item = document.querySelectorAll(".node-wrapper:not(.new-node), .null-node");
     const lastNode = item[item.length - 1];
     const secondLastNode = item[item.length - 2];
@@ -284,18 +284,15 @@ function animateMoving() {
         item[i].style.setProperty('--dx', `${state.shiftDistance}px`);
         item[i].classList.add('moving-right');
     }
-
-    const pointers = document.querySelectorAll(".pointer-layer > path");
-    for (let i = pointers.length - 2; i >= state.targetPosition - 1; i--) {
-        pointers[i].style.setProperty('--dx', `${state.shiftDistance}px`);
-        pointers[i].classList.add('moving-right');
-    }
 }
-
+//function to animate newNode going up
 function animationMovingUp() {
-    const existingNodes = document.querySelectorAll('.list-node');
+    const existingNodes = document.querySelectorAll('.node-wrapper:not(.new-node) .list-node');
     const targetNode = existingNodes[state.targetPosition - 1];
-    const newNode = existingNodes[existingNodes.length - 1];
+    const newNodeWrapper=document.querySelector('.new-node');
+    const newNode = newNodeWrapper?.querySelector('.list-node');
+    if(!targetNode || !newNode) return;
+    
     const targetRect = targetNode.getBoundingClientRect();
     const newNodeRect = newNode.getBoundingClientRect();
 
@@ -303,40 +300,51 @@ function animationMovingUp() {
     newNode.style.setProperty('--dy', `${state.shiftUpDistance}px`);
     newNode.classList.add('moving-up');
 
-    animationPointerUp();
+    animationPointerUp(newNode);
+   
+    
 }
 
-function animationPointerUp() {
-    const existingNodes = document.querySelectorAll('.list-node');
+function animationPointerUp(newNode) {
+    const existingNodes = document.querySelectorAll('.node-wrapper:not(.new-node) .list-node');
+    const nullNode = document.querySelector('.null-node');
+    const allStaticNodes=[...existingNodes,nullNode];
     const pointerLayer = document.querySelector(".pointer-layer");
-
+    
     const prevNode = existingNodes[state.targetPosition - 2];
     const targetNode = existingNodes[state.targetPosition - 1];
-    const newNode = existingNodes[existingNodes.length - 1];
 
     const prevPointer = document.getElementById(`pointer-${state.targetPosition - 2}`);
     const nextPointer = document.getElementById(`pointer-${state.size+1}`);
-
+    
+    function drawLine(pointer,fromRect,toRect,svgRect)
+    {
+        if(!pointer||!fromRect||!toRect) return;
+        const startX = fromRect.right - svgRect.left;
+        const startY = fromRect.top + fromRect.height/2 - svgRect.top;
+        const endX = toRect.left - svgRect.left;
+        const endY = toRect.top + toRect.height/2 - svgRect.top;
+        pointer.setAttribute("d",`M ${startX} ${startY} L ${endX} ${endY}`);
+    }
     function updateArrows() {
         const svgRect = pointerLayer.getBoundingClientRect();
         const newNodeRect = newNode.getBoundingClientRect();
 
         if (prevPointer && prevNode) {
-            const prevRect = prevNode.getBoundingClientRect();
-            const startX = prevRect.right - svgRect.left;
-            const startY = prevRect.top + prevRect.height / 2 - svgRect.top;
-            const endX = newNodeRect.left - svgRect.left;
-            const endY = newNodeRect.top + newNodeRect.height / 2 - svgRect.top;
-            prevPointer.setAttribute("d", `M ${startX} ${startY} L ${endX} ${endY}`);
+            drawLine(prevPointer,prevNode.getBoundingClientRect(),newNodeRect,svgRect)
         }
 
         if (nextPointer && targetNode) {
-            const targetRect = targetNode.getBoundingClientRect();
-            const startX = newNodeRect.right - svgRect.left;
-            const startY = newNodeRect.top + newNodeRect.height / 2 - svgRect.top;
-            const endX = targetRect.left - svgRect.left;
-            const endY = targetRect.top + targetRect.height / 2 - svgRect.top;
-            nextPointer.setAttribute("d", `M ${startX} ${startY} L ${endX} ${endY}`);
+            drawLine(nextPointer,newNodeRect,targetNode.getBoundingClientRect(),svgRect);
+        }
+        for(let i = state.targetPosition-1;i<state.size;i++)
+        {
+            const pointer = document.getElementById(`pointer-${i}`);
+            if(pointer && allStaticNodes[i] && allStaticNodes[i+1])
+            {
+                drawLine(pointer,allStaticNodes[i].getBoundingClientRect(),
+                allStaticNodes[i+1].getBoundingClientRect(),svgRect);
+            }
         }
     }
 
