@@ -68,9 +68,10 @@
     overflow-y: hidden;
     scrollbar-gutter: stable;
     width: 100%;
-    justify-content:safe center;
+    justify-content:flex-start;
     align-items:flex-start;
     flex:1;
+    padding-left:20px;
 
       
 }
@@ -234,5 +235,20 @@
 {
     100%{
         transform:translateY(var(--dy));
+    }
+}
+.appearing-animation
+{
+    animation : appearing 1.5s ease-out forwards;
+}
+@keyframes appearing
+{
+    0%
+    {
+        opacity: 0;
+    }
+    100%
+    {
+        opacity: 1;
     }
 }
