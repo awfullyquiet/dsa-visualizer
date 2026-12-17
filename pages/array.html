@@ -13,7 +13,7 @@
       type="image/x-icon"
     />
 
-    <script src="../js/regex.js" defer></script>
+    <script src="../js/validation.js" defer></script>
     <script src="../js/visualizers/array.js" defer></script>
     <script src="../js/global.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
@@ -56,28 +56,19 @@
               id="data-size"
               class="form-control"
             />
+            <span id="data-size-error" class="input-error-message"></span>
             <label for="pre-input">Predefined Array</label>
             <select name="pre-input" class="form-control" id="pre-input">
-              <option value="sorted" onclick="loadSorted()">
-                Sorted array
-              </option>
-              <option value="rev-sorted" onclick="loadRevSorted()">
-                Reverse Sorted array
-              </option>
-              <option value="unsorted" onclick="loadUnsorted()">
-                Unsorted array
-              </option>
+              <option value="" selected disabled>Select an array</option>
+              <option value="sorted">Sorted array</option>
+              <option value="rev-sorted">Reverse sorted array</option>
+              <option value="unsorted">Unsorted array</option>
             </select>
             <hr />
             <label for="input-values">Custom Array</label>
 
-            <input
-              type="text"
-              class="form-control"
-              id="input-values"
-              value="10,20,30,40,50"
-            />
-            <span id="errorMsg" style="color: red; font-size: 0.9em"></span>
+            <input type="text" class="form-control" id="input-values" />
+            <span id="input-values-error" class="input-error-message"></span>
             <button class="apply-array btn">Apply array</button>
 
             <hr />
@@ -98,6 +89,7 @@
               id="index-input"
               class="form-control"
             />
+            <span id="index-input-error" class="input-error-message"></span>
             <label for="value-input">Enter value</label>
             <input
               type="number"
@@ -105,7 +97,7 @@
               id="value-input"
               class="form-control"
             />
-
+            <span id="value-input-error" class="input-error-message"></span>
             <button class="btn">Execute</button>
           </section>
         </div>
@@ -131,55 +123,13 @@
                   <!--formula for the line:  centerX = 30 + (index × 76) -->
                   <path
                     id="movement-pointer"
-                    d="M 30 100 Q 68 50 106 100"
+                    d=""
                     stroke="orange"
                     stroke-width="3"
                     fill="none"
                     marker-end="url(#arrowhead)"
                   />
                 </svg>
-                <div class="array-item">
-                  <div class="array-value">40</div>
-                  <div class="array-index">0</div>
-                </div>
-                <div class="array-item">
-                  <div class="array-value">30</div>
-                  <div class="array-index">1</div>
-                </div>
-                <div class="array-item">
-                  <div class="array-value">10</div>
-                  <div class="array-index">2</div>
-                </div>
-
-                <div class="array-item">
-                  <div class="array-value">30</div>
-                  <div class="array-index">1</div>
-                </div>
-                <div class="array-item">
-                  <div class="array-value">10</div>
-                  <div class="array-index">2</div>
-                </div>
-                <div class="array-item">
-                  <div class="array-value">40</div>
-                  <div class="array-index">0</div>
-                </div>
-                <div class="array-item">
-                  <div class="array-value delete">30</div>
-                  <div class="array-index">1</div>
-                </div>
-                <div class="array-item">
-                  <div class="array-value active">10</div>
-                  <div class="array-index">2</div>
-                </div>
-
-                <div class="array-item">
-                  <div class="array-value">30</div>
-                  <div class="array-index">1</div>
-                </div>
-                <div class="array-item">
-                  <div class="array-value">10</div>
-                  <div class="array-index">2</div>
-                </div>
               </div>
             </div>
           </section>

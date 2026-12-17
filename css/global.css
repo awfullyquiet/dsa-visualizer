@@ -143,6 +143,7 @@ color: var(--text-color);
 }
 .playback {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     flex-direction: column;
@@ -169,7 +170,20 @@ color: var(--text-color);
 .time-container span{
     text-align: right;
 }
+.form-control.input-error {
+    border: 2px solid #EF4444;
+    outline-color: #EF4444;
+}
 
+.input-error-message {
+    color: #EF4444;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+[hidden] {
+    display: none !important;
+}
 
 @media (max-width: 768px){
     .visualizer-workspace{

@@ -11,7 +11,7 @@
     width: 100%;
     justify-content:safe center;
     align-self:center;
-flex:1;
+    flex:1;
 }
 .array-track{
     display: flex;
@@ -28,7 +28,7 @@ flex:1;
     position:absolute;
     top:0;
     width: 100%;
-    height: 100px;
+    height: 100%;
     left :0;
     pointer-events: none;
 }
@@ -51,7 +51,18 @@ flex:1;
     background-color: var(--secondary-color);
     color: var(--text-color);
 }
-
+.value-span
+{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    position:relative;
+}
+.clone-span
+{
+    position:absolute;
+    z-index:5;
+}
 .array-index{
     text-align: center;
 }
@@ -67,4 +78,90 @@ flex:1;
 
 .array-value.delete{
     background-color: var(--delete-color);
+}
+.info-div
+{
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    height: fit-content;
+    width: fit-content;
+
+}
+.number-animations {
+    animation:
+        shifting 900ms linear forwards,
+        lifting 900ms forwards;
+
+    will-change: transform, translate;
+    z-index: 5;
+}
+
+@keyframes shifting {
+    from {
+        translate: 0 0;
+    }
+
+    to {
+        translate: var(--dx) var(--dy);
+    }
+}
+
+@keyframes lifting {
+    0% {
+        transform: translateY(0);
+        animation-timing-function: ease-out;
+    }
+
+    50% {
+        transform: translateY(-55px);
+        animation-timing-function: ease-in;
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+.appearing-animation
+{
+    animation-name:appearing;
+    animation-duration:900ms;
+    animation-timing-function:ease-out;
+    animation-iteration-count:1;
+    animation-fill-mode: forwards;
+}
+@keyframes appearing
+{
+    0%{
+      opacity: 0;
+    }
+    100%
+    {
+    
+      opacity: 1;
+    }
+}
+
+.disappearing-animation
+{
+    animation-name:disappearing;
+    animation-duration:900ms;
+    animation-timing-function:ease-out;
+    animation-iteration-count:1;
+    animation-fill-mode: forwards;
+}
+@keyframes disappearing
+{
+    0%{
+     opacity: 1;
+    }
+    50%
+    {
+     opacity:1;
+    }
+    100%
+    {
+     
+      opacity: 0;
+    }
 }

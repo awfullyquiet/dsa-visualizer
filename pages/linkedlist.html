@@ -13,7 +13,7 @@
       type="image/x-icon"
     />
 
-    <script src="../js/regex.js" defer></script>
+    <script src="../js/validation.js" defer></script>
     <script src="../js/visualizers/linkedlist.js" defer></script>
     <script src="../js/global.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
@@ -88,8 +88,11 @@
             <h2>Operation Controls</h2>
             <label for="operation-menu">Select Operation</label>
             <select name="operation" class="form-control" id="operation-menu">
-              <option value="insertion">Insertion</option>
-              <option value="deletion">Deletion</option>
+              <option value="insertion-end">Insertion at the end</option>
+              <option value="insertion-beginning">Insertion at the beginning</option>
+              <option value="deletion-end">Deletion at the end</option>
+              <option value="deletion-beginning">Deletion at the beginning</option>
+              <option value="insertion-end">Insertion at any position</option>
             </select>
             <label for="index-input">Enter position</label>
             <input
