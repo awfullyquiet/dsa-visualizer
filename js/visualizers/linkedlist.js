@@ -8,6 +8,7 @@ const state = {
     applyButton: false,
     shiftDistance: 0,
     shiftUpDistance: 0,
+    isAnimating:false,
 };
 
 // object to store all the dom references ,inputs and buttons
@@ -114,11 +115,24 @@ function showReadyMessage() {
 }
 
 function createNewNode() {
+    if(state.isAnimating)return;
+    if(state.targetPosition<1||state.targetPosition>state.size+1)
+    {
+        alert(`Position must be between 1 and ${state.size+1}`);
+        return
+    }
+    state.isAnimating= true;
     resetVisualState();
 
     const existingNodes = document.querySelectorAll('.node-wrapper');
-    const targetNode = existingNodes[state.targetPosition - 1];
-    if (!targetNode) return;
+    const nullNode = document.querySelector('.null-node');
+    const targetNode = state.targetPosition<= state.size ?existingNodes[state.targetPosition - 1]
+    :nullNode;
+    if (!targetNode) 
+        {   
+            state.isAnimating = false;
+            return;
+        }
 
     const nodeWrapper = document.createElement('div');
     nodeWrapper.classList.add('node-wrapper', 'new-node');
@@ -132,9 +146,12 @@ function createNewNode() {
     const nodeNext = document.createElement('div');
     nodeNext.classList.add('node-next');
     nodeNext.textContent = 'N';
+    const newNodeIndex = document.createElement('div');
+    newNodeIndex.classList.add('node-index');
+    newNodeIndex.textContent = "New-Node";
 
     dom.LinkedListTrack.appendChild(nodeWrapper);
-    nodeWrapper.appendChild(listNode);
+    nodeWrapper.append(listNode,newNodeIndex);
     listNode.append(nodeData, nodeNext);
 
     const trackRect = dom.LinkedListTrack.getBoundingClientRect();
@@ -209,6 +226,7 @@ function resetVisualState() {
 //insertion
 async function insertionAtAnyPosition() {
     const existingListNodes = document.querySelectorAll(".node-wrapper:not(.new-node) .list-node");
+    const nullNode = document.querySelector('.null-node');
     const newNodeWrapper = document.querySelector(".new-node");
     const newListNode = newNodeWrapper.querySelector(".list-node");
 
@@ -217,7 +235,9 @@ async function insertionAtAnyPosition() {
     const targetPosIndex = state.targetPosition - 1;
 
     const newNodeActualIndex = allNodes.indexOf(newListNode);
-    const targetNodeActualIndex = allNodes.indexOf(existingListNodes[targetPosIndex]);
+    const targetElement= targetPosIndex <state.size ? existingListNodes
+    [targetPosIndex]:nullNode;
+    const targetNodeActualIndex = allNodes.indexOf(targetElement);
     const prevNodeActualIndex = targetPosIndex > 0
         ? allNodes.indexOf(existingListNodes[targetPosIndex - 1])
         : -1;
@@ -288,32 +308,50 @@ function animateMovingRight() {
 //function to animate newNode going up
 function animationMovingUp() {
     const existingNodes = document.querySelectorAll('.node-wrapper:not(.new-node) .list-node');
-    const targetNode = existingNodes[state.targetPosition - 1];
+    const nullNode =document.querySelector('.null-node');
+    const targetNode = state.targetPosition<=state.size ? existingNodes[state.targetPosition - 1]
+    :nullNode;
     const newNodeWrapper=document.querySelector('.new-node');
     const newNode = newNodeWrapper?.querySelector('.list-node');
-    if(!targetNode || !newNode) return;
+    if(!targetNode || !newNode ||!newNodeWrapper)
+        {  
+            state.isAnimating = false;
+           return;
+        } 
     
     const targetRect = targetNode.getBoundingClientRect();
     const newNodeRect = newNode.getBoundingClientRect();
 
+    const ExistingNodeIndex = document.querySelectorAll('.node-index');
+    const newNodeIndex = ExistingNodeIndex[ExistingNodeIndex.length-1];
+    
     state.shiftUpDistance = targetRect.top - newNodeRect.top;
-    newNode.style.setProperty('--dy', `${state.shiftUpDistance}px`);
-    newNode.classList.add('moving-up');
-
-    animationPointerUp(newNode);
+    newNodeWrapper.style.setProperty('--dy', `${state.shiftUpDistance}px`);
+    newNodeWrapper.classList.add('moving-up');
+    
+    
+    
+    animationPointerUp(newNodeWrapper,newNode);
    
     
 }
 
-function animationPointerUp(newNode) {
+function animationPointerUp(newNodeWrapper,newNode) {
+    if(!newNodeWrapper||!newNode) return;
     const existingNodes = document.querySelectorAll('.node-wrapper:not(.new-node) .list-node');
     const nullNode = document.querySelector('.null-node');
     const allStaticNodes=[...existingNodes,nullNode];
     const pointerLayer = document.querySelector(".pointer-layer");
     
     const prevNode = existingNodes[state.targetPosition - 2];
-    const targetNode = existingNodes[state.targetPosition - 1];
-
+    const targetNode = state.targetPosition<= state.size?existingNodes[state.targetPosition - 1]
+    :nullNode;
+     
+    if(!targetNode || !newNode ||!newNodeWrapper)
+        {  
+            state.isAnimating = false;
+           return;
+        } 
     const prevPointer = document.getElementById(`pointer-${state.targetPosition - 2}`);
     const nextPointer = document.getElementById(`pointer-${state.size+1}`);
     
@@ -349,9 +387,15 @@ function animationPointerUp(newNode) {
     }
 
     let tracking = true;
-    newNode.addEventListener("animationend", () => {
+    newNodeWrapper.addEventListener("animationend", () => {
         tracking = false;
         updateArrows();
+        updateNodes()
+        setTimeout(()=>
+        {
+            commitInsertion();
+        },1000);
+
     }, { once: true });
 
     function frame() {
@@ -363,7 +407,33 @@ function animationPointerUp(newNode) {
 
     requestAnimationFrame(frame);
 }
-
+//function to update all the nodes
+function updateNodes()
+{
+    const ExistingNodeIndex = document.querySelectorAll('.node-index');
+    const newNodeIndex = ExistingNodeIndex[ExistingNodeIndex.length-1];
+    const lastAnimatedIndex=ExistingNodeIndex.length-2;
+    for(let i = state.targetPosition-1; i<=lastAnimatedIndex;i++)
+    {
+        ExistingNodeIndex[i].textContent=`Node ${i+2}`;
+        ExistingNodeIndex[i].classList.add('appearing-animation');
+    }   
+      
+        newNodeIndex.textContent=`Node ${state.targetPosition}`;
+        newNodeIndex.classList.add('appearing-animation');
+    
+    
+}
+//function to keep the changes in the linked list
+function commitInsertion()
+{
+    state.array.splice(state.targetPosition-1,0,state.targetValue);
+    state.size=state.array.length;
+    const oldNewNode = document.querySelector(".new-node");
+    if(oldNewNode) oldNewNode.remove();
+    renderLinkedList(state.array);
+    state.isAnimating = false;
+}
 //nodes connect garney function
 function connectNodes(fromIndex, toIndex, pointToBottom = false) {
     const nodes = document.querySelectorAll(".list-node, .null-node");
