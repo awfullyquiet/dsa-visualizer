@@ -48,7 +48,8 @@
     font-weight: 600;
     flex-shrink: 0;
     align-self: center;
-    transform: translateY(-12px);
+    margin-bottom:24px;
+   
 }
 .node-index{
     text-align: center;
@@ -64,10 +65,14 @@
 .linkedlist-container{
     display: flex;
     overflow-x:auto;
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
     width: 100%;
     justify-content:safe center;
-    align-self:center;
-flex:1;
+    align-items:flex-start;
+    flex:1;
+
+      
 }
 
 .linkedlist-track{
@@ -76,8 +81,10 @@ flex:1;
     width: max-content;
     gap: 20px;
     padding-top:60px;
+    padding-bottom: 80px;
     flex-shrink:0;
     align-items:center;
+   
 }
 
 .pointer-layer{
