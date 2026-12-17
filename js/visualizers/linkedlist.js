@@ -97,7 +97,7 @@ function renderLinkedList(arr) {
 
 //function to render operation information
 function renderOperationInfo(position, value, operation) {
-    const infoDiv = document.querySelector('.info-div');
+    const infoDiv = document.querySelector('.information-div');
     infoDiv.innerHTML = `
    <p>The target position is: ${position}</p>
    <p>The value is: ${value}</p>
@@ -116,6 +116,20 @@ function showReadyMessage() {
 
 function createNewNode() {
     if(state.isAnimating)return;
+    state.operation = document.getElementById('operation-menu').value;
+    if(state.operation!=="insertion-at-any")
+    {
+        if(state.operation=="insertion-end")
+    {
+      state.targetPosition=state.size+1;
+    
+     }
+     if(state.operation=="insertion-beginning")
+     {
+        state.targetPosition=1;
+     }
+    }
+   
     if(state.targetPosition<1||state.targetPosition>state.size+1)
     {
         alert(`Position must be between 1 and ${state.size+1}`);
@@ -161,10 +175,8 @@ function createNewNode() {
 
     nodeWrapper.style.left = `${leftPos}px`;
     nodeWrapper.style.top = `${topPos}px`;
-
     insertionAtAnyPosition();
 }
-
 //event handler
 function handleApply() {
     state.applyButton = true;
@@ -183,10 +195,21 @@ function handleExecute() {
     state.targetPosition = parseInt(dom.positionInput.value, 10);
     state.targetValue = parseInt(dom.valueInput.value, 10);
     showReadyMessage();
-    if (state.operation === 'insertion') {
-        renderOperationInfo(state.targetPosition, state.targetValue, state.operation);
-    } else if (state.operation === 'deletion') {
-        renderOperationInfo(state.targetPosition, state.targetValue, state.operation);
+    if (state.operation === 'insertion-end') {
+        renderOperationInfo(state.targetPosition=state.size+1, state.targetValue, state.operation);
+    }
+    if(state.operation === 'insertion-beginning')
+    {
+     renderOperationInfo(state.targetPosition=1, state.targetValue, state.operation);
+    }
+
+    if(state.operation === 'insertion-at-any')
+    {
+     renderOperationInfo(state.targetPosition, state.targetValue, state.operation);
+    }
+    if(state.operation==='insertion-at-any')
+    {
+        alert("not ready");
     }
 }
 
@@ -517,13 +540,11 @@ function highlightRemovePointer(index) {
 
     pointer.classList.remove("active", "success", "delete");
 }
-
 function removePointer(index) {
     const pointer = document.getElementById(`pointer-${index}`);
     if (!pointer) return;
     pointer.remove();
 }
-
 //event listener
 dom.applyBtn.addEventListener('click', handleApply);
 dom.playBtn.addEventListener('click', createNewNode);
