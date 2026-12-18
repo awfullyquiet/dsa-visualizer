@@ -96,12 +96,12 @@ function renderLinkedList(arr) {
 }
 
 //function to render operation information
-function renderOperationInfo(position, value, operation) {
+function renderOperationInfo() {
     const infoDiv = document.querySelector('.information-div');
     infoDiv.innerHTML = `
-   <p>The target position is: ${position}</p>
-   <p>The value is: ${value}</p>
-   <p>The operation is: ${operation}</p>`;
+   <p>The target position is: ${state.targetPosition}</p>
+   <p>The value is: ${state.targetValue}</p>
+   <p>The operation is: ${state.operation}</p>`;
 }
 
 //function to show ready to play
@@ -196,20 +196,25 @@ function handleExecute() {
     state.targetValue = parseInt(dom.valueInput.value, 10);
     showReadyMessage();
     if (state.operation === 'insertion-end') {
-        renderOperationInfo(state.targetPosition=state.size+1, state.targetValue, state.operation);
+        state.targetPosition=state.size+1;
+        state.operation = `Insertion at the end`;
+        renderOperationInfo()
     }
     if(state.operation === 'insertion-beginning')
     {
-     renderOperationInfo(state.targetPosition=1, state.targetValue, state.operation);
+        state.targetPosition=1;
+        state.operation =`Insertion at the beginning`;
+        renderOperationInfo();
     }
 
     if(state.operation === 'insertion-at-any')
     {
-     renderOperationInfo(state.targetPosition, state.targetValue, state.operation);
+        state.operation=`Insertion at any position`;
+        renderOperationInfo();
     }
-    if(state.operation==='insertion-at-any')
+    if(state.operation==='deletion-beginning')
     {
-        alert("not ready");
+        state.targetPosition=1,state.operation
     }
 }
 
