@@ -127,7 +127,7 @@ function showReadyMessage() {
     dom.playBackDiv.appendChild(readyDiv);
 }
 
-function createNewNode() {
+function createNewNodeForInsertion() {
     if(state.isAnimating)return;
     state.operation = document.getElementById('operation-menu').value;
     if(state.operation!=="insertion-at-any")
@@ -163,7 +163,6 @@ function createNewNode() {
 
     const nodeWrapper = document.createElement('div');
     nodeWrapper.classList.add('node-wrapper', 'new-node');
-    nodeWrapper.style.position = 'absolute';
 
     const listNode = document.createElement('div');
     listNode.classList.add('list-node');
@@ -188,49 +187,7 @@ function createNewNode() {
 
     nodeWrapper.style.left = `${leftPos}px`;
     nodeWrapper.style.top = `${topPos}px`;
-    insertionAtAnyPosition();
-}
-//event handler
-function handleApply() {
-    state.applyButton = true;
-    const validLinkedList = parsedLinkedListInputs();
-    if (!validLinkedList) return;
-    state.array = validLinkedList;
-    renderLinkedList(state.array);
-}
-
-function handleExecute() {
-    if (state.applyButton === false) {
-        alert("Click apply linked list first.");
-        return;
-    }
-    state.operation = dom.selectOperation.value;
-    state.targetPosition = parseInt(dom.positionInput.value, 10);
-    state.targetValue = parseInt(dom.valueInput.value, 10);
-    showReadyMessage();
-    if (state.operation === 'insertion-end') {
-        state.targetPosition=state.size+1;
-        state.operation = `Insertion at the end`;
-        renderOperationInfo()
-    }
-    if(state.operation === 'insertion-beginning')
-    {
-        state.targetPosition=1;
-        state.operation =`Insertion at the beginning`;
-        renderOperationInfo();
-    }
-
-    if(state.operation === 'insertion-at-any')
-    {
-        state.operation=`Insertion at any position`;
-        renderOperationInfo();
-    }
-    if(state.operation==='deletion-beginning')
-    {
-        state.targetPosition=1;
-        state.operation=`Deletion at the beginning`;
-        renderOperationInfo();
-    }
+    insertion();
 }
 
 function clearAllPointers() {
@@ -267,7 +224,7 @@ function resetVisualState() {
 
 //operations 
 //insertion
-async function insertionAtAnyPosition() {
+async function insertion() {
     const existingListNodes = document.querySelectorAll(".node-wrapper:not(.new-node) .list-node");
     const nullNode = document.querySelector('.null-node');
     const newNodeWrapper = document.querySelector(".new-node");
@@ -366,7 +323,6 @@ function animationMovingUp() {
     const newNodeRect = newNode.getBoundingClientRect();
 
     const ExistingNodeIndex = document.querySelectorAll('.node-index');
-    const newNodeIndex = ExistingNodeIndex[ExistingNodeIndex.length-1];
     
     state.shiftUpDistance = targetRect.top - newNodeRect.top;
     newNodeWrapper.style.setProperty('--dy', `${state.shiftUpDistance}px`);
@@ -477,6 +433,40 @@ function commitInsertion()
     renderLinkedList(state.array);
     state.isAnimating = false;
 }
+//deletion
+function  createTempPointerForDeletion()
+{
+    if(state.targetPosition<1||state.targetPosition>state.size+1)
+    {
+        alert(`Position must be between 1 and ${state.size+1}`);
+        return
+    }
+    state.isAnimating= true;
+    resetVisualState();
+    const existingListNodes = document.querySelectorAll('.node-wrapper');
+    const forBeginningDeletion = existingListNodes[1];
+  
+    if(state.operation==`Deletion at the beginning`)
+    {   
+       
+        const tempPointer = document.createElement('div');
+        tempPointer.classList.add('node-wrapper','new-node');
+        const listNode = document.createElement('div');
+        listNode.classList.add('list-node');
+        const nodeData = document.createElement('div');
+        nodeData.classList.add('node-data');
+        nodeData.textContent="TP";
+        listNode.appendChild(nodeData);
+        tempPointer.appendChild(listNode)
+        dom.LinkedListTrack.appendChild(tempPointer);
+        const containerRect = dom.LinkedListTrack.getBoundingClientRect();
+        const secondNodeRect = forBeginningDeletion.getBoundingClientRect();
+        const leftPos = secondNodeRect.left - containerRect.left;
+        const topPos = (secondNodeRect.top - containerRect.top)+secondNodeRect.height+10;
+        tempPointer.style.left=`${leftPos}px`;
+    }
+   ;
+}
 //nodes connect garney function
 function connectNodes(fromIndex, toIndex, pointToBottom = false) {
     const nodes = document.querySelectorAll(".list-node, .null-node");
@@ -565,7 +555,62 @@ function removePointer(index) {
     if (!pointer) return;
     pointer.remove();
 }
+//event handler
+function handleApply() {
+    state.applyButton = true;
+    const validLinkedList = parsedLinkedListInputs();
+    if (!validLinkedList) return;
+    state.array = validLinkedList;
+    renderLinkedList(state.array);
+}
+
+function handleExecute() {
+    if (state.applyButton === false) {
+        alert("Click apply linked list first.");
+        return;
+    }
+    state.operation = dom.selectOperation.value;
+    state.targetPosition = parseInt(dom.positionInput.value, 10);
+    state.targetValue = parseInt(dom.valueInput.value, 10);
+    showReadyMessage();
+    if (state.operation === 'insertion-end') {
+        state.targetPosition=state.size+1;
+        state.operation = `Insertion at the end`;
+        renderOperationInfo()
+    }
+    if(state.operation === 'insertion-beginning')
+    {
+        state.targetPosition=1;
+        state.operation =`Insertion at the beginning`;
+        renderOperationInfo();
+    }
+
+    if(state.operation === 'insertion-at-any')
+    {
+        state.operation=`Insertion at any position`;
+        renderOperationInfo();
+    }
+    if(state.operation==='deletion-beginning')
+    {
+        state.targetPosition=1;
+        state.operation=`Deletion at the beginning`;
+        renderOperationInfo();
+    }
+}
+
+function handlePlay()
+{
+    if(state.operation==`Insertion at the beginning`||state.operation
+     ==`Insertion at the end`|| state.operation==`Insertion at any position` )
+    {
+        createNewNodeForInsertion();
+    }
+    if(state.operation==`Deletion at the beginning`)
+    {
+        createTempPointerForDeletion();
+    }
+}
 //event listener
 dom.applyBtn.addEventListener('click', handleApply);
-dom.playBtn.addEventListener('click', createNewNode);
+dom.playBtn.addEventListener('click', handlePlay);
 dom.executeBtn.addEventListener('click', handleExecute);
