@@ -97,11 +97,24 @@ function renderLinkedList(arr) {
 
 //function to render operation information
 function renderOperationInfo() {
+    const existingDiv = document.querySelector('.information-div');
+    if(existingDiv)
+    {
+        existingDiv.textContent='';
+    }
     const infoDiv = document.querySelector('.information-div');
-    infoDiv.innerHTML = `
-   <p>The target position is: ${state.targetPosition}</p>
-   <p>The value is: ${state.targetValue}</p>
-   <p>The operation is: ${state.operation}</p>`;
+    const infoPos= document.createElement('p');
+    infoPos.textContent=`The target Position is: ${state.targetPosition}`;
+    infoDiv.appendChild(infoPos);
+    if(state.operation!==`Deletion at the beginning`)
+    {
+        const infoValue=document.createElement('p');
+        infoValue.textContent=`The target value is: ${state.targetValue}`;
+        infoDiv.appendChild(infoValue)
+    }
+    const infoOperation = document.createElement('p');
+    infoOperation.textContent=`The operation is: ${state.operation}`;
+    infoDiv.appendChild(infoOperation);
 }
 
 //function to show ready to play
@@ -214,7 +227,9 @@ function handleExecute() {
     }
     if(state.operation==='deletion-beginning')
     {
-        state.targetPosition=1,state.operation
+        state.targetPosition=1;
+        state.operation=`Deletion at the beginning`;
+        renderOperationInfo();
     }
 }
 
