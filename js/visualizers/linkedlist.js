@@ -322,7 +322,6 @@ function animationMovingUp() {
     const targetRect = targetNode.getBoundingClientRect();
     const newNodeRect = newNode.getBoundingClientRect();
 
-    const ExistingNodeIndex = document.querySelectorAll('.node-index');
     
     state.shiftUpDistance = targetRect.top - newNodeRect.top;
     newNodeWrapper.style.setProperty('--dy', `${state.shiftUpDistance}px`);
@@ -456,16 +455,91 @@ function  createTempPointerForDeletion()
         const nodeData = document.createElement('div');
         nodeData.classList.add('node-data');
         nodeData.textContent="TP";
+        const indexData = document.createElement('div');
+        indexData.classList.add('node-index');
+        indexData.textContent=`Temporay pointer`;
         listNode.appendChild(nodeData);
-        tempPointer.appendChild(listNode)
+        tempPointer.append(listNode)
         dom.LinkedListTrack.appendChild(tempPointer);
         const containerRect = dom.LinkedListTrack.getBoundingClientRect();
         const secondNodeRect = forBeginningDeletion.getBoundingClientRect();
         const leftPos = secondNodeRect.left - containerRect.left;
         const topPos = (secondNodeRect.top - containerRect.top)+secondNodeRect.height+10;
         tempPointer.style.left=`${leftPos}px`;
+        tempPointer.style.top=`${topPos}px`;
+        
     }
-   ;
+    connectTempArrow();
+   
+}
+//fucntion to create temp pointer arrow
+async function connectTempArrow()
+{   
+    const existingNode = document.querySelectorAll('.node-wrapper:not(.new-node)');
+    const firstNode = existingNode[0];
+    const secondNode = existingNode[1];
+    const tempNode = document.querySelector('.new-node');
+    const pointerLayer=document.querySelector('.pointer-layer');
+    const tempNodeRect = tempNode.getBoundingClientRect();
+    const svgRect = pointerLayer.getBoundingClientRect();
+    const firstNodeRect = firstNode.getBoundingClientRect();
+    const secondNodeRect = secondNode.getBoundingClientRect();
+    const startX = tempNodeRect.left - svgRect.left;
+    const startY =tempNodeRect.top+tempNodeRect.height/2-svgRect.top;
+    
+    const gapY = tempNodeRect.top +tempNodeRect.height/2 - secondNodeRect.bottom;
+    const firstEndX = firstNodeRect.left+firstNodeRect.width/2-svgRect.left;
+    const firstEndY = (firstNodeRect.bottom-svgRect.top)+gapY;
+    const secondEndY = firstNodeRect.bottom-svgRect.top;
+    
+    
+    const id = `pointer-temp`;
+
+    let pointer = document.getElementById(id);
+    // create svg if not created already
+    if (!pointer) {
+        pointer = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path"
+        );
+
+        pointer.setAttribute("id", id);
+        pointer.setAttribute("stroke", "currentColor");
+        pointer.setAttribute("stroke-width", "2");
+        pointer.setAttribute("fill", "none");
+        pointer.setAttribute("marker-end", "url(#list-arrowhead)");
+
+        pointerLayer.appendChild(pointer);
+    }
+
+    // connect
+    pointer.setAttribute("d", `M ${startX} ${startY} L ${firstEndX} ${firstEndY} L ${firstEndX} ${secondEndY}  `);
+    await animatePointer('temp','active');
+    atBeginningDeletion();
+}
+function atBeginningDeletion()
+{   
+  
+    const headLabel = document.querySelector('.head-label');
+    const pointerTemp = document.getElementById('pointer-temp')
+    const existingNodes = document.querySelectorAll('.node-wrapper,.new-node');
+    const secondNode = existingNodes[1];
+    const headLabelRect = headLabel.getBoundingClientRect();
+    const secondNodeRect = secondNode.getBoundingClientRect();
+    const shiftHeadDistance = secondNodeRect.left - headLabelRect.left;
+    headLabel.style.setProperty('--dx',`${shiftHeadDistance}px`);
+    headLabel.classList.add('moving-right');
+    headLabel.style.left = `${shiftHeadDistance}`
+    const firstNode = existingNodes[0];
+    const tempPointerNode = existingNodes[existingNodes.length-1]
+  
+    console.log(existingNodes);
+
+    firstNode.classList.add('disappearing-animation');
+    tempPointerNode.classList.add('disappearing-animation');
+    pointerTemp.classList.add('disappearing-animation')
+
+
 }
 //nodes connect garney function
 function connectNodes(fromIndex, toIndex, pointToBottom = false) {
