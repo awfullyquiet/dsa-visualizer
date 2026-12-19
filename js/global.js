@@ -6,45 +6,51 @@ const navLinks = document.querySelector(".nav-links");
 lucide.createIcons();
 const operationMenu = document.getElementById("operation-menu");
 
+//fun to display only the required input tags when <select>
 function toggleInputs() {
-    const operation = operationMenu.value;
+  const operation = operationMenu.value;
 
-    const hideValue = operation.startsWith("deletion");
+  const hideValue = operation.startsWith("deletion");
 
-    const hideIndex = operation.endsWith("-beginning") ||
-                      operation.endsWith("-end");
+  const hideIndex =
+    operation.endsWith("-beginning") || operation.endsWith("-end");
 
-    document.querySelectorAll(
-        '#value-input, label[for="value-input"], #value-input-error'
-    ).forEach(el => el.hidden = hideValue);
+  document
+    .querySelectorAll(
+      '#value-input, label[for="value-input"], #value-input-error',
+    )
+    .forEach(function (elem) {
+      elem.hidden = hideValue;
+    });
 
-    document.querySelectorAll(
-        '#index-input, label[for="index-input"], #index-input-error'
-    ).forEach(el => el.hidden = hideIndex);
+  document
+    .querySelectorAll(
+      '#index-input, label[for="index-input"], #index-input-error',
+    )
+    .forEach(function (elem) {
+      elem.hidden = hideIndex;
+    });
 }
 
 if (operationMenu) {
-    operationMenu.addEventListener("change", toggleInputs);
-    toggleInputs();
+  operationMenu.addEventListener("change", toggleInputs); // Update inputs with user change
+  toggleInputs();// set whenevet user load
 }
 root.setAttribute("data-theme", savedTheme);
+
+//theme switching fun
 themeToggle.addEventListener("click", function () {
+  const currentTheme = root.getAttribute("data-theme") || "light";
 
-    const currentTheme = root.getAttribute("data-theme") || "light";
-
-    if (currentTheme === "dark") {
-        root.setAttribute("data-theme", "light");
-        localStorage.setItem("theme", "light");
-    }
-    else {
-        root.setAttribute("data-theme", "dark");
-        localStorage.setItem("theme", "dark");
-    }
-
+  if (currentTheme === "dark") {
+    root.setAttribute("data-theme", "light");
+    localStorage.setItem("theme", "light");
+  } else {
+    root.setAttribute("data-theme", "dark");
+    localStorage.setItem("theme", "dark");
+  }
 });
 
 menuToggle.addEventListener("click", function () {
-    navLinks.classList.toggle("open");
+  navLinks.classList.toggle("open");
 });
-
-

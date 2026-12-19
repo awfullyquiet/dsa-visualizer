@@ -109,6 +109,7 @@ main{
     min-height: 300px;
     display: flex;
     flex-direction: column;
+    flex: 1;
 }
 
 .btn{

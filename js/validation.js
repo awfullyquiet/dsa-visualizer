@@ -1,22 +1,17 @@
-//patterns for regex
-const patterns = {
-  integer: /^(0|-?[1-9][0-9]*)$/,
-  positiveInteger: /^[1-9][0-9]*$/,
-  nonNegativeInteger: /^(0|[1-9][0-9]*)$/,
-};
+//pattern for regex
+const patern = /^(0|-?[1-9][0-9]*)$/;
+ 
 //constants for size limit
 const VALIDATION_LIMITS = {
   minSize: 1,
   maxSize: 10,
 };
 
-// function so user doesnt leave emoty field
+// function so user doesnt leave empty field or blank space
 function validateRequired(value) {
   if (String(value ?? "").trim() === "") {
     return "This field is required.";
   }
-
-  return "";
 }
 
 // whole num test
@@ -27,7 +22,7 @@ function validateInteger(value) {
 
   const text = String(value).trim();
 
-  if (!patterns.integer.test(text)) {
+  if (!patern.test(text)) {
     return "Enter a valid whole number.";
   }
 
@@ -35,9 +30,8 @@ function validateInteger(value) {
     return "Number is outside the supported range.";
   }
 
-  return "";
 }
-
+// no zero allowed test
 function validatePositiveInteger(value) {
   const error = validateInteger(value);
 
@@ -47,9 +41,9 @@ function validatePositiveInteger(value) {
     return "Enter a positive integer.";
   }
 
-  return "";
 }
 
+// -allowed test
 function validateNonNegativeInteger(value) {
   const error = validateInteger(value);
 
@@ -59,10 +53,9 @@ function validateNonNegativeInteger(value) {
     return "Number cannot be negative.";
   }
 
-  return "";
 }
 
-// array value valitation
+// array value validation
 function validateValues(value) {
   const requiredError = validateRequired(value);
 
@@ -77,8 +70,7 @@ function validateValues(value) {
       return `Invalid value at position ${i + 1}: ${error}`;
     }
   }
-
-  return "";
+;
 }
 
 // array size validation
@@ -97,7 +89,6 @@ function validateSize(
     return `Size must be between ${min} and ${max}.`;
   }
 
-  return "";
 }
 
 function validateIndexFormat(value) {
@@ -109,7 +100,6 @@ function validateIndexFormat(value) {
     return "Index cannot be negative.";
   }
 
-  return "";
 }
 
 // see if values can fit to given capacity
@@ -126,69 +116,29 @@ function validateCapacity(capacity, elementCount) {
     return `Capacity is ${capacity}, but ${elementCount} elements were supplied.`;
   }
 
-  return "";
 }
+// need to put 3rd parameter true to use it for insertion
+function validateIndex(index, activeSize, isInsertion = false) {
+    if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
+        return "Invalid active size.";
+    }
 
-function validateInsertionIndex(index, activeSize) {
-  if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
-    return "Invalid active size.";
-  }
+    if (!isInsertion && activeSize === 0) {
+        return "The data structure is empty.";
+    }
 
-  if (!Number.isSafeInteger(index)) {
-    return "Index must be a valid integer.";
-  }
+    if (!Number.isSafeInteger(index)) {
+        return "Index must be a valid integer.";
+    }
 
-  if (index < 0 || index > activeSize) {
-    return `Insertion index must be between 0 and ${activeSize}.`;
-  }
+    const maxIndex = isInsertion ? activeSize : activeSize - 1;
 
-  return "";
+    if (index < 0 || index > maxIndex) {
+        return `Index must be between 0 and ${maxIndex}.`;
+    }
+
 }
-
-function validateDeletionIndex(index, activeSize) {
-  if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
-    return "Invalid active size.";
-  }
-
-  if (activeSize === 0) {
-    return "The data structure is empty.";
-  }
-
-  if (!Number.isSafeInteger(index)) {
-    return "Index must be a valid integer.";
-  }
-
-  if (index < 0 || index >= activeSize) {
-    return `Deletion index must be between 0 and ${activeSize - 1}.`;
-  }
-
-  return "";
-}
-
-function validateAccessIndex(index, activeSize) {
-  if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
-    return "Invalid active size.";
-  }
-
-  if (activeSize === 0) {
-    return "The data structure is empty.";
-  }
-
-  if (!Number.isSafeInteger(index)) {
-    return "Index must be a valid integer.";
-  }
-
-  if (index < 0 || index >= activeSize) {
-    return `Index must be between 0 and ${activeSize - 1}.`;
-  }
-
-  return "";
-}
-
-function validateUpdateIndex(index, activeSize) {
-  return validateAccessIndex(index, activeSize);
-}
-
+// show error if full array
 function validateNotFull(capacity, activeSize) {
   const error = validateCapacity(capacity, activeSize);
 
@@ -198,9 +148,8 @@ function validateNotFull(capacity, activeSize) {
     return "The data structure is full.";
   }
 
-  return "";
 }
-
+//to check empty or not
 function validateNotEmpty(activeSize) {
   if (!Number.isSafeInteger(activeSize) || activeSize < 0) {
     return "Invalid active size.";
@@ -210,29 +159,6 @@ function validateNotEmpty(activeSize) {
     return "The data structure is empty.";
   }
 
-  return "";
-}
-
-function parseValues(value) {
-  const error = validateValues(value);
-
-  if (error) {
-    return {
-      valid: false,
-      values: null,
-      error: error,
-    };
-  }
-
-  const values = String(value)
-    .split(",")
-    .map((item) => Number(item.trim()));
-
-  return {
-    valid: true,
-    values: values,
-    error: "",
-  };
 }
 
 function getErrorElement(element) {
@@ -258,7 +184,7 @@ function setInputError(element, message) {
     errorMsg.textContent = message;
   }
 }
-
+//clear error msg
 function clearInputError(element) {
   if (!element) return;
 
@@ -274,7 +200,7 @@ function clearInputError(element) {
     errorMsg.textContent = "";
   }
 }
-
+//connect validation logic 
 function validateField(element, validator) {
   if (!element) return false;
 
@@ -296,7 +222,7 @@ function validateField(element, validator) {
 
   return true;
 }
-
+//multiple filed validator
 function validateFields(fields) {
   let allValid = true;
 
@@ -310,7 +236,7 @@ function validateFields(fields) {
 
   return allValid;
 }
-
+//attach event listeners
 function bindValidation(id, validator) {
   const element = document.getElementById(id);
 

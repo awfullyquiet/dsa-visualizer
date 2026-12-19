@@ -9,11 +9,6 @@ const state = {
   currentSize: 0,
   isAnimating: false,
 };
-const predefinedArrays = {
-  sorted: [10, 20, 30, 40, 50],
-  "rev-sorted": [50, 40, 30, 20, 10],
-  unsorted: [30, 10, 50, 20, 40],
-};
 // object to store all the dom references ,inputs and buttons
 const dom = {
   displayCard: document.querySelector(".display.card"),
@@ -43,8 +38,8 @@ function moveArrow(fromIndex, toIndex) {
 
     const fromElement = elements[fromIndex];
     const toElement = elements[toIndex];
-
-    const svg = dom.arrow.ownerSVGElement;
+    
+    const svg = dom.arrow.ownerSVGElement; //nearest svg element
 
     if (!fromElement || !toElement || !svg) {
         vanishArrow();
@@ -110,7 +105,7 @@ function parseArrayInputs() {
 
   if (!valid) return null;
 
-  // Convert inputs
+  // Convert inputs to number
   const size = Number(dom.sizeInput.value);
 
   const parsedInputs = dom.valuesInput.value
@@ -312,7 +307,7 @@ function handleMessages() {
     value = Number(dom.valueInput.value);
 
     // Validate insertion index
-    const indexError = validateInsertionIndex(index, state.currentSize);
+    const indexError = validateIndex(index, state.currentSize,true);
 
     if (indexError) {
       setInputError(dom.indexInput, indexError);
@@ -341,7 +336,7 @@ function handleMessages() {
     }
 
     // Validate deletion index
-    const indexError = validateDeletionIndex(index, state.currentSize);
+    const indexError = validateIndex(index, state.currentSize);
 
     if (indexError) {
       setInputError(dom.indexInput, indexError);
@@ -392,21 +387,7 @@ async function handleAndselectOperation() {
     setAnimationLock(false);
   }
 }
-function handlePredefinedArray() {
-  if (state.isAnimating) return;
 
-  const selected = dom.presetInput.value;
-
-  const values = predefinedArrays[selected];
-
-  if (!values) return;
-
-  dom.sizeInput.value = 8;
-  dom.valuesInput.value = values.join(",");
-
-  clearInputError(dom.sizeInput);
-  clearInputError(dom.valuesInput);
-}
 function handleRandomBtn() {
     if (state.isAnimating) return;
 
@@ -576,4 +557,4 @@ dom.applyBtn.addEventListener("click", handleApplyArray);
 dom.executeBtn.addEventListener("click", handleMessages);
 dom.playBtn.addEventListener("click", handleAndselectOperation);
 dom.randomBtn.addEventListener("click", handleRandomBtn);
-dom.presetInput.addEventListener("change", handlePredefinedArray);
+
