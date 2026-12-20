@@ -99,30 +99,23 @@
             <h2>Queue Display</h2>
             <div class="qarray-container">
               <div class="qarray-track">
-                <svg class="straight-arrow">
-                  <defs>
-                    <marker
-                      id="arrowhead"
-                      markerWidth="6"
-                      markerHeight="6"
-                      refX="5"
-                      refY="3"
-                      orient="auto"
-                    >
-                      <path d="M 0 0 L 6 3 L 0 6 Z" fill="orange" />
-                    </marker>
-                  </defs>
-                  <!-- formula for the line: centerX = 30 + (index × 76) -->
-                  <path
-                    id="movement-pointer"
-                    d="M 30 10 V 50"
-                    stroke="orange"
-                    stroke-width="3"
-                    fill="none"
-                    marker-end="url(#arrowhead)"
-                  />
-                </svg>
+                <div
+                  id="front-pointer"
+                  class="queue-pointer front-pointer"
+                  hidden
+                >
+                  FRONT
+                  <span>↓</span>
+                </div>
 
+                <div
+                  id="rear-pointer"
+                  class="queue-pointer rear-pointer"
+                  hidden
+                >
+                  REAR
+                  <span>↓</span>
+                </div>
                 <!--formula for the line:  centerX = 30 + (index × 76) -->
                 <svg class="arrow-layer">
                   <defs>

@@ -109,7 +109,29 @@
     will-change: transform, translate;
     z-index: 5;
 }
+.queue-pointer {
+    position: absolute;
+    top: 5px;
+    transform: translate(-50%,80%);
+    transition: left 1s ease-in-out;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    pointer-events: none;
+}
 
+.queue-pointer span {
+    display: block;
+    font-size: 24px;
+}
+
+.front-pointer {
+    color: #16a34a;
+}
+
+.rear-pointer {
+    color: #d97706;
+}
 @keyframes shifting {
     from {
         translate: 0 0;

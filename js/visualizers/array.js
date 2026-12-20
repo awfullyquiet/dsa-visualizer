@@ -22,7 +22,7 @@ const dom = {
   valueInput: document.getElementById("value-input"),
   selectOperation: document.getElementById("operation-menu"),
   arrow: document.getElementById("movement-pointer"),
-  presetInput: document.getElementById("pre-input"),
+  
   //buttons
   applyBtn: document.querySelector(".apply-array"),
   randomBtn: document.querySelectorAll(".btn:not(.apply-array)")[0],
@@ -217,7 +217,7 @@ function setAnimationLock(locked) {
   dom.randomBtn.disabled = locked;
   dom.executeBtn.disabled = locked;
     dom.playBtn.disabled = locked;
-    dom.presetInput.disabled = locked;
+  
 }
 function waitForAnimation(element, timeout = 2500) {
     return new Promise((resolve) => {
