@@ -12,9 +12,10 @@ function toggleInputs() {
 
 const hideValue =
     operation.startsWith("deletion") ||
-    operation.startsWith("dequeue");
-    const hideIndex = operation.endsWith("-beginning") ||
-                      operation.endsWith("-end");
+    operation.startsWith("dequeue") ||
+    operation === "pop";
+  const hideIndex =
+    operation.endsWith("-beginning") || operation.endsWith("-end");
 
   document
     .querySelectorAll(
