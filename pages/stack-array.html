@@ -70,9 +70,9 @@
           <section class="operation-control card">
             <h2>Operation Controls</h2>
             <label for="operation-menu">Select Operation</label>
-            <select name="operation" class="form-control" id="operation-menu">
-              <option value="enqueue">enqueue</option>
-              <option value="dequeue">dequeue</option>
+            <select id="operation-menu" class="form-control">
+              <option value="push">Push</option>
+              <option value="pop">Pop</option>
             </select>
 
             <input
@@ -99,29 +99,10 @@
             <h2>Stack Display</h2>
             <div class="sarray-container">
               <div class="sarray-track">
-                <svg class="straight-arrow">
-                  <defs>
-                    <marker
-                      id="arrowhead"
-                      markerWidth="6"
-                      markerHeight="6"
-                      refX="5"
-                      refY="3"
-                      orient="auto"
-                    >
-                      <path d="M 0 0 L 6 3 L 0 6 Z" fill="orange" />
-                    </marker>
-                  </defs>
-                  <!-- formula for the line: centerX = 30 + (index × 76) -->
-                  <path
-                    id="movement-pointer"
-                    d="M 30 10 V 50"
-                    stroke="orange"
-                    stroke-width="3"
-                    fill="none"
-                    marker-end="url(#arrowhead)"
-                  />
-                </svg>
+                <div id="top-pointer" class="top-pointer" hidden>
+                  TOP
+                  <span>↓</span>
+                </div>
 
                 <!--formula for the line:  centerX = 30 + (index × 76) -->
                 <svg class="arrow-layer">

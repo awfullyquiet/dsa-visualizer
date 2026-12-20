@@ -8,6 +8,7 @@ const state = {
   applyButton: false,
   currentSize: 0,
   isAnimating: false,
+  
 };
 // object to store all the dom references ,inputs and buttons
 const dom = {
@@ -156,6 +157,8 @@ function renderArray(arr) {
     dom.sarrayTrack.appendChild(item);
   }
   state.applyButton = true;
+
+  updateTopPointer();
 }
 //function to generate random inputs for sarray and size
 function randomInput() {
@@ -178,7 +181,7 @@ function renderOperationInfo(index, value, operation) {
   const spanIndex = document.createElement("span");
   const spanValue = document.createElement("span");
   const spanOperation = document.createElement("span");
-  if (operation != "dequeue") {
+ if (operation === "push") {
     spanValue.textContent = `The value is: ${value}`;
   }
   spanOperation.textContent = `The operation is: ${operation}`;
@@ -271,100 +274,52 @@ function handleApplyArray() {
     renderArray(state.sarray);
 }
 function handleMessages() {
-  if (state.isAnimating) return;
-  // Reset any previously prepared operation
-  state.operation = "";
-  dom.playBackDiv.querySelector(".ready-msg")?.remove();
-  dom.displayCard.querySelector(".info-div")?.remove();
+    if (state.isAnimating) return;
 
-  // Check whether an sarray has been applied
-  if (!state.applyButton) {
-    alert("Click apply sarray first.");
-    return;
-  }
+    resetOperation();
 
-  const operation = dom.selectOperation.value;
-
-  // Validate index format
-  if (!validateField(dom.indexInput, validateIndexFormat)) {
-    return;
-  }
-
-  const index = Number(dom.indexInput.value);
-
-  let value = null;
-
-  // INSERTION
-  if (operation === "enqueue") {
-    // Validate insertion value
-    if (!validateField(dom.valueInput, validateInteger)) {
-      return;
+    if (!state.applyButton) {
+        alert("Apply stack first.");
+        return;
     }
 
-    value = Number(dom.valueInput.value);
+    const operation = dom.selectOperation.value;
 
-    // Validate insertion index
-    const indexError = validateIndex(index, state.currentSize,true);
+    if (operation === "push") {
+        if (!validateField(dom.valueInput, validateInteger)) {
+            return;
+        }
 
-    if (indexError) {
-      setInputError(dom.indexInput, indexError);
-      return;
+        if (state.currentSize >= state.size) {
+            alert("Stack overflow.");
+            return;
+        }
+
+        state.targetIndex = state.currentSize;
+        state.targetValue = Number(dom.valueInput.value);
+    }
+    else if (operation === "pop") {
+        if (state.currentSize === 0) {
+            alert("Stack underflow.");
+            return;
+        }
+
+        state.targetIndex = state.currentSize - 1;
+        state.targetValue = null;
+    }
+    else {
+        return;
     }
 
-    // Check available capacity
-    const capacityError = validateNotFull(state.size, state.currentSize);
+    state.operation = operation;
 
-    if (capacityError) {
-      alert(capacityError);
-      return;
-    }
-    
-  }
+    renderOperationInfo(
+        state.targetIndex,
+        state.targetValue,
+        operation
+    );
 
-  // DELETION
-  else if (operation === "dequeue") {
-    clearInputError(dom.valueInput);
-
-    // Check whether the sarray is empty
-    const emptyError = validateNotEmpty(state.currentSize);
-
-    if (emptyError) {
-      alert(emptyError);
-      return;
-    }
-
-    // Validate deletion index
-    const indexError = validateIndex(index, state.currentSize);
-
-    if (indexError) {
-      setInputError(dom.indexInput, indexError);
-      return;
-    }
-    
-  }
-
-  // Invalid or unsupported operation
-  else {
-    alert("Please select a valid operation.");
-    return;
-  }
-
-  // Update state only after successful validation
-  state.operation = operation;
-  if (operation === "enqueue") {
-    state.targetIndex = state.currentSize;
-  }
-  else {
-    state.targetIndex = 0;
-  }
-  
-  state.targetValue = value;
-
-  // Display operation information
-  renderOperationInfo(index, value, operation);
-
-  // Allow user to proceed with playback
-  showReadyMessage();
+    showReadyMessage();
 }
 async function handleAndselectOperation() {
   // Prevent overlapping animations
@@ -376,9 +331,12 @@ async function handleAndselectOperation() {
   setAnimationLock(true);
 
   try {
-    if (state.operation === "enqueue") {
-      await insertionAnimation();
-    }
+    if (state.operation === "push") {
+    await pushAnimation();
+}
+else if (state.operation === "pop") {
+    await popAnimation();
+}
     //  else if (state.operation === "dequeue") {
     //   await deletionAnimation();
     // }
@@ -393,7 +351,19 @@ async function handleAndselectOperation() {
     setAnimationLock(false);
   }
 }
+function updateTopPointer() {
+    const items = dom.sarrayTrack.querySelectorAll(".sarray-item");
+    const pointer = document.getElementById("top-pointer");
 
+    const topItem = items[state.currentSize - 1];
+
+    pointer.hidden = !topItem;
+
+    if (!topItem) return;
+
+    pointer.style.left =
+        `${topItem.offsetLeft + topItem.offsetWidth / 2}px`;
+}
 function handleRandomBtn() {
     if (state.isAnimating) return;
 
@@ -438,64 +408,39 @@ function cloneSpan(sourceSpan) {
 }
 
 //insertion animation
-async function insertionAnimation() {
-  const spans = document.querySelectorAll(".sarray-value span:not(.clone-span)");
-  const capacityError = validateNotFull(state.size, state.currentSize);
+async function pushAnimation() {
+    const spans = document.querySelectorAll(".sarray-value .value-span");
+    const targetSpan = spans[state.targetIndex];
 
-  if (capacityError) {
-    alert(capacityError);
-    return;
-  }
-  for (let i = state.currentSize; i > state.targetIndex; i--) {
-    const { last, secondLast } = lastAndSecondlastSpanInsertion(i);
-    moveArrow(i - 1, i);
-    highlightElement(i - 1, "active");
-    const clone = cloneSpan(secondLast);
-    clone.classList.remove("appearing-animation", "disappearing-animation");
-    secondLast.parentElement.appendChild(clone);
-    const record_last = last.parentElement.getBoundingClientRect();
-    const record_second = secondLast.parentElement.getBoundingClientRect();
-    const last_centerX = record_last.left + record_last.width / 2;
-    const last_centerY = record_last.top + record_last.height / 2;
-    const secondLast_centerX = record_second.left + record_second.width / 2;
-    const secondLast_centerY = record_second.top + record_second.height / 2;
-    const deltaX = last_centerX - secondLast_centerX;
-    const deltaY = last_centerY - secondLast_centerY;
-    clone.style.setProperty("--dx", `${deltaX}px`);
-    clone.style.setProperty("--dy", `${deltaY}px`);
-    clone.classList.add("number-animations");
-    last.classList.add("disappearing-animation");
-    await waitForAnimation(clone);
+    if (!targetSpan) return;
 
-last.textContent = secondLast.textContent;
+    state.sarray[state.targetIndex] = state.targetValue;
+    state.currentSize++;
 
-clone.classList.remove("number-animations");
-
-clone.style.removeProperty("--dx");
-clone.style.removeProperty("--dy");
-
-last.classList.remove("disappearing-animation");
-
-highlightRemove(i - 1);
-highlightElement(i, "success");
-
-clone.remove();
-  }
-  const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
-  vanishArrow();
-  const targetSpan = spans[state.targetIndex];
-  if (targetSpan) {
     targetSpan.textContent = state.targetValue;
-    targetSpan.classList.add("appearing-animation");
-    state.sarray.splice(state.targetIndex, 0, state.targetValue);
-    state.currentSize = state.sarray.length;
 
-    updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
     highlightElement(state.targetIndex, "success");
-    await waitForAnimation(targetSpan);
 
-targetSpan.classList.remove("appearing-animation");
-  }
+    updateTopPointer();
+    updateActiveSizeInfo();
+}
+function popAnimation() {
+    if (state.currentSize === 0) return;
+
+    highlightElement(state.targetIndex, "delete");
+
+    state.currentSize--;
+
+    updateTopPointer();
+    updateActiveSizeInfo();
+}
+function updateActiveSizeInfo() {
+    const info = dom.displayCard.querySelectorAll(".info-div span");
+
+    if (info[3]) {
+        info[3].textContent =
+            `The current active size: ${state.currentSize}`;
+    }
 }
 //deletion animation
 // async function deletionAnimation() {
