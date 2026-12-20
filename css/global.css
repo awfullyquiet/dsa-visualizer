@@ -109,6 +109,7 @@ main{
     min-height: 300px;
     display: flex;
     flex-direction: column;
+    flex: 1;
 }
 
 .btn{
@@ -147,6 +148,9 @@ color: var(--text-color);
     justify-content: center;
     align-items: center;
     flex-direction: column;
+}
+.complexity{
+    
 }
 
 .complexity-container{
