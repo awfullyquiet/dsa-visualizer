@@ -209,7 +209,7 @@
     }
 }
 .pointer-layer path.draw-arrow {
-    animation: drawPointer 0.6s ease-out forwards;
+    animation: drawPointer 1.5s ease-out forwards;
 }
 
 @keyframes drawPointer {
@@ -219,7 +219,7 @@
 }
 .moving-right
 {
-    animation:move-right 0.6s ease-out forwards;
+    animation:move-right 1.5s ease-out forwards;
 }
 @keyframes move-right
 {
@@ -227,9 +227,19 @@
         transform:translateX(var(--dx));
     }
 }
+.moving-left
+{
+    animation:move-left 1.5s ease-out forwards;
+}
+@keyframes move-left
+{
+    100%{
+        transform:translateX(var(--dx));
+    }
+}
 .moving-up
 {
-    animation:move-up 0.6s ease-out forwards;
+    animation:move-up 1.5s ease-out forwards;
 }
 @keyframes move-up
 {
