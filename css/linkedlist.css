@@ -195,6 +195,13 @@
 {
     animation: highlight 0.7s ease-out;
 }
+.node-wrapper:has(.head-label):has(.tail-label) .head-label {
+    left: 20%;
+}
+
+.node-wrapper:has(.head-label):has(.tail-label) .tail-label {
+    left: 80%;
+}
 @keyframes highlight {
     0% {
 
