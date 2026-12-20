@@ -148,9 +148,7 @@ color: var(--text-color);
     justify-content: center;
     align-items: center;
 }
-.complexity{
-    
-}
+
 
 .complexity-container{
     display: flex;

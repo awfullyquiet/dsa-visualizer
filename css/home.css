@@ -50,3 +50,31 @@
 .visualizer-card:hover {
     transform: translateY(-4px);
 }
+
+.hammer{
+    display: flex;
+    align-items: center;
+}
+.hammer .lucide{
+    width: 50%;
+    height: 50%;
+}
+.hammer .lucide:hover{
+    transform-origin: bottom;
+    animation: strike 600ms linear infinite;
+}
+
+.hammer h3{
+    text-align: center;
+}
+@keyframes strike {
+    0%{
+        transform: rotate(0deg);
+    }
+    50%{
+        transform: rotate(40deg);
+    }
+   100%{
+     transform: rotate(0deg);
+   }
+}
