@@ -85,7 +85,9 @@ function renderLinkedList(arr) {
     tailNodeLabel.classList.add('tail-label');
     tailNodeLabel.textContent = 'TAIL';
     const lastNode = document.querySelectorAll('.node-wrapper')[state.size - 1];
-    lastNode.appendChild(tailNodeLabel);
+    if (lastNode) {
+    lastNode.appendChild(tailNodeLabel); //fix null node visible after last deletion
+}
     const nullNode = document.createElement('div');
     nullNode.classList.add('null-node');
     nullNode.textContent = 'NULL';
@@ -149,6 +151,11 @@ function createNewNodeForInsertion() {
     {
         alert(`Position must be between 1 and ${state.size+1}`);
         return
+    }
+    //fix: can insert into null list
+    if (state.size === 0) {
+    commitInsertion();
+    return;
     }
     state.isAnimating= true;
     resetVisualStateInsertion();
@@ -449,11 +456,13 @@ function commitDeletion()
 function  createTempPointerForDeletion()
 {
     if (state.isAnimating) return;
-    if(state.targetPosition<1||state.targetPosition>state.size+1)
-    {
-        alert(`Position must be between 1 and ${state.size+1}`);
-        return
-    }
+    if (!Number.isInteger(state.targetPosition) ||
+    state.targetPosition < 1 ||
+    state.targetPosition > state.size) {
+
+    alert(`Position must be between 1 and ${state.size}`);
+    return;
+}
     state.isAnimating= true;
     resetVisualStateInsertion();
     const existingListNodes = document.querySelectorAll('.node-wrapper');

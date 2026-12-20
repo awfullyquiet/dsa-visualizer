@@ -9,8 +9,9 @@ const operationMenu = document.getElementById("operation-menu");
 function toggleInputs() {
     const operation = operationMenu.value;
 
-    const hideValue = operation.startsWith("deletion-end")||operation.startsWith("deletion-beginning")||operation.endsWith("-middle");
-
+const hideValue =
+    operation.startsWith("deletion") ||
+    operation.startsWith("dequeue");
     const hideIndex = operation.endsWith("-beginning") ||
                       operation.endsWith("-end");
 
