@@ -22,7 +22,7 @@
 .node-next{
     width: 30px;
     background-color: var(--secondary-com);
-        display:flex;
+     display:flex;
     justify-content: center;
     align-items: center;
 }
@@ -48,7 +48,8 @@
     font-weight: 600;
     flex-shrink: 0;
     align-self: center;
-    transform: translateY(-12px);
+    margin-bottom:24px;
+   
 }
 .node-index{
     text-align: center;
@@ -64,10 +65,15 @@
 .linkedlist-container{
     display: flex;
     overflow-x:auto;
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
     width: 100%;
-    justify-content:safe center;
-    align-self:center;
-flex:1;
+    justify-content:flex-start;
+    align-items:flex-start;
+    flex:1;
+    padding-left:20px;
+
+      
 }
 
 .linkedlist-track{
@@ -76,8 +82,10 @@ flex:1;
     width: max-content;
     gap: 20px;
     padding-top:60px;
+    padding-bottom: 80px;
     flex-shrink:0;
     align-items:center;
+   
 }
 
 .pointer-layer{
@@ -88,6 +96,7 @@ flex:1;
     height: 100%;
     pointer-events: none;
     color: var(--text-color);
+    overflow: visible;
 }
 
 .node-wrapper {
@@ -175,4 +184,103 @@ flex:1;
 .pointer-layer path.delete {
     stroke: #DC2626;
     stroke-width: 3;
+}
+.new-node
+{
+    position:absolute;
+    z-index:2;
+    animation-name: appearing;
+}
+.list-node.active
+{
+    animation: highlight 0.7s ease-out;
+}
+.node-wrapper:has(.head-label):has(.tail-label) .head-label {
+    left: 20%;
+}
+
+.node-wrapper:has(.head-label):has(.tail-label) .tail-label {
+    left: 80%;
+}
+@keyframes highlight {
+    0% {
+
+        box-shadow: 0 0 0 0 transparent;
+        transform: scale(0.9);
+    
+    }
+    100% {
+        
+       box-shadow: 0 0 10px 3px gold;
+       transform: scale(1);
+    }
+}
+.pointer-layer path.draw-arrow {
+    animation: drawPointer 1.5s ease-out forwards;
+}
+
+@keyframes drawPointer {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+.moving-right
+{
+    animation:move-right 1.5s ease-out forwards;
+}
+@keyframes move-right
+{
+    100%{
+        transform:translateX(var(--dx));
+    }
+}
+.moving-left
+{
+    animation:move-left 1.5s ease-out forwards;
+}
+@keyframes move-left
+{
+    100%{
+        transform:translateX(var(--dx));
+    }
+}
+.moving-up
+{
+    animation:move-up 1.5s ease-out forwards;
+}
+@keyframes move-up
+{
+    100%{
+        transform:translateY(var(--dy));
+    }
+}
+.appearing-animation
+{
+    animation : appearing 1.5s ease-out forwards;
+}
+@keyframes appearing
+{
+    0%
+    {
+        opacity: 0;
+    }
+    100%
+    {
+        opacity: 1;
+    }
+}
+.disappearing-animation
+{
+    animation : disappearing 1.5s ease-out forwards;
+}
+@keyframes disappearing
+{
+    0%
+    {
+        opacity: 1;
+    }
+    100%
+    {
+        opacity: 0;
+    }
 }

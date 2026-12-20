@@ -49,13 +49,6 @@
         <div class="control-panel" style="grid-area: box1">
           <section class="linkedlist-config card">
             <h2>Linked List Configuration</h2>
-            <label for="data-size">Linked List size</label>
-            <input
-              type="number"
-              name="data-size"
-              id="data-size"
-              class="form-control"
-            />
             
             <label for="input-values">Custom Linked List</label>
 
@@ -63,7 +56,7 @@
               type="text"
               class="form-control"
               id="input-values"
-              value="10,20,30,40,50"
+              
             />
             <span id="errorMsg" style="color: red; font-size: 0.9em"></span>
             <button class="apply-linkedlist btn">Apply linked list</button>
@@ -80,7 +73,8 @@
               <option value="insertion-beginning">Insertion at the beginning</option>
               <option value="deletion-end">Deletion at the end</option>
               <option value="deletion-beginning">Deletion at the beginning</option>
-              <option value="insertion-position">Insertion at any position</option>
+              <option value="deletion-middle">Deletion at the middle</option>
+              <option value="insertion-at-any">Insertion at any position</option>
             </select>
             <label for="index-input">Enter position</label>
             <input
@@ -89,6 +83,7 @@
               id="index-input"
               class="form-control"
             />
+            <span id="index-input-error"></span>
             <label for="value-input">Enter value</label>
             <input
               type="number"
@@ -96,7 +91,7 @@
               id="value-input"
               class="form-control"
             />
-
+            <span id="value-input-error"></span>
             <button class="btn">Execute</button>
           </section>
         </div>
@@ -119,42 +114,10 @@
                     </marker>
                   </defs>
                 </svg>
-
-                <div class="node-wrapper">
-                  <div class="head-label">HEAD</div>
-
-                  <div class="list-node">
-                    <div class="node-data">10</div>
-                    <div class="node-next">●</div>
-                  </div>
-
-                  <div class="node-index">node 0</div>
-                </div>
-                <div class="node-wrapper">
-
-                  <div class="list-node">
-                    <div class="node-data">20</div>
-                    <div class="node-next">●</div>
-                  </div>
-
-                  <div class="node-index">node 1</div>
-                </div>
-
-                <div class="node-wrapper">
-                  <div class="tail-label">TAIL</div>
-
-                  <div class="list-node">
-                    <div class="node-data">20</div>
-                    <div class="node-next">●</div>
-                  </div>
-
-                  <div class="node-index">node 1</div>
-                </div>
-
-                <div class="null-node">NULL</div>
-              </div>
+            </div>
             </div>
           </section>
+          <div class="information-div"></div>
           <div class="playback card">
             <button class="play-btn" id="play-button">▶</button>
           </div>
