@@ -8,6 +8,8 @@ const state = {
   applyButton: false,
   currentSize: 0,
   isAnimating: false,
+  front: -1,
+  rear: -1,
 };
 // object to store all the dom references ,inputs and buttons
 const dom = {
@@ -267,7 +269,9 @@ function handleApplyArray() {
 
     resetOperation();
 
-    state.qarray = validArray;
+  state.qarray = validArray;
+  state.front = 0;
+state.rear = state.qarray.length - 1;
     renderArray(state.qarray);
 }
 function handleMessages() {
@@ -408,7 +412,9 @@ function handleRandomBtn() {
     clearInputError(dom.sizeInput);
     clearInputError(dom.valuesInput);
 
-    renderArray(state.qarray);
+  renderArray(state.qarray);
+  state.front = 0;
+  state.rear = state.qarray.length - 1;
 }
 //get last and second last span to animate
 function lastAndSecondlastSpanInsertion(currentIndex) {
