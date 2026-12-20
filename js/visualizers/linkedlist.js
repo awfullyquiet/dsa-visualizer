@@ -124,16 +124,6 @@ function showReadyMessage() {
 
 function createNewNodeForInsertion() {
   if (state.isAnimating) return;
-  state.operation = document.getElementById("operation-menu").value;
-  if (state.operation !== "insertion-at-any") {
-    if (state.operation == "insertion-end") {
-      state.targetPosition = state.size + 1;
-    }
-    if (state.operation == "insertion-beginning") {
-      state.targetPosition = 1;
-    }
-  }
-
   if (state.targetPosition < 1 || state.targetPosition > state.size + 1) {
     alert(`Position must be between 1 and ${state.size + 1}`);
     return;
@@ -220,6 +210,21 @@ function resetVisualStateInsertion() {
   }
 }
 
+function handleRandom() {
+    if (state.isAnimating) return;
+
+    const size = Math.floor(Math.random() * 3) + 3;
+    const values = [];
+
+    for (let i = 0; i < size; i++) {
+        const value = Math.floor(Math.random() * 100) + 1;
+        values.push(value);
+    }
+
+    dom.valuesInput.value = values.join(",");
+
+    handleApply();
+}
 //operations
 //insertion
 async function insertion() {
@@ -941,3 +946,4 @@ function handlePlay() {
 dom.applyBtn.addEventListener("click", handleApply);
 dom.playBtn.addEventListener("click", handlePlay);
 dom.executeBtn.addEventListener("click", handleExecute);
+dom.randomBtn.addEventListener("click", handleRandom);
