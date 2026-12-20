@@ -443,10 +443,12 @@ function commitDeletion()
     state.array.splice(state.targetPosition-1,1);
     state.size=state.array.length;
     renderLinkedList(state.array);
+    state.isAnimating = false;
 }
 //deletion
 function  createTempPointerForDeletion()
 {
+    if (state.isAnimating) return;
     if(state.targetPosition<1||state.targetPosition>state.size+1)
     {
         alert(`Position must be between 1 and ${state.size+1}`);
@@ -789,6 +791,7 @@ function removePointer(index) {
 }
 //event handler
 function handleApply() {
+    if (state.isAnimating) return;
     state.applyButton = true;
     const validLinkedList = parsedLinkedListInputs();
     if (!validLinkedList) return;
@@ -797,6 +800,7 @@ function handleApply() {
 }
 
 function handleExecute() {
+    if (state.isAnimating) return;
     if (state.applyButton === false) {
         alert("Click apply linked list first.");
         return;
