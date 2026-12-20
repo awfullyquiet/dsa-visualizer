@@ -18,7 +18,7 @@ const dom = {
     LinkedListTrack: document.querySelector('.linkedlist-track'),
     playBackDiv: document.querySelector('.playback'),
     //inputs
-    sizeInput: document.getElementById('data-size'),
+    
     valuesInput: document.getElementById('input-values'),
     positionInput: document.getElementById('index-input'),
     valueInput: document.getElementById('value-input'),
@@ -32,20 +32,13 @@ const dom = {
 
 //validating and parsing the input
 function parsedLinkedListInputs() {
-    const size = parseInt(dom.sizeInput.value, 10);
-    const rawValues = dom.valuesInput.value;
-    if (!rawValues) {
-        alert("Please enter the elements.");
+    if (!validateField(dom.valuesInput, validateValues)) {
         return null;
     }
-    if (isNaN(size) || size > 10 || size < 1) {
-        alert("size must be between 1 to 10.");
-        return null;
-    }
-    state.size = size;
-    //parsing 
-    const parsedInputs = rawValues.split(',').map(values => parseInt(values, 10));
-    return parsedInputs;
+
+    return dom.valuesInput.value
+        .split(",")
+        .map(value => Number(value.trim()));
 }
 
 //dom manipulation functions
@@ -801,11 +794,17 @@ function removePointer(index) {
 //event handler
 function handleApply() {
     if (state.isAnimating) return;
-    state.applyButton = true;
+
     const validLinkedList = parsedLinkedListInputs();
+
     if (!validLinkedList) return;
+
     state.array = validLinkedList;
+    state.size = state.array.length;
+    state.applyButton = true;
+
     renderLinkedList(state.array);
+    resetOperation();
 }
 
 function handleExecute() {
