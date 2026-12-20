@@ -106,7 +106,9 @@ function renderOperationInfo() {
     const infoPos= document.createElement('p');
     infoPos.textContent=`The target Position is: ${state.targetPosition}`;
     infoDiv.appendChild(infoPos);
-    if(state.operation!==`Deletion at the beginning`)
+    if(state.operation!==`Deletion at the beginning`&& state.operation!==`Deletion at the middle`
+        && state.operation!==`Deletion at the end`
+    )
     {
         const infoValue=document.createElement('p');
         infoValue.textContent=`The target value is: ${state.targetValue}`;
@@ -149,7 +151,7 @@ function createNewNodeForInsertion() {
         return
     }
     state.isAnimating= true;
-    resetVisualState();
+    resetVisualStateInsertion();
 
     const existingNodes = document.querySelectorAll('.node-wrapper');
     const nullNode = document.querySelector('.null-node');
@@ -197,7 +199,7 @@ function clearAllPointers() {
     }
 }
 
-function resetVisualState() {
+function resetVisualStateInsertion() {
     // Remove any existing new-node
     const oldNewNode = document.querySelector(".new-node");
     if (oldNewNode) oldNewNode.remove();
@@ -392,7 +394,7 @@ function animationPointerUp(newNodeWrapper,newNode) {
         setTimeout(()=>
         {
             commitInsertion();
-        },1000);
+        },1500);
 
     }, { once: true });
 
@@ -422,7 +424,7 @@ function updateNodes()
     
     
 }
-//function to keep the changes in the linked list
+//function to keep the changes in the linked list deletion
 function commitInsertion()
 {
     state.array.splice(state.targetPosition-1,0,state.targetValue);
@@ -431,6 +433,16 @@ function commitInsertion()
     if(oldNewNode) oldNewNode.remove();
     renderLinkedList(state.array);
     state.isAnimating = false;
+}
+//fuction to keep the changes in the linked list after deletion
+function commitDeletion()
+{   
+    const existingNode = document.querySelectorAll('.node-wrapper');
+    const targetNode = existingNode[state.targetPosition-1];
+    targetNode.remove();
+    state.array.splice(state.targetPosition-1,1);
+    state.size=state.array.length;
+    renderLinkedList(state.array);
 }
 //deletion
 function  createTempPointerForDeletion()
@@ -441,15 +453,16 @@ function  createTempPointerForDeletion()
         return
     }
     state.isAnimating= true;
-    resetVisualState();
+    resetVisualStateInsertion();
     const existingListNodes = document.querySelectorAll('.node-wrapper');
-    const forBeginningDeletion = existingListNodes[1];
-  
-    if(state.operation==`Deletion at the beginning`)
+    const nullNode = document.querySelector('.null-node');
+    const tempPointer = document.createElement('div');
+    tempPointer.classList.add('node-wrapper','new-node');
+    if(state.operation==`Deletion at the beginning`||state.operation==`Deletion at the middle`||
+        state.operation==`Deletion at the end`
+    )
     {   
-       
-        const tempPointer = document.createElement('div');
-        tempPointer.classList.add('node-wrapper','new-node');
+        const forBeginningDeletion = existingListNodes[state.targetPosition];
         const listNode = document.createElement('div');
         listNode.classList.add('list-node');
         const nodeData = document.createElement('div');
@@ -462,34 +475,34 @@ function  createTempPointerForDeletion()
         tempPointer.append(listNode)
         dom.LinkedListTrack.appendChild(tempPointer);
         const containerRect = dom.LinkedListTrack.getBoundingClientRect();
-        const secondNodeRect = forBeginningDeletion.getBoundingClientRect();
+        const secondNodeRect = state.targetPosition>state.size-1?nullNode.getBoundingClientRect()
+        :forBeginningDeletion.getBoundingClientRect();
+        
         const leftPos = secondNodeRect.left - containerRect.left;
-        const topPos = (secondNodeRect.top - containerRect.top)+secondNodeRect.height+10;
+        const topPos = state.targetPosition>state.size-1?(secondNodeRect.top - containerRect.top)+secondNodeRect.height+50:
+        (secondNodeRect.top - containerRect.top)+secondNodeRect.height+10;
         tempPointer.style.left=`${leftPos}px`;
         tempPointer.style.top=`${topPos}px`;
-        
+        connectTempArrow();
     }
-    connectTempArrow();
-   
 }
 //fucntion to create temp pointer arrow
 async function connectTempArrow()
 {   
     const existingNode = document.querySelectorAll('.node-wrapper:not(.new-node)');
-    const firstNode = existingNode[0];
-    const secondNode = existingNode[1];
+    const firstNode = existingNode[state.targetPosition-1];
     const tempNode = document.querySelector('.new-node');
     const pointerLayer=document.querySelector('.pointer-layer');
     const tempNodeRect = tempNode.getBoundingClientRect();
     const svgRect = pointerLayer.getBoundingClientRect();
     const firstNodeRect = firstNode.getBoundingClientRect();
-    const secondNodeRect = secondNode.getBoundingClientRect();
+
+       
     const startX = tempNodeRect.left - svgRect.left;
     const startY =tempNodeRect.top+tempNodeRect.height/2-svgRect.top;
     
-    const gapY = tempNodeRect.top +tempNodeRect.height/2 - secondNodeRect.bottom;
     const firstEndX = firstNodeRect.left+firstNodeRect.width/2-svgRect.left;
-    const firstEndY = (firstNodeRect.bottom-svgRect.top)+gapY;
+    const firstEndY = startY;
     const secondEndY = firstNodeRect.bottom-svgRect.top;
     
     
@@ -515,32 +528,177 @@ async function connectTempArrow()
     // connect
     pointer.setAttribute("d", `M ${startX} ${startY} L ${firstEndX} ${firstEndY} L ${firstEndX} ${secondEndY}  `);
     await animatePointer('temp','active');
-    atBeginningDeletion();
+    if(state.operation===`Deletion at the beginning`||state.targetPosition===1)
+    {
+        atBeginningDeletion();
+    }
+    if(state.operation===`Deletion at the middle`||state.operation===`Deletion at the end`)
+    {
+        atTheMiddleDeletion();
+    }
 }
-function atBeginningDeletion()
+//function deletion at the middle
+async function atTheMiddleDeletion()
+{   
+    const existingNodes = document.querySelectorAll('.node-wrapper');
+    const nullNode = document.querySelector('.null-node');
+    const targetNextNode=state.targetPosition>state.size-1?nullNode:
+    existingNodes[state.targetPosition];
+    const prevPointer = document.getElementById(`pointer-${state.targetPosition-2}`);
+    if(!prevPointer||!targetNextNode) return;
+    updateCurvePath(prevPointer,targetNextNode);
+    const index = state.targetPosition-2;
+    await animatePointer(index,'active');
+    await deletionNode(existingNodes);
+    animateMovingLeft();
+    updatePrevArrow(prevPointer,targetNextNode);
+
+}
+function updateCurvePath(prevPointer,targetNextNode)
+{
+    const d = prevPointer.getAttribute('d');
+    const match = d.match(/M\s*([-\d.]+)\s+([-\d.]+)/);
+    if(!match) return;
+        const startX = parseFloat(match[1]);
+        const startY = parseFloat(match[2]);
+
+        const trackRect = dom.LinkedListTrack.getBoundingClientRect();
+        const targetNodeRect = targetNextNode.getBoundingClientRect();
+
+        const endX = targetNodeRect.left - trackRect.left;
+        const endY = targetNodeRect.top - trackRect.top-4;
+
+        const controlX =(startX + endX)/2;
+        const controlY = Math.min(startY,endY)-65;
+
+        prevPointer.setAttribute('d',`M ${startX} ${startY} Q ${controlX} ${controlY} ${endX} ${endY}`);
+}
+//function to keep updating the next arrow
+function updatePrevArrow(prevPointer,targetNextNode)
+{   
+    let tracking = true;
+    targetNextNode.addEventListener("animationend", () => {
+        tracking = false;
+        updateCurvePath(prevPointer,targetNextNode);
+       
+    }, { once: true });
+
+    function frame() {
+        updateCurvePath(prevPointer,targetNextNode);
+        if (tracking) {
+            requestAnimationFrame(frame);
+        }
+    }
+
+    requestAnimationFrame(frame);
+}
+    
+//fucnction to delete the target Node in deletion in the middle
+ function deletionNode(existingNodes)
+{   
+    const targetNode = existingNodes[state.targetPosition-1];
+    const tempPointer = document.getElementById('pointer-temp');
+    const tempNode = document.querySelector('.new-node');
+    const targetNextPointer = document.getElementById(`pointer-${state.targetPosition-1}`);
+    if(state.operation===`Deletion at the end`)
+    {
+    const tailLabel = document.querySelector('.tail-label');
+    const existingNodes = document.querySelectorAll('.node-wrapper,.new-node');
+    const secondNode = existingNodes[state.size-2];
+    const tailLabelRect = tailLabel.getBoundingClientRect();
+    const secondNodeRect = secondNode.getBoundingClientRect();
+    const shiftLabelDistance = secondNodeRect.left - tailLabelRect.left;
+    tailLabel.style.setProperty('--dx',`${shiftLabelDistance}px`);
+    tailLabel.classList.add('moving-left');
+    return new Promise((resolve)=>
+    {
+       tailLabel.addEventListener('animationend',()=>
+    {  
+        tailLabel.classList.remove('moving-left');
+        secondNode.prepend(tailLabel);
+        targetNode.classList.add('disappearing-animation');
+        tempPointer.classList.add('disappearing-animation');
+        tempNode.classList.add('disappearing-animation');
+        targetNextPointer.classList.add('disappearing-animation');
+        resolve();
+    },{once:true})
+    });
+}
+   
+   targetNode.classList.add('disappearing-animation');
+   tempPointer.classList.add('disappearing-animation');
+   tempNode.classList.add('disappearing-animation');
+   targetNextPointer.classList.add('disappearing-animation');
+
+   return new Promise((resolve)=>
+{
+    targetNode.addEventListener('animationend',()=>
+    {
+        resolve();
+    },{once:true});
+})
+}
+//fucntion deletion at the beginning
+async function atBeginningDeletion()
 {   
   
     const headLabel = document.querySelector('.head-label');
-    const pointerTemp = document.getElementById('pointer-temp')
+    const pointerTemp = document.getElementById('pointer-temp');
+    const firstNodePointer=document.getElementById('pointer-0');
     const existingNodes = document.querySelectorAll('.node-wrapper,.new-node');
-    const secondNode = existingNodes[1];
+    const secondNode = existingNodes[state.targetPosition];
     const headLabelRect = headLabel.getBoundingClientRect();
     const secondNodeRect = secondNode.getBoundingClientRect();
     const shiftHeadDistance = secondNodeRect.left - headLabelRect.left;
     headLabel.style.setProperty('--dx',`${shiftHeadDistance}px`);
     headLabel.classList.add('moving-right');
-    headLabel.style.left = `${shiftHeadDistance}`
-    const firstNode = existingNodes[0];
+    const firstNode = existingNodes[state.targetPosition-1];
     const tempPointerNode = existingNodes[existingNodes.length-1]
   
-    console.log(existingNodes);
-
-    firstNode.classList.add('disappearing-animation');
-    tempPointerNode.classList.add('disappearing-animation');
-    pointerTemp.classList.add('disappearing-animation')
-
-
+    await new Promise((resolve)=>
+    {
+       headLabel.addEventListener('animationend',()=>
+    {   
+        headLabel.classList.remove('moving-right');
+        secondNode.prepend(headLabel);
+        firstNodePointer.classList.add('disappearing-animation');
+        firstNode.classList.add('disappearing-animation');
+        tempPointerNode.classList.add('disappearing-animation');
+        pointerTemp.classList.add('disappearing-animation');
+        firstNodePointer.remove();
+        resolve();
+    },{once:true})
+    });
+    animateMovingLeft();
+    
 }
+//fucntion to shift element  to left for deletion
+function animateMovingLeft()
+{
+    const item = document.querySelectorAll(".node-wrapper:not(.new-node), .null-node");
+    const lastNode = item[item.length - 1];
+    const secondLastNode = item[item.length - 2];
+    const firstRect = secondLastNode.getBoundingClientRect();
+    const secondRect = lastNode.getBoundingClientRect();
+    state.shiftDistance = -(secondRect.left - firstRect.left);
+    for (let i = state.targetPosition; i <=item.length-1; i++) {
+        item[i].style.setProperty('--dx', `${state.shiftDistance}px`);
+        item[i].classList.add('moving-left');
+    }
+     for (let i = state.targetPosition; i <item.length-1; i++) {
+        const pointer = document.getElementById(`pointer-${i}`);
+        pointer.style.setProperty('--dx', `${state.shiftDistance}px`);
+        pointer.classList.add('moving-left');
+    }
+    lastNode.addEventListener('animationend',()=>
+    {
+       setTimeout(()=>
+    {
+        commitDeletion()
+    },1500);
+    })
+}
+
 //nodes connect garney function
 function connectNodes(fromIndex, toIndex, pointToBottom = false) {
     const nodes = document.querySelectorAll(".list-node, .null-node");
@@ -670,8 +828,18 @@ function handleExecute() {
         state.operation=`Deletion at the beginning`;
         renderOperationInfo();
     }
+    if(state.operation===`deletion-middle`)
+    {
+        state.operation=`Deletion at the middle`;
+        renderOperationInfo();
+    }
+   if(state.operation===`deletion-end`)
+   {
+        state.operation=`Deletion at the end`;
+        state.targetPosition=state.size;
+        renderOperationInfo();
+   }
 }
-
 function handlePlay()
 {
     if(state.operation==`Insertion at the beginning`||state.operation
@@ -679,7 +847,9 @@ function handlePlay()
     {
         createNewNodeForInsertion();
     }
-    if(state.operation==`Deletion at the beginning`)
+    if(state.operation===`Deletion at the beginning`||state.operation===`Deletion at the middle`
+        ||state.operation===`Deletion at the end`
+    )
     {
         createTempPointerForDeletion();
     }
