@@ -158,6 +158,7 @@ function renderArray(arr) {
     dom.qarrayTrack.appendChild(item);
   }
   state.applyButton = true;
+  updateQueuePointers();
 }
 //function to generate random inputs for qarray and size
 function randomInput() {
@@ -259,6 +260,31 @@ function resetOperation() {
 
     vanishArrow();
 }
+function updateQueuePointers() {
+    const items = document.querySelectorAll(".qarray-item");
+
+    const frontPointer = document.getElementById("front-pointer");
+    const rearPointer = document.getElementById("rear-pointer");
+
+    frontPointer.hidden = state.front === -1;
+    rearPointer.hidden = state.rear === -1;
+
+    if (state.front === -1) return;
+
+    const frontItem = items[state.front];
+    const rearItem = items[state.rear];
+
+    let frontX = frontItem.offsetLeft + frontItem.offsetWidth / 2;
+    let rearX = rearItem.offsetLeft + rearItem.offsetWidth / 2;
+
+    if (state.front === state.rear) {
+        frontX -= 20;
+        rearX += 20;
+    }
+
+    frontPointer.style.left = `${frontX}px`;
+    rearPointer.style.left = `${rearX}px`;
+}
 //event handlers
 function handleApplyArray() {
     if (state.isAnimating) return;
@@ -270,105 +296,58 @@ function handleApplyArray() {
     resetOperation();
 
   state.qarray = validArray;
+  
+  renderArray(state.qarray);
   state.front = 0;
 state.rear = state.qarray.length - 1;
-    renderArray(state.qarray);
 }
 function handleMessages() {
-  if (state.isAnimating) return;
-  // Reset any previously prepared operation
-  state.operation = "";
-  dom.playBackDiv.querySelector(".ready-msg")?.remove();
-  dom.displayCard.querySelector(".info-div")?.remove();
+    if (state.isAnimating) return;
 
-  // Check whether an qarray has been applied
-  if (!state.applyButton) {
-    alert("Click apply qarray first.");
-    return;
-  }
+    resetOperation();
 
-  const operation = dom.selectOperation.value;
-
-  // Validate index format
-  if (!validateField(dom.indexInput, validateIndexFormat)) {
-    return;
-  }
-
-  const index = Number(dom.indexInput.value);
-
-  let value = null;
-
-  // INSERTION
-  if (operation === "enqueue") {
-    // Validate insertion value
-    if (!validateField(dom.valueInput, validateInteger)) {
-      return;
+    if (!state.applyButton) {
+        alert("Apply queue first.");
+        return;
     }
 
-    value = Number(dom.valueInput.value);
+    const operation = dom.selectOperation.value;
 
-    // Validate insertion index
-    const indexError = validateIndex(index, state.currentSize,true);
+    if (operation === "enqueue") {
+        if (!validateField(dom.valueInput, validateInteger)) {
+            return;
+        }
 
-    if (indexError) {
-      setInputError(dom.indexInput, indexError);
-      return;
+        if (state.rear >= state.size - 1) {
+            alert("Queue overflow.");
+            return;
+        }
+
+        state.targetIndex = state.rear + 1;
+        state.targetValue = Number(dom.valueInput.value);
+    }
+    else if (operation === "dequeue") {
+        if (state.currentSize === 0) {
+            alert("Queue underflow.");
+            return;
+        }
+
+        state.targetIndex = state.front;
+        state.targetValue = null;
+    }
+    else {
+        return;
     }
 
-    // Check available capacity
-    const capacityError = validateNotFull(state.size, state.currentSize);
+    state.operation = operation;
 
-    if (capacityError) {
-      alert(capacityError);
-      return;
-    }
-    
-  }
+    renderOperationInfo(
+        state.targetIndex,
+        state.targetValue,
+        operation
+    );
 
-  // DELETION
-  else if (operation === "dequeue") {
-    clearInputError(dom.valueInput);
-
-    // Check whether the qarray is empty
-    const emptyError = validateNotEmpty(state.currentSize);
-
-    if (emptyError) {
-      alert(emptyError);
-      return;
-    }
-
-    // Validate deletion index
-    const indexError = validateIndex(index, state.currentSize);
-
-    if (indexError) {
-      setInputError(dom.indexInput, indexError);
-      return;
-    }
-    
-  }
-
-  // Invalid or unsupported operation
-  else {
-    alert("Please select a valid operation.");
-    return;
-  }
-
-  // Update state only after successful validation
-  state.operation = operation;
-  if (operation === "enqueue") {
-    state.targetIndex = state.currentSize;
-  }
-  else {
-    state.targetIndex = 0;
-  }
-  
-  state.targetValue = value;
-
-  // Display operation information
-  renderOperationInfo(index, value, operation);
-
-  // Allow user to proceed with playback
-  showReadyMessage();
+    showReadyMessage();
 }
 async function handleAndselectOperation() {
   // Prevent overlapping animations
@@ -383,9 +362,9 @@ async function handleAndselectOperation() {
     if (state.operation === "enqueue") {
       await insertionAnimation();
     }
-    //  else if (state.operation === "dequeue") {
-    //   await deletionAnimation();
-    // }
+     else if (state.operation === "dequeue") {
+      await deletionAnimation();
+    }
   } catch (error) {
     console.error("Animation failed:", error);
   } finally {
@@ -406,15 +385,17 @@ function handleRandomBtn() {
     state.qarray = randomInput();
     state.currentSize = state.qarray.length;
 
+    // Initialize pointers BEFORE rendering
+    state.front = 0;
+    state.rear = state.qarray.length - 1;
+
     dom.sizeInput.value = state.size;
     dom.valuesInput.value = state.qarray.join(",");
 
     clearInputError(dom.sizeInput);
     clearInputError(dom.valuesInput);
 
-  renderArray(state.qarray);
-  state.front = 0;
-  state.rear = state.qarray.length - 1;
+    renderArray(state.qarray);
 }
 //get last and second last span to animate
 function lastAndSecondlastSpanInsertion(currentIndex) {
@@ -445,63 +426,58 @@ function cloneSpan(sourceSpan) {
 
 //insertion animation
 async function insertionAnimation() {
-  const spans = document.querySelectorAll(".qarray-value span:not(.clone-span)");
-  const capacityError = validateNotFull(state.size, state.currentSize);
+    const spans = document.querySelectorAll(".qarray-value .value-span");
 
-  if (capacityError) {
-    alert(capacityError);
-    return;
-  }
-  for (let i = state.currentSize; i > state.targetIndex; i--) {
-    const { last, secondLast } = lastAndSecondlastSpanInsertion(i);
-    moveArrow(i - 1, i);
-    highlightElement(i - 1, "active");
-    const clone = cloneSpan(secondLast);
-    clone.classList.remove("appearing-animation", "disappearing-animation");
-    secondLast.parentElement.appendChild(clone);
-    const record_last = last.parentElement.getBoundingClientRect();
-    const record_second = secondLast.parentElement.getBoundingClientRect();
-    const last_centerX = record_last.left + record_last.width / 2;
-    const last_centerY = record_last.top + record_last.height / 2;
-    const secondLast_centerX = record_second.left + record_second.width / 2;
-    const secondLast_centerY = record_second.top + record_second.height / 2;
-    const deltaX = last_centerX - secondLast_centerX;
-    const deltaY = last_centerY - secondLast_centerY;
-    clone.style.setProperty("--dx", `${deltaX}px`);
-    clone.style.setProperty("--dy", `${deltaY}px`);
-    clone.classList.add("number-animations");
-    last.classList.add("disappearing-animation");
-    await waitForAnimation(clone);
+    const targetSpan = spans[state.targetIndex];
 
-last.textContent = secondLast.textContent;
+    if (!targetSpan) return;
 
-clone.classList.remove("number-animations");
+    state.rear = state.targetIndex;
 
-clone.style.removeProperty("--dx");
-clone.style.removeProperty("--dy");
+    if (state.currentSize === 0) {
+        state.front = state.rear;
+    }
 
-last.classList.remove("disappearing-animation");
+    state.qarray[state.rear] = state.targetValue;
+    state.currentSize++;
 
-highlightRemove(i - 1);
-highlightElement(i, "success");
-
-clone.remove();
-  }
-  const updateSpanSize = dom.displayCard.querySelectorAll(".info-div span");
-  vanishArrow();
-  const targetSpan = spans[state.targetIndex];
-  if (targetSpan) {
     targetSpan.textContent = state.targetValue;
-    targetSpan.classList.add("appearing-animation");
-    state.qarray.splice(state.targetIndex, 0, state.targetValue);
-    state.currentSize = state.qarray.length;
 
-    updateSpanSize[3].textContent = `The current active size: ${state.currentSize}`;
-    highlightElement(state.targetIndex, "success");
-    await waitForAnimation(targetSpan);
+    highlightElement(state.rear, "success");
 
-targetSpan.classList.remove("appearing-animation");
-  }
+    updateQueuePointers();
+
+    const info = dom.displayCard.querySelectorAll(".info-div span");
+
+    if (info[3]) {
+        info[3].textContent =
+            `The current active size: ${state.currentSize}`;
+    }
+}
+function deletionAnimation() {
+    if (state.currentSize === 0) {
+        alert("Queue underflow.");
+        return;
+    }
+
+    highlightElement(state.front, "delete");
+
+    state.front++;
+    state.currentSize--;
+
+    if (state.currentSize === 0) {
+        state.front = -1;
+        state.rear = -1;
+    }
+
+    updateQueuePointers();
+
+    const info = dom.displayCard.querySelectorAll(".info-div span");
+
+    if (info[3]) {
+        info[3].textContent =
+            `The current active size: ${state.currentSize}`;
+    }
 }
 //deletion animation
 // async function deletionAnimation() {
