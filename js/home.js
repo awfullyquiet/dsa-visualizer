@@ -249,86 +249,90 @@ requestAnimationFrame(animate);
 
 // Carousel section
 carousels.forEach((section) => {
-    const grid = section.querySelector(".visualizer-grid");
-    const prevBtn = section.querySelector(".prev-btn");
-    const nextBtn = section.querySelector(".next-btn");
-    const card = section.querySelector(".visualizer-card");
-    const indicators = section.querySelector(".carousel-indicators");
+  const grid = section.querySelector(".visualizer-grid");
+  const prevBtn = section.querySelector(".prev-btn");
+  const nextBtn = section.querySelector(".next-btn");
+  const card = section.querySelector(".visualizer-card");
+  const indicators = section.querySelector(".carousel-indicators");
 
-    function getScrollDistance() {
-        const cardWidth = card.getBoundingClientRect().width;
-        const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+  // Skip if any required element is missing
+  if (!grid || !prevBtn || !nextBtn || !card || !indicators) return;
 
-        return cardWidth + gap;
+  function getScrollDistance() {
+    const cardWidth = card.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+    return cardWidth + gap;
+  }
+
+  function updateButtons() {
+    prevBtn.disabled = grid.scrollLeft <= 0;
+    nextBtn.disabled =
+      grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+  }
+
+  function createIndicators() {
+    indicators.innerHTML = "";
+
+    const distance = getScrollDistance();
+    if (distance <= 0) return;
+
+    const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+    const count = Math.ceil(maxScroll / distance) + 1;
+
+    for (let i = 0; i < count; i++) {
+      const indicator = document.createElement("span");
+      indicator.classList.add("indicator");
+      indicators.appendChild(indicator);
     }
+  }
 
-    function updateButtons() {
-        prevBtn.disabled = grid.scrollLeft <= 0;
-
-        nextBtn.disabled =
-            grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
-    }
-
-    function createIndicators() {
-        indicators.innerHTML = "";
-
-        const maxScroll = grid.scrollWidth - grid.clientWidth;
-        const count = Math.ceil(maxScroll / getScrollDistance()) + 1;
-
-        for (let i = 0; i < count; i++) {
-const indicator = document.createElement("span");
-            indicator.classList.add("indicator");
-
-            indicators.appendChild(indicator);
-        }
-    }
-    function updateIndicators() {
+  function updateIndicators() {
     const dots = indicators.querySelectorAll(".indicator");
+    if (dots.length === 0) return;
 
-    const maxScroll = grid.scrollWidth - grid.clientWidth;
+    const distance = getScrollDistance();
+    if (distance <= 0) return;
 
-    let activeIndex = Math.round(
-        grid.scrollLeft / getScrollDistance()
-    );
+    const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+    let activeIndex = Math.round(grid.scrollLeft / distance);
 
     if (grid.scrollLeft >= maxScroll - 1) {
-        activeIndex = dots.length - 1;
+      activeIndex = dots.length - 1;
     }
 
     dots.forEach((dot, index) => {
-        dot.classList.toggle("active", index === activeIndex);
+      dot.classList.toggle("active", index === activeIndex);
     });
-}
+  }
 
-// Event listeners
-nextBtn.addEventListener("click", () => {
+  // Event listeners
+  nextBtn.addEventListener("click", () => {
     grid.scrollBy({
-        left: getScrollDistance(),
-        behavior: "smooth"
+      left: getScrollDistance(),
+      behavior: "smooth",
     });
-});
+  });
 
-prevBtn.addEventListener("click", () => {
+  prevBtn.addEventListener("click", () => {
     grid.scrollBy({
-        left: -getScrollDistance(),
-        behavior: "smooth"
+      left: -getScrollDistance(),
+      behavior: "smooth",
     });
-});
+  });
 
-grid.addEventListener("scroll", () => {
+  grid.addEventListener("scroll", () => {
     updateButtons();
     updateIndicators();
-});
+  });
 
-window.addEventListener("resize", () => {
+  window.addEventListener("resize", () => {
     createIndicators();
     updateButtons();
     updateIndicators();
+  });
+
+  // Initial function calls
+  createIndicators();
+  updateButtons();
+  updateIndicators();
 });
-
-// Initial function calls
-createIndicators();
-updateButtons();
-updateIndicators();
-
-}); // Close carousels.forEach()
