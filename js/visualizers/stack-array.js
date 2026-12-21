@@ -173,7 +173,7 @@ function randomInput() {
   return randomArray;
 }
 
-function renderOperationInfo(index, value, operation) {
+function renderOperationInfo( value, operation) {
   const existing_info = dom.displayCard.querySelector(".info-div");
   if (existing_info) existing_info.remove();
   const sarrayIndexValueInfo = document.createElement("div");
