@@ -251,8 +251,9 @@ async function insertion() {
       : -1;
 
   for (let i = 0; i < targetPosIndex; i++) {
-    await highlightNode(i, "active");
-  }
+  const isTargetPrev = i === targetPosIndex - 1;
+  await highlightNode(i, "active", isTargetPrev);
+}
 
   // Point new node to the target node
   if (targetNodeActualIndex !== -1) {
@@ -553,7 +554,19 @@ async function connectTempArrow() {
 
     pointerLayer.appendChild(pointer);
   }
+  const targetIndex = state.targetPosition - 1;
+  const prevIndex = targetIndex - 1;
 
+  if (targetIndex === 0) {
+  // Deletion at the beginning: highlight the first node (HEAD)
+   await highlightNode(0, "active", true);
+    } else {
+  // Deletion at the middle or end: traverse and stop at the previous (second-to-last for end) node
+   for (let i = 0; i <= prevIndex; i++) {
+    const isPrev = i === prevIndex;
+    await highlightNode(i, "active", isPrev);
+  }
+}
   // connect
   pointer.setAttribute(
     "d",
@@ -783,7 +796,7 @@ function connectNodes(fromIndex, toIndex, pointToBottom = false) {
   return pointer;
 }
 
-function highlightNode(index, stateClass) {
+function highlightNode(index, stateClass,keepActive=false) {
   // Only select original list nodes so new-node doesn't skew indices
   const nodes = document.querySelectorAll(
     ".node-wrapper:not(.new-node) .list-node",
@@ -800,7 +813,10 @@ function highlightNode(index, stateClass) {
     node.addEventListener(
       "animationend",
       () => {
-        node.classList.remove(stateClass);
+        if(!keepActive)
+        {
+          node.classList.remove(stateClass);
+        }
         resolve();
       },
       { once: true },
