@@ -6,7 +6,8 @@
     <title>DSA Visualizer - home</title>
     <link rel="stylesheet" href="css/global.css?v=<?php echo filemtime('css/global.css'); ?>" />
     <link rel="stylesheet" href="css/home.css" />
-   <script src="js/global.js?v=<?php echo filemtime('js/global.js'); ?>" defer></script>
+    <script src="js/global.js" defer></script>
+    <script src="js/home.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
@@ -22,6 +23,7 @@
       <section class="carousel-section" id="visualizers">
         <div class="section-header">
           <h2>Explore Data Structures</h2>
+
           <div class="carousel-controls">
             <button class="prev-btn">
               <i data-lucide="chevron-left"></i>
@@ -49,7 +51,7 @@
             <div class="card-content">
               <h3>Array</h3>
               <p>Explore how elements are stored, inserted and deleted.</p>
-              <a href="pages/array.html">Explore →</a>
+              <a href="pages/array.php">Explore →</a>
             </div>
           </div>
 
@@ -80,7 +82,7 @@
             <div class="card-content">
               <h3>Linked List</h3>
               <p>Explore how nodes are connected using pointers.</p>
-              <a href="pages/linkedlist.html">Explore →</a>
+              <a href="pages/linkedlist.php">Explore →</a>
             </div>
           </div>
 
@@ -105,7 +107,7 @@
             <div class="card-content">
               <h3>Queue using Array</h3>
               <p>Explore FIFO operations using front and rear pointers.</p>
-              <a href="pages/queue-array.html">Explore →</a>
+              <a href="pages/queue-array.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card">
@@ -128,7 +130,7 @@
               <p>
                 Explore LIFO operations using push, pop and the top pointer.
               </p>
-              <a href="pages/stack-array.html">Explore →</a>
+              <a href="pages/stack-array.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card">
@@ -164,7 +166,7 @@
             <div class="card-content">
               <h3>Queue using Linked List</h3>
               <p>Explore FIFO operations using linked nodes and pointers.</p>
-              <a href="pages/queue-linkedlist.html">Explore →</a>
+              <a href="pages/queue-linkedlist.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card">
@@ -198,7 +200,7 @@
               <p>
                 Explore LIFO operations using linked nodes and the top pointer.
               </p>
-              <a href="pages/stack-linkedlist.html">Explore →</a>
+              <a href="pages/stack-linkedlist.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card hammer">
@@ -207,51 +209,6 @@
             <p></p>
           </div>
         </div>
-        <div class="carousel-indicators"></div>
-      </section>
-      <div class="visualizer-grid" id="visualizers">
-        <div class="visualizer-card">
-          <i data-lucide="brackets" class="lucide"></i>
-          <h3>Array</h3>
-          <p>Understand array, its insertion and deletion</p>
-          <a href="pages/array.php">Go -></a>
-        </div>
-        <div class="visualizer-card">
-          <i data-lucide="link" class="lucide"></i>
-          <h3>Linked List</h3>
-          <p>Understand Linked List, its insertion and deletion</p>
-          <a href="pages/linkedlist.php">Go -></a>
-        </div>
-        <div class="visualizer-card">
-          <i data-lucide="list" class="lucide"></i>
-          <h3>Queue using array</h3>
-          <p>Understand queue using array, its insertion and deletion</p>
-          <a href="pages/queue-array.php">Go -></a>
-        </div>
-        <div class="visualizer-card">
-          <i data-lucide="list" class="lucide"></i>
-          <h3>Queue using linked list</h3>
-          <p>Understand queue using linked list, its insertion and deletion</p>
-          <a href="pages/queue-linkedlist.php">Go -></a>
-        </div>
-        <div class="visualizer-card">
-          <i data-lucide="layers" class="lucide"></i>
-          <h3>Stack using array</h3>
-          <p>Understand stack using array, its insertion and deletion</p>
-          <a href="pages/stack-array.php">Go -></a>
-        </div>
-        <div class="visualizer-card">
-          <i data-lucide="layers" class="lucide"></i>
-          <h3>Stack using linked list</h3>
-          <p>Understand stack using linked list, its insertion and deletion</p>
-          <a href="pages/stack-linkedlist.php">Go -></a>
-        </div>
-        <div class="visualizer-card hammer">
-          <i data-lucide="hammer" class="lucide "></i>
-          <h3>More DSA in progress...</h3>
-          <p></p>
-        </div>
-      </div>
       <div class="about" id="about"></div>
     </main>
     <footer></footer>
