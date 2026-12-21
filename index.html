@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/global.css" />
     <link rel="stylesheet" href="css/home.css" />
     <script src="js/global.js" defer></script>
+    <script src="js/home.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
@@ -33,14 +34,30 @@
 
     <main>
       <section class="hero">
+        <canvas id="hero-canvas"></canvas>
         <h1>Master Data Structures & Algorithms Visually</h1>
         <p>
           Visualize your DSA with us.
         </p>
         
       </section>
+      <section class="carousel-section" id="visualizers">
 
-      <div class="visualizer-grid" id="visualizers">
+    <div class="section-header">
+        <h2>Explore Data Structures</h2>
+
+        <div class="carousel-controls">
+            <button class="prev-btn" aria-label="Previous">
+                <i data-lucide="chevron-left"></i>
+            </button>
+
+            <button class="next-btn" aria-label="Next">
+                <i data-lucide="chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+      <div class="visualizer-grid">
         <div class="visualizer-card">
           <i data-lucide="brackets" class="lucide"></i>
           <h3>Array</h3>
@@ -84,6 +101,7 @@
           
         </div>
       </div>
+      </section>
       <div class="about" id="about"></div>
     </main>
 

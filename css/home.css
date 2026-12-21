@@ -1,80 +1,97 @@
-.hero{
-    display:flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    min-height: 400px;
-    gap: 24px;
-    
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 400px;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--surface);
+  border-radius: 28px;
+  padding: 24px;
+}
+#hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
 }
 .hero h1 {
-     font-size: clamp(28px, 5vw, 48px);
-    max-width: 800px;
+  font-size: clamp(28px, 5vw, 48px);
+  max-width: 800px;
 }
 
 .hero p {
-    font-size: 18px;
-    max-width: 600px;
+  font-size: 18px;
+  max-width: 600px;
 }
 .visualizer-grid {
-    display: grid;
-    grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 16px;
-    background-color: var(--surface);
-    padding: 28px;
-    border-radius: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+  background-color: var(--surface);
+  padding: 28px;
+  border-radius: 28px;
 }
 .lucide {
-    width: 20px;
-    height: 20px;
-    stroke-width: 1.8;
-    color: var(--secondary-color);
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+  color: var(--secondary-color);
 }
 
-.visualizer-card{
-    display: flex;
-    background-color: var(--primary-color);
-    padding: 20px;
-    border-radius: 28px;
-    flex-direction: column;
-    gap: 12px;
-    transition: transform 0.2s ease;
+.visualizer-card {
+  display: flex;
+  background-color: var(--primary-color);
+  padding: 20px;
+  border-radius: 28px;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease;
 }
 
-.visualizer-card a{
-    text-decoration: none;
-    color: var(--text-color);
-    display: flex;
+.visualizer-card a {
+  text-decoration: none;
+  color: var(--text-color);
+  display: flex;
 }
 .visualizer-card:hover {
-    transform: translateY(-4px);
+  transform: translateY(-4px);
 }
 
-.hammer{
-    display: flex;
-    align-items: center;
+.hammer {
+  display: flex;
+  align-items: center;
 }
-.hammer .lucide{
-    width: 50%;
-    height: 50%;
+.hammer .lucide {
+  width: 50%;
+  height: 50%;
 }
-.hammer .lucide:hover{
-    transform-origin: bottom;
-    animation: strike 600ms linear infinite;
+.hammer .lucide:hover {
+  transform-origin: bottom;
+  animation: strike 600ms linear infinite;
 }
 
-.hammer h3{
-    text-align: center;
+.hammer h3 {
+  text-align: center;
 }
 @keyframes strike {
-    0%{
-        transform: rotate(0deg);
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@media (max-width: 600px) {
+    #hero-canvas {
+        opacity: 0.6;
     }
-    50%{
-        transform: rotate(40deg);
-    }
-   100%{
-     transform: rotate(0deg);
-   }
 }
