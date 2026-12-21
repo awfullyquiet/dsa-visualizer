@@ -209,6 +209,8 @@
             <p></p>
           </div>
         </div>
+        <div class="carousel-indicators"></div>
+      </section>
       <div class="about" id="about"></div>
     </main>
     <footer></footer>
