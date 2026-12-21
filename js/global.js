@@ -56,3 +56,17 @@ themeToggle.addEventListener("click", function () {
 menuToggle.addEventListener("click", function () {
   navLinks.classList.toggle("open");
 });
+//for the avatar
+const avatarBtn = document.getElementById("avatarBtn");
+const profileDropdown = document.getElementById("profileDropdown");
+
+if (avatarBtn && profileDropdown) {
+  avatarBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    profileDropdown.classList.toggle("show");
+  });
+
+  document.addEventListener("click", () => {
+    profileDropdown.classList.remove("show");
+  });
+}
