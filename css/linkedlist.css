@@ -193,7 +193,7 @@
 }
 .list-node.active
 {
-    animation: highlight 0.7s ease-out;
+    animation: highlight 1s ease-out forwards;
 }
 .node-wrapper:has(.head-label):has(.tail-label) .head-label {
     left: 20%;
