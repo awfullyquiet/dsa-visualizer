@@ -414,24 +414,30 @@ async function pushAnimation() {
 
     if (!targetSpan) return;
 
-    state.sarray[state.targetIndex] = state.targetValue;
     state.currentSize++;
 
+    updateTopPointer();
+
+    await new Promise(resolve => setTimeout(resolve, 450));
+
+    state.sarray[state.targetIndex] = state.targetValue;
     targetSpan.textContent = state.targetValue;
 
     highlightElement(state.targetIndex, "success");
 
-    updateTopPointer();
     updateActiveSizeInfo();
 }
-function popAnimation() {
+async function popAnimation() {
     if (state.currentSize === 0) return;
-
-    highlightElement(state.targetIndex, "delete");
 
     state.currentSize--;
 
     updateTopPointer();
+
+    await new Promise(resolve => setTimeout(resolve, 450));
+
+    highlightElement(state.targetIndex, "delete");
+
     updateActiveSizeInfo();
 }
 function updateActiveSizeInfo() {

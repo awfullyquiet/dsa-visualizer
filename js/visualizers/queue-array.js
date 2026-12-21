@@ -426,7 +426,9 @@ function cloneSpan(sourceSpan) {
 
 //insertion animation
 async function insertionAnimation() {
-    const spans = document.querySelectorAll(".qarray-value .value-span");
+    const spans = document.querySelectorAll(
+        ".qarray-value .value-span"
+    );
 
     const targetSpan = spans[state.targetIndex];
 
@@ -438,14 +440,21 @@ async function insertionAnimation() {
         state.front = state.rear;
     }
 
+    updateQueuePointers();
+
+    await new Promise(resolve => setTimeout(resolve, 1050));
+
     state.qarray[state.rear] = state.targetValue;
     state.currentSize++;
 
     targetSpan.textContent = state.targetValue;
+    targetSpan.classList.add("appearing-animation");
 
     highlightElement(state.rear, "success");
 
-    updateQueuePointers();
+    await waitForAnimation(targetSpan);
+
+    targetSpan.classList.remove("appearing-animation");
 
     const info = dom.displayCard.querySelectorAll(".info-div span");
 
@@ -454,13 +463,13 @@ async function insertionAnimation() {
             `The current active size: ${state.currentSize}`;
     }
 }
-function deletionAnimation() {
+async function deletionAnimation() {
     if (state.currentSize === 0) {
         alert("Queue underflow.");
         return;
     }
 
-    highlightElement(state.front, "delete");
+    const deletedIndex = state.front;
 
     state.front++;
     state.currentSize--;
@@ -471,6 +480,10 @@ function deletionAnimation() {
     }
 
     updateQueuePointers();
+
+    await new Promise(resolve => setTimeout(resolve, 1050));
+
+    highlightElement(deletedIndex, "delete");
 
     const info = dom.displayCard.querySelectorAll(".info-div span");
 
