@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer</title>
     <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/sarray.css" />
+    <link rel="stylesheet" href="../css/sarray.css?v=<?php echo filemtime('../css/sarray.css'); ?>" />
 
     <link
       rel="shortcut icon"
@@ -15,7 +15,7 @@
     />
 
     <script src="../js/validation.js" defer></script>
-    <script src="../js/visualizers/stack-array.js" defer></script>
+    <script src="../js/visualizers/stack-array.js?v=<?php echo filemtime('../js/visualizers/stack-array.js'); ?>" defer></script>
     <script src="../js/global.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
