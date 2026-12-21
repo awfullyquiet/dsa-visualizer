@@ -1,10 +1,16 @@
-
+<?php
+ session_start();
+ if(isset($_SESSION['errors']))
+    {
+        $errors=$_SESSION['errors'];
+    }
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login page</title>
+    <title>Sign up page</title>
     <style>
         *{
     margin:0;
@@ -62,19 +68,55 @@ button
 </head>
 <body>
     <div class='container'>
-    <form action="<?php htmlspecialchars($_SERVER["PHP_SELF"]);?>" method=post>
+          <?php
+        if(isset($errors['user_exist']))
+            {
+                echo '<div class ="error-main"> <p>'.$errors['user_exist'].'</p </div>';
+            }
+        ?>
+    <form action="user-account.php" method=post>
         <h1>Sign Up</h1>
         <label for =email>Email:</label>
         <input type=email name =email id = email required>
-        <label for=username>Username:</label>
-        <input type=text name=username id=username placeholder='enter your username'>
+           <?php
+        if(isset($errors['email']))
+            {
+                echo '<div class ="error"> <p>'.$errors['email'].'</p </div>';
+            }
+        ?>
+        <label for=name>Username:</label>
+        <input type=text name=name id=name placeholder='enter your username'>
+           <?php
+        if(isset($errors['name']))
+            {
+                echo '<div class ="error"> <p>'.$errors['name'].'</p </div>';
+            }
+        ?>
         <label for=password>Password:</label>
         <input type=password name=password id=password placeholder='enter your password'>
+           <?php
+        if(isset($errors['password']))
+            {
+                echo '<div class ="error"> <p>'.$errors['password'].'</p </div>';
+            }
+        ?>
         <label for=confirm_password>Confirm password:</label>
-        <input type =password name = confrim_password id =confirm_password
+        <input type =password name = confirm_password id =confirm_password
         required>
-        <button name="sign in"n>Sign in</button>
+           <?php
+        if(isset($errors['confirm_password']))
+            {
+                echo '<div class ="error"> <p>'.$errors['confirm_password'].'</p </div>';
+            }
+        ?>
+        <button name="sign_up"n>Sign up</button>
     </form>
     </div> 
 </body>
 </html>
+<?php
+if(isset($_SESSION['errors']))
+    {
+        unset($_SESSION['errors']);
+    }
+?>
