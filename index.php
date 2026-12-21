@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/global.css?v=<?php echo filemtime('css/global.css'); ?>" />
     <link rel="stylesheet" href="css/home.css" />
     <script src="js/global.js" defer></script>
-    <script src="js/home.js" defer></script>
+    <script src="js/home.js?v=<?php echo filemtime('js/home.js'); ?>" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
