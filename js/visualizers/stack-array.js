@@ -418,8 +418,8 @@ async function pushAnimation() {
 
     updateTopPointer();
 
-    await new Promise(resolve => setTimeout(resolve, 450));
-
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    targetSpan.classList.add('appearing-animation')
     state.sarray[state.targetIndex] = state.targetValue;
     targetSpan.textContent = state.targetValue;
 
@@ -429,13 +429,11 @@ async function pushAnimation() {
 }
 async function popAnimation() {
     if (state.currentSize === 0) return;
-
     state.currentSize--;
 
     updateTopPointer();
 
-    await new Promise(resolve => setTimeout(resolve, 450));
-
+    await new Promise(resolve => setTimeout(resolve, 1500));
     highlightElement(state.targetIndex, "delete");
 
     updateActiveSizeInfo();
