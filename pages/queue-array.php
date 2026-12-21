@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer</title>
     <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/sarray.css" />
+    <link rel="stylesheet" href="../css/qarray.css" />
 
     <link
       rel="shortcut icon"
@@ -14,42 +14,21 @@
     />
 
     <script src="../js/validation.js" defer></script>
-    <script src="../js/visualizers/stack-array.js" defer></script>
+    <script src="../js/visualizers/queue-array.js" defer></script>
     <script src="../js/global.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <a href="../index.html"
-            ><img src="../assets/icons/icon.svg" alt="logo" class="logo" />
-          </a>
-        </div>
-        <div class="nav-right">
-          <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#visualizers">Visualizers</a></li>
-            <li><a href="../index.html#about">About</a></li>
-          </ul>
-          <button class="theme-toggle">
-            <i data-lucide="sun"></i> <i data-lucide="moon"></i>
-          </button>
-
-          <button class="menu-toggle">☰</button>
-        </div>
-      </nav>
-    </header>
-
+  <?php require_once '../navbar.php'; ?>
     <main>
       <section class="page-intro">
-        <h1>Stack</h1>
+        <h1>Queue</h1>
       </section>
       <div class="visualizer-workspace">
         <div class="control-panel" style="grid-area: box1">
-          <section class="sarray-config card">
-            <h2>Stack Configuration</h2>
-            <label for="data-size">Stack size</label>
+          <section class="qarray-config card">
+            <h2>Queue Configuration</h2>
+            <label for="data-size">Queue size</label>
             <input
               type="number"
               name="data-size"
@@ -57,22 +36,22 @@
               class="form-control"
             />
             <span id="data-size-error" class="input-error-message"></span>
-            <label for="input-values">Custom Stack</label>
+            <label for="input-values">Custom Queue</label>
 
             <input type="text" class="form-control" id="input-values" />
             <span id="input-values-error" class="input-error-message"></span>
-            <button class="apply-sarray btn">Apply array</button>
+            <button class="apply-qarray btn">Apply array</button>
 
             <hr />
 
-            <button class="btn">Random Stack 🔀</button>
+            <button class="btn">Random Queue 🔀</button>
           </section>
           <section class="operation-control card">
             <h2>Operation Controls</h2>
             <label for="operation-menu">Select Operation</label>
-            <select id="operation-menu" class="form-control">
-              <option value="push">Push</option>
-              <option value="pop">Pop</option>
+            <select name="operation" class="form-control" id="operation-menu">
+              <option value="enqueue">enqueue</option>
+              <option value="dequeue">dequeue</option>
             </select>
 
             <input
@@ -96,14 +75,26 @@
         </div>
         <div class="visualization-panel" style="grid-area: box2">
           <section class="display card">
-            <h2>Stack Display</h2>
-            <div class="sarray-container">
-              <div class="sarray-track">
-                <div id="top-pointer" class="top-pointer" hidden>
-                  TOP
+            <h2>Queue Display</h2>
+            <div class="qarray-container">
+              <div class="qarray-track">
+                <div
+                  id="front-pointer"
+                  class="queue-pointer front-pointer"
+                  hidden
+                >
+                  FRONT
                   <span>↓</span>
                 </div>
 
+                <div
+                  id="rear-pointer"
+                  class="queue-pointer rear-pointer"
+                  hidden
+                >
+                  REAR
+                  <span>↓</span>
+                </div>
                 <!--formula for the line:  centerX = 30 + (index × 76) -->
                 <svg class="arrow-layer">
                   <defs>

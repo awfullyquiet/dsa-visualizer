@@ -4,39 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer - home</title>
-    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/global.css?v=<?php echo filemtime('css/global.css'); ?>" />
     <link rel="stylesheet" href="css/home.css" />
-    <script src="js/global.js" defer></script>
-    <script src="js/home.js" defer></script>
+   <script src="js/global.js?v=<?php echo filemtime('js/global.js'); ?>" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <a href="index.html"
-            ><img src="assets/icons/icon.svg" alt="logo" class="logo" />
-          </a>
-        </div>
-        <div class="nav-right">
-          <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#visualizers">Visualizers</a></li>
-            <li><a href="pages/about.html">About</a></li>
-          </ul>
-          <button class="theme-toggle">
-            <i data-lucide="sun"></i> <i data-lucide="moon"></i>
-          </button>
-          <div class="user-avatar" title="Binayak Subba">
-    BS
-</div>
-          <button class="menu-toggle">☰</button>
-          
-        </div>
-        
-      </nav>
-    </header>
-
+    <?php 
+    require_once 'navbar.php';
+     ?>
     <main>
       <section class="hero">
         <canvas id="hero-canvas"></canvas>
@@ -46,7 +22,6 @@
       <section class="carousel-section" id="visualizers">
         <div class="section-header">
           <h2>Explore Data Structures</h2>
-
           <div class="carousel-controls">
             <button class="prev-btn">
               <i data-lucide="chevron-left"></i>
@@ -234,9 +209,51 @@
         </div>
         <div class="carousel-indicators"></div>
       </section>
+      <div class="visualizer-grid" id="visualizers">
+        <div class="visualizer-card">
+          <i data-lucide="brackets" class="lucide"></i>
+          <h3>Array</h3>
+          <p>Understand array, its insertion and deletion</p>
+          <a href="pages/array.php">Go -></a>
+        </div>
+        <div class="visualizer-card">
+          <i data-lucide="link" class="lucide"></i>
+          <h3>Linked List</h3>
+          <p>Understand Linked List, its insertion and deletion</p>
+          <a href="pages/linkedlist.php">Go -></a>
+        </div>
+        <div class="visualizer-card">
+          <i data-lucide="list" class="lucide"></i>
+          <h3>Queue using array</h3>
+          <p>Understand queue using array, its insertion and deletion</p>
+          <a href="pages/queue-array.php">Go -></a>
+        </div>
+        <div class="visualizer-card">
+          <i data-lucide="list" class="lucide"></i>
+          <h3>Queue using linked list</h3>
+          <p>Understand queue using linked list, its insertion and deletion</p>
+          <a href="pages/queue-linkedlist.php">Go -></a>
+        </div>
+        <div class="visualizer-card">
+          <i data-lucide="layers" class="lucide"></i>
+          <h3>Stack using array</h3>
+          <p>Understand stack using array, its insertion and deletion</p>
+          <a href="pages/stack-array.php">Go -></a>
+        </div>
+        <div class="visualizer-card">
+          <i data-lucide="layers" class="lucide"></i>
+          <h3>Stack using linked list</h3>
+          <p>Understand stack using linked list, its insertion and deletion</p>
+          <a href="pages/stack-linkedlist.php">Go -></a>
+        </div>
+        <div class="visualizer-card hammer">
+          <i data-lucide="hammer" class="lucide "></i>
+          <h3>More DSA in progress...</h3>
+          <p></p>
+        </div>
+      </div>
       <div class="about" id="about"></div>
     </main>
-
     <footer></footer>
   </body>
 </html>

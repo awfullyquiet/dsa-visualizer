@@ -19,28 +19,7 @@
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <a href="../index.html"
-            ><img src="../assets/icons/icon.svg" alt="logo" class="logo" />
-          </a>
-        </div>
-        <div class="nav-right">
-          <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#visualizers">Visualizers</a></li>
-            <li><a href="../index.html#about">About</a></li>
-          </ul>
-          <button class="theme-toggle">
-            <i data-lucide="sun"></i> <i data-lucide="moon"></i>
-          </button>
-
-          <button class="menu-toggle">☰</button>
-        </div>
-      </nav>
-    </header>
-
+    <?php require_once '../navbar.php'; ?>
     <main>
       <section class="page-intro">
         <h1>Linked List</h1>
