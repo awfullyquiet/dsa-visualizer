@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer - home</title>
-    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/global.css?v=<?= filemtime(__DIR__ . '/../css/global.css') ?>" />
     <link rel="stylesheet" href="../css/home.css" />
     <script src="../js/global.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>

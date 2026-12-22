@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer</title>
-    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/global.css?v=<?= filemtime(__DIR__ . '/../css/global.css') ?>" />
     <link rel="stylesheet" href="../css/qarray.css?v=<?php echo filemtime('../css/qarray.css'); ?>" />
 
     <link
