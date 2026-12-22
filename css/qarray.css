@@ -160,7 +160,7 @@
 .appearing-animation
 {
     animation-name:appearing;
-    animation-duration:1.5s;
+    animation-duration:5s;
     animation-timing-function:ease-out;
     animation-iteration-count:1;
     animation-fill-mode: forwards;
