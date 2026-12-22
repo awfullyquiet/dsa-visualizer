@@ -18,3 +18,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /htdocs/ # Or /yourdomain.com for addon domains
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            pages/dbconfig.php
