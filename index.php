@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer - home</title>
     <link rel="stylesheet" href="css/global.css?v=<?php echo filemtime('css/global.css'); ?>" />
-    <link rel="stylesheet" href="css/home.css" />
-    <script src="js/global.js" defer></script>
+    <link rel="stylesheet" href="css/home.css?v=<?php echo filemtime('js/home.css'); ?>" />
+    <script src="js/global.js?v=<?php echo filemtime('js/global.js'); ?>" defer></script>
     <script src="js/home.js?v=<?php echo filemtime('js/home.js'); ?>" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
