@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer</title>
     <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/sarray.css" />
+    <link rel="stylesheet" href="../css/array.css?v=<?php echo filemtime('../css/array.css'); ?>" />
 
     <link
       rel="shortcut icon"
@@ -14,44 +15,21 @@
     />
 
     <script src="../js/validation.js" defer></script>
-    <script src="../js/visualizers/stack-array.js" defer></script>
+    <script src="../js/visualizers/array.js" defer></script>
     <script src="../js/global.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <a href="../index.html"
-            ><img src="../assets/icons/icon.svg" alt="logo" class="logo" />
-            
-          </a>
-        </div>
-        <div class="nav-right">
-          <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#visualizers">Visualizers</a></li>
-            <li><a href="../index.html#about">About</a></li>
-          </ul>
-          <button class="theme-toggle">
-            <i data-lucide="sun"></i> <i data-lucide="moon"></i>
-          </button>
-          <div class="user-avatar" title="Binayak Subba">BS</div>
-
-          <button class="menu-toggle">☰</button>
-        </div>
-      </nav>
-    </header>
-
+  <?php require_once '../navbar.php'; ?>
     <main>
       <section class="page-intro">
-        <h1>Stack</h1>
+        <h1>Array</h1>
       </section>
       <div class="visualizer-workspace">
         <div class="control-panel" style="grid-area: box1">
-          <section class="sarray-config card">
-            <h2>Stack Configuration</h2>
-            <label for="data-size">Stack size</label>
+          <section class="array-config card">
+            <h2>Array Configuration</h2>
+            <label for="data-size">Array size</label>
             <input
               type="number"
               name="data-size"
@@ -59,30 +37,29 @@
               class="form-control"
             />
             <span id="data-size-error" class="input-error-message"></span>
-            <label for="input-values">Custom Stack</label>
+            <label for="input-values">Custom Array</label>
 
             <input type="text" class="form-control" id="input-values" />
             <span id="input-values-error" class="input-error-message"></span>
-            <button class="apply-sarray btn">Apply array</button>
+            <button class="apply-array btn">Apply array</button>
 
             <hr />
 
-            <button class="btn">Random Stack 🔀</button>
+            <button class="btn">Random Array 🔀</button>
           </section>
           <section class="operation-control card">
             <h2>Operation Controls</h2>
             <label for="operation-menu">Select Operation</label>
-            <select id="operation-menu" class="form-control">
-              <option value="push">Push</option>
-              <option value="pop">Pop</option>
+            <select name="operation" class="form-control" id="operation-menu">
+              <option value="insertion">Insertion</option>
+              <option value="deletion">Deletion</option>
             </select>
-
+            <label for="index-input">Enter index number</label>
             <input
               type="number"
               name="index"
               id="index-input"
               class="form-control"
-              value="0"
             />
             <span id="index-input-error" class="input-error-message"></span>
             <label for="value-input">Enter value</label>
@@ -98,14 +75,9 @@
         </div>
         <div class="visualization-panel" style="grid-area: box2">
           <section class="display card">
-            <h2>Stack Display</h2>
-            <div class="sarray-container">
-              <div class="sarray-track">
-                <div id="top-pointer" class="top-pointer" hidden>
-                  TOP
-                  <span>↓</span>
-                </div>
-
+            <h2>Array Display</h2>
+            <div class="array-container">
+              <div class="array-track">
                 <!--formula for the line:  centerX = 30 + (index × 76) -->
                 <svg class="arrow-layer">
                   <defs>

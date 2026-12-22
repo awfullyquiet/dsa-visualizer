@@ -4,35 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer - home</title>
-    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/global.css?v=<?php echo filemtime('css/global.css'); ?>" />
     <link rel="stylesheet" href="css/home.css" />
     <script src="js/global.js" defer></script>
-    <script src="js/home.js" defer></script>
+    <script src="js/home.js?v=<?php echo filemtime('js/home.js'); ?>" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <a href="index.html"
-            ><img src="assets/icons/icon.svg" alt="logo" class="logo" />
-          </a>
-        </div>
-        <div class="nav-right">
-          <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#visualizers">Visualizers</a></li>
-            <li><a href="pages/about.html">About</a></li>
-          </ul>
-          <button class="theme-toggle">
-            <i data-lucide="sun"></i> <i data-lucide="moon"></i>
-          </button>
-          <div class="user-avatar" title="Binayak Subba">BS</div>
-          <button class="menu-toggle">☰</button>
-        </div>
-      </nav>
-    </header>
-
+    <?php 
+    require_once 'navbar.php';
+     ?>
     <main>
       <section class="hero">
         <canvas id="hero-canvas"></canvas>
@@ -70,7 +51,7 @@
             <div class="card-content">
               <h3>Array</h3>
               <p>Explore how elements are stored, inserted and deleted.</p>
-              <a href="pages/array.html">Explore →</a>
+              <a href="pages/array.php">Explore →</a>
             </div>
           </div>
 
@@ -101,7 +82,7 @@
             <div class="card-content">
               <h3>Linked List</h3>
               <p>Explore how nodes are connected using pointers.</p>
-              <a href="pages/linkedlist.html">Explore →</a>
+              <a href="pages/linkedlist.php">Explore →</a>
             </div>
           </div>
 
@@ -126,7 +107,7 @@
             <div class="card-content">
               <h3>Queue using Array</h3>
               <p>Explore FIFO operations using front and rear pointers.</p>
-              <a href="pages/queue-array.html">Explore →</a>
+              <a href="pages/queue-array.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card">
@@ -149,7 +130,7 @@
               <p>
                 Explore LIFO operations using push, pop and the top pointer.
               </p>
-              <a href="pages/stack-array.html">Explore →</a>
+              <a href="pages/stack-array.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card">
@@ -185,7 +166,7 @@
             <div class="card-content">
               <h3>Queue using Linked List</h3>
               <p>Explore FIFO operations using linked nodes and pointers.</p>
-              <a href="pages/queue-linkedlist.html">Explore →</a>
+              <a href="pages/queue-linkedlist.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card">
@@ -219,7 +200,7 @@
               <p>
                 Explore LIFO operations using linked nodes and the top pointer.
               </p>
-              <a href="pages/stack-linkedlist.html">Explore →</a>
+              <a href="pages/stack-linkedlist.php">Explore →</a>
             </div>
           </div>
           <div class="visualizer-card hammer">
@@ -232,7 +213,6 @@
       </section>
       <div class="about" id="about"></div>
     </main>
-
     <footer></footer>
   </body>
 </html>

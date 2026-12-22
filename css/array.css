@@ -90,8 +90,8 @@
 }
 .number-animations {
     animation:
-        shifting 900ms linear forwards,
-        lifting 900ms forwards;
+        shifting 1.5s linear forwards,
+        lifting 1.5s forwards;
 
     will-change: transform, translate;
     z-index: 5;
@@ -125,7 +125,7 @@
 .appearing-animation
 {
     animation-name:appearing;
-    animation-duration:900ms;
+    animation-duration:1.5s;
     animation-timing-function:ease-out;
     animation-iteration-count:1;
     animation-fill-mode: forwards;
@@ -145,7 +145,7 @@
 .disappearing-animation
 {
     animation-name:disappearing;
-    animation-duration:900ms;
+    animation-duration:1.5s;
     animation-timing-function:ease-out;
     animation-iteration-count:1;
     animation-fill-mode: forwards;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DSA Visualizer</title>
     <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/linkedlist.css" />
+    <link rel="stylesheet" href="../css/linkedlist.css?v=<?php echo filemtime('../css/linkedlist.css'); ?> "/>
 
     <link
       rel="shortcut icon"
@@ -14,33 +14,12 @@
     />
 
     <script src="../js/validation.js" defer></script>
-<script src="../js/visualizers/stack-linkedlist.js" defer></script>    <script src="../js/global.js" defer></script>
+    <script src="../js/visualizers/linkedlist.js?v=<?php echo filemtime('../js/visualizers/linkedlist.js'); ?>" defer></script>
+    <script src="../js/global.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="brand">
-          <a href="../index.html"
-            ><img src="../assets/icons/icon.svg" alt="logo" class="logo" />
-          </a>
-        </div>
-        <div class="nav-right">
-          <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#visualizers">Visualizers</a></li>
-            <li><a href="../index.html#about">About</a></li>
-          </ul>
-          <button class="theme-toggle">
-            <i data-lucide="sun"></i> <i data-lucide="moon"></i>
-          </button>
-          <div class="user-avatar" title="Binayak Subba">BS</div>
-
-          <button class="menu-toggle">☰</button>
-        </div>
-      </nav>
-    </header>
-
+    <?php require_once '../navbar.php'; ?>
     <main>
       <section class="page-intro">
         <h1>Linked List</h1>
@@ -66,25 +45,34 @@
             <button class="btn">Random Linked List 🔀</button>
           </section>
           <section class="operation-control card">
-    <h2>Operation Controls</h2>
-
-    <label for="operation-menu">Select Operation</label>
-
-    <select class="form-control" id="operation-menu">
-        <option value="insertion-beginning">Push</option>
-        <option value="deletion-beginning">Pop</option>
-    </select>
-
-    <label for="value-input">Enter value</label>
-
-    <input type="number" id="value-input"
-           class="form-control">
-
-    <span id="value-input-error"
-          class="input-error-message"></span>
-
-    <button class="btn">Execute</button>
-</section>
+            <h2>Operation Controls</h2>
+            <label for="operation-menu">Select Operation</label>
+            <select name="operation" class="form-control" id="operation-menu">
+              <option value="insertion-end">Insertion at the end</option>
+              <option value="insertion-beginning">Insertion at the beginning</option>
+              <option value="deletion-end">Deletion at the end</option>
+              <option value="deletion-beginning">Deletion at the beginning</option>
+              <option value="deletion-middle">Deletion at the middle</option>
+              <option value="insertion-at-any">Insertion at any position</option>
+            </select>
+            <label for="index-input">Enter position</label>
+            <input
+              type="number"
+              name="index"
+              id="index-input"
+              class="form-control"
+            />
+            <span id="index-input-error"></span>
+            <label for="value-input">Enter value</label>
+            <input
+              type="number"
+              name="value"
+              id="value-input"
+              class="form-control"
+            />
+            <span id="value-input-error"></span>
+            <button class="btn">Execute</button>
+          </section>
         </div>
         <div class="visualization-panel" style="grid-area: box2">
           <section class="display card">
