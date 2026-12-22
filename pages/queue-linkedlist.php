@@ -21,7 +21,7 @@
     <?php require_once '../navbar.php'; ?>
     <main>
       <section class="page-intro">
-        <h1>Linked List</h1>
+        <h1>Queue using Linked List</h1>
       </section>
       <div class="visualizer-workspace">
         <div class="control-panel" style="grid-area: box1">
