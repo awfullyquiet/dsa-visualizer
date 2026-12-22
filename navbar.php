@@ -27,11 +27,15 @@ if($isLoggedIn)
         }
       }
   }
+  //for path
+  $basePath = basename(dirname($_SERVER['SCRIPT_NAME'])) === 'pages'
+    ? '../'
+    : '';
 ?>
 <header>
   <nav>
     <div class="brand">
-      <a href="/dsa-visualizer/index.php">
+      <a href="<?= $basePath ?>index.php">
         <img src="/dsa-visualizer/assets/icons/icon.svg" alt="logo" class="logo" />
       </a>
     </div>
