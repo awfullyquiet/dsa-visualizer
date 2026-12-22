@@ -23,28 +23,32 @@ if($isLoggedIn)
       }
       else
         {
-          $initails=strtoupper(substr($parts[0],0,2));
+          $initials=strtoupper(substr($parts[0],0,2));
         }
       }
   }
+  //for path
+  $basePath = basename(dirname($_SERVER['SCRIPT_NAME'])) === 'pages'
+    ? '../'
+    : '';
 ?>
 <header>
   <nav>
     <div class="brand">
-      <a href="/dsa-visualizer/index.php">
-        <img src="/dsa-visualizer/assets/icons/icon.svg" alt="logo" class="logo" />
+      <a href="<?= $basePath ?>index.php">
+        <img src="<?= $basePath ?>assets/icons/icon.svg" alt="logo" class="logo" />
       </a>
     </div>
 
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="/dsa-visualizer/index.php">Home</a></li>
-        <li><a href="/dsa-visualizer/index.php#visualizers">Visualizers</a></li>
-        <li><a href="/dsa-visualizer/pages/about.php">About</a></li>
+        <li><a href="<?= $basePath ?>index.php">Home</a></li>
+        <li><a href="<?= $basePath ?>index.php#visualizers">Visualizers</a></li>
+        <li><a href="<?= $basePath ?>pages/about.php">About</a></li>
 
         <?php if (!$isLoggedIn): ?>
-          <li><a href="/dsa-visualizer/pages/signUp.php">Sign Up</a></li>
-          <li><a href="/dsa-visualizer/pages/log_in.php">Log in</a></li>
+          <li><a href="<?= $basePath ?>pages/signUp.php">Sign Up</a></li>
+          <li><a href="<?= $basePath ?>pages/log_in.php">Log in</a></li>
         <?php endif; ?>
       </ul>
 
@@ -63,7 +67,7 @@ if($isLoggedIn)
             <p class="profile-name"><?php echo htmlspecialchars($userName); ?></p>
             <p class="profile-email"><?php echo htmlspecialchars($userEmail); ?></p>
             <hr />
-            <a href="/dsa-visualizer/pages/log_out.php" class="logout-link">Log out</a>
+            <a href="<?= $basePath ?>pages/log_out.php" class="logout-link">Log out</a>
           </div>
         </div>
       <?php endif; ?>
