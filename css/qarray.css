@@ -113,7 +113,7 @@
     position: absolute;
     top: 5px;
     transform: translate(-50%,80%);
-    transition: left 1s ease-in-out;
+    transition: left 1.5s ease-in-out;
     text-align: center;
     font-size: 12px;
     font-weight: bold;
@@ -160,7 +160,7 @@
 .appearing-animation
 {
     animation-name:appearing;
-    animation-duration:900ms;
+    animation-duration:1.5s;
     animation-timing-function:ease-out;
     animation-iteration-count:1;
     animation-fill-mode: forwards;
@@ -180,7 +180,7 @@
 .disappearing-animation
 {
     animation-name:disappearing;
-    animation-duration:900ms;
+    animation-duration:1.5s;
     animation-timing-function:ease-out;
     animation-iteration-count:1;
     animation-fill-mode: forwards;
