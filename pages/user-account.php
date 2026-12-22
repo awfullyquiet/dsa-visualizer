@@ -40,16 +40,24 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sign_up']))
                 exit();
             }
             $hashPassword = password_hash($password,PASSWORD_BCRYPT);
-            $stmt =$pdo->prepare('INSERT INTO users(email,password,name,created_at)
-            VALUES(:email,:password,:name,:created_at)');
-            $stmt->execute([
-                'email'=>$email,
-                'password' =>$hashPassword,
-                'name' =>$name,
-                'created_at' => $created_at
-            ]);
-            header('Location: ../index.php');
-            exit();
+            $stmt = $pdo->prepare('INSERT INTO users(email,password,name,created_at)
+                VALUES(:email,:password,:name,:created_at)');
+                $stmt->execute([
+                    'email' => $email,
+                    'password' => $hashPassword,
+                    'name' => $name,
+                    'created_at' => $created_at
+                ]);
+
+                $_SESSION['user'] = [
+                    'id' => $pdo->lastInsertId(),
+                    'email' => $email,
+                    'name' => $name,
+                    'created_at' => $created_at
+                ];
+
+header('Location: ../index.php');
+exit();
     }    
     if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['log_in'])) 
         {
