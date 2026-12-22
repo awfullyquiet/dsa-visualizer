@@ -23,7 +23,7 @@ if($isLoggedIn)
       }
       else
         {
-          $initails=strtoupper(substr($parts[0],0,2));
+          $initials=strtoupper(substr($parts[0],0,2));
         }
       }
   }
