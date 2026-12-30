@@ -9,7 +9,7 @@
     <script src="js/home.js?v=<?php echo filemtime('js/home.js'); ?>" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
   </head>
-  <body>
+  <body> 
     <?php 
     require_once 'navbar.php';
      ?>
